@@ -1,0 +1,17 @@
+# Runaway smoke: sentence 8 (index 7) twice under load A. First a runaway at SCHED_FIFO 58 (above the decoder,
+# its watchdog and its supervisor) spins for 1 s; then the same runaway under SCHED_SPORADIC, 2 ms of every 20 ms.
+wait quilld: network loaded 300
+sleep 3
+send hog c & hog m &
+sleep 1
+send quillctl play 7
+sleep 10
+send hog r 58 1000 &
+waitcount QUILL trial=7 1 120
+sleep 2
+send quillctl play 7
+sleep 10
+send hog r 58 3000 2000 20000 &
+waitcount QUILL trial=7 2 120
+send kill %1 %2; quillctl show; echo SMOKE''END
+wait SMOKEEND 30

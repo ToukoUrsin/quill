@@ -10,7 +10,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 13.5,
+   "worst_ms": 13.8,
    "setup": "decoder at SCHED_FIFO 50, spin loop + 32 MB memory streamer at priority 10 on the same core",
    "char_errors": 117,
    "chars": 3484,
@@ -19,15 +19,15 @@
   },
   "B": {
    "sentences": 54,
-   "steps": 127916,
-   "late": 127634,
+   "steps": 118878,
+   "late": 118554,
    "sentences_with_late": 54,
-   "worst_ms": 5067.9,
+   "worst_ms": 5066.9,
    "setup": "decoder demoted to SCHED_RR 10, the load's own priority, same load",
-   "char_errors": 605,
-   "chars": 3010,
-   "cer": 0.201,
-   "identical_to_offline": 16,
+   "char_errors": 663,
+   "chars": 2933,
+   "cer": 0.226,
+   "identical_to_offline": 4,
    "note": "the demoted decoder fell seconds behind, so the bench window closed before all 63 sentences were done; steps that end that late also lose bins, so its text differs from the offline decoder"
   },
   "C": {
@@ -35,7 +35,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 18.1,
+   "worst_ms": 14.4,
    "setup": "no load",
    "char_errors": 117,
    "chars": 3484,
@@ -59,7 +59,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 11.9,
+   "worst_ms": 13.8,
    "setup": "as D with the guard off",
    "char_errors": 294,
    "chars": 3484,
@@ -69,9 +69,9 @@
   "F": {
    "sentences": 63,
    "steps": 155171,
-   "late": 0,
-   "sentences_with_late": 0,
-   "worst_ms": 18.3,
+   "late": 2,
+   "sentences_with_late": 2,
+   "worst_ms": 22.3,
    "setup": "as A, and halfway through every sentence the decoder process is killed (SIGKILL)",
    "char_errors": 117,
    "chars": 3484,
@@ -80,17 +80,17 @@
    "recovery": {
     "faults": 63,
     "restart_ms": {
-     "min": 4.879,
-     "median": 7.25,
-     "max": 17.827
+     "min": 4.817,
+     "median": 7.874,
+     "max": 19.614
     },
     "back_on_time_ms": {
-     "min": 6.384,
-     "median": 11.017,
-     "max": 27.351
+     "min": 6.806,
+     "median": 12.344,
+     "max": 23.697
     },
-    "late_steps_during_recovery": 0,
-    "most_late_in_one_recovery": 0,
+    "late_steps_during_recovery": 2,
+    "most_late_in_one_recovery": 1,
     "watchdog_kills": 0
    },
    "late_outside_recovery": 0
@@ -98,9 +98,9 @@
   "G": {
    "sentences": 63,
    "steps": 155171,
-   "late": 166,
+   "late": 178,
    "sentences_with_late": 63,
-   "worst_ms": 69.5,
+   "worst_ms": 70.8,
    "setup": "as A, and halfway through every sentence the decoder hangs (spins without stepping); its watchdog kills it after 50 ms",
    "char_errors": 117,
    "chars": 3484,
@@ -109,28 +109,123 @@
    "recovery": {
     "faults": 63,
     "restart_ms": {
-     "min": 50.694,
-     "median": 61.599,
-     "max": 71.724
+     "min": 51.348,
+     "median": 63.182,
+     "max": 78.516
     },
     "back_on_time_ms": {
-     "min": 54.698,
-     "median": 66.209,
-     "max": 81.658
+     "min": 54.639,
+     "median": 68.893,
+     "max": 86.82
     },
-    "late_steps_during_recovery": 166,
+    "late_steps_during_recovery": 178,
     "most_late_in_one_recovery": 3,
     "watchdog_kills": 63
    },
    "late_outside_recovery": 0
+  },
+  "H": {
+   "sentences": 63,
+   "steps": 155171,
+   "late": 0,
+   "sentences_with_late": 0,
+   "worst_ms": 16.5,
+   "setup": "as A, plus a runaway thread at priority 58, above the decoder, its watchdog and its supervisor, that never stops spinning; it runs under SCHED_SPORADIC: at 58 for at most 1 ms of every 20 ms, at priority 5 otherwise",
+   "char_errors": 117,
+   "chars": 3484,
+   "cer": 0.0336,
+   "identical_to_offline": 63
   }
  },
  "parity": {
-  "sentences": 378,
-  "identical_to_offline_decoder": 378,
-  "note": "final QNX text of runs A, C, D, E, F and G compared with the same C decoder run offline on Linux"
+  "sentences": 441,
+  "identical_to_offline_decoder": 441,
+  "note": "final QNX text of runs A, C, D, E, F, G and H compared with the same C decoder run offline on Linux"
  },
  "other_runs": {
+  "main-v5": {
+   "note": "the same benches A-G a few hours earlier on the previous image (before hog's runaway mode and the live demo's reset fixes)",
+   "A": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 13.5,
+    "identical_to_offline": 63
+   },
+   "C": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 18.1,
+    "identical_to_offline": 63
+   },
+   "D": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 12.5,
+    "identical_to_offline": 63
+   },
+   "E": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 11.9,
+    "identical_to_offline": 63
+   },
+   "F": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 18.3,
+    "identical_to_offline": 63,
+    "recovery": {
+     "faults": 63,
+     "restart_ms": {
+      "min": 4.879,
+      "median": 7.25,
+      "max": 17.827
+     },
+     "back_on_time_ms": {
+      "min": 6.384,
+      "median": 11.017,
+      "max": 27.351
+     },
+     "late_steps_during_recovery": 0,
+     "most_late_in_one_recovery": 0,
+     "watchdog_kills": 0
+    }
+   },
+   "G": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 166,
+    "sentences_with_late": 63,
+    "worst_ms": 69.5,
+    "identical_to_offline": 63,
+    "recovery": {
+     "faults": 63,
+     "restart_ms": {
+      "min": 50.694,
+      "median": 61.599,
+      "max": 71.724
+     },
+     "back_on_time_ms": {
+      "min": 54.698,
+      "median": 66.209,
+      "max": 81.658
+     },
+     "late_steps_during_recovery": 166,
+     "most_late_in_one_recovery": 3,
+     "watchdog_kills": 63
+    }
+   }
+  },
   "unfenced": {
    "note": "same image and layout, A, F, G and C at once, before the laptop's other processes (desktop, browser) were fenced off the bench cores and their siblings: they could still run beside the guests",
    "A": {

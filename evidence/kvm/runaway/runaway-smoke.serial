@@ -1,0 +1,66 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+overriding mask for controller 2, vector_base 0
+---> Loading security policy
+slog2_api: cannot connect to slogger2 server...errno=No such file or directory
+slm: [COMMAND] startup 'all'
+qh: slogger2 does not appear to be running.  Registration will be attempted when it is running.
+qh: Waiting for /dev/slog2
+slm: Component 'slog2': Mark active
+slm: Component 'pci-server': Mark active
+slm: Component 'pci-server-patchup': Mark active
+slm: Component 'devb': Mark active
+slm: Component 'root-fs': Mark active
+slm: Component 'random': Mark active
+slm: Component 'fsevmgr': Mark active
+slm: Component 'devc': Mark active
+slm: Component 'pipe': Mark active
+slm: Component 'devc-pty': Mark active
+slm: Component 'io-sock': Mark active
+slm: Component 'network-init': Mark active
+slm: Component 'console': Mark active
+slm: Component 'mqueue': Mark active
+slm: Component 'post_start': Mark active
+slm: Component 'quill-cortexd': Mark active
+slm: Component 'quill-quilld': Mark active
+slm: Component 'quill-net': Mark active
+slm: [START] Component 'slog2'
+slm: [WAITFOR] Component 'slog2'
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+Startup complete
+QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+To exit QEMU, type <ctrl>a x
+
+[?7h# Process count:19
+cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
+quilld: network loaded (10 sessions, 63 sentences), guard on, decoding at FIFO 50
+quillnet: open("/dev/cortex") = -1, errno 1 (Operation not permitted)
+hog c & hog m &
+[1] 278547
+[2] 278548
+# quillctl play 7
+# hog r 58 1000 &
+[3] 323608
+# hog: runaway at SCHED_FIFO 58 for 1000 ms
+hog: runaway done
+QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=55 worst_us=1001777 guard=1 cut=0 dead_events=18 text=what>rent>do>you>pay>for>your>housing?
+quillctl play 7
+[3] + Done                 hog r 58 1000 
+# hog r 58 3000 2000 20000 &
+[3] 552981
+# hog: runaway at SCHED_SPORADIC 58 (2000 us of every 20000 us, else priority 5) for 3000 ms
+hog: runaway done
+QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=5 worst_us=22919 guard=1 cut=0 dead_events=18 text=what>rent>do>you>pay>for>your>housing?
+kill %1 %2; quillctl show; echo SMOKE''END
+{"seq":8205,"seq0":8154,"trial":8,"name":"t5.2019.05.08_91","writing":1,"text":"","truth":"plainly, there is a clear and present need to secure information in the public and private sectors.","steps":3986,"late":61,"worst_us":1001777,"mean_us":16981,"deadline_us":20000,"worst_lag_us":28232,"late_decode_only":52,"guard":1,"cut":0,"dead":0,"dead_events":36,"trial_late":0,"trial_steps":26,"trial_worst_us":12779,"hist":[0,6,34,13,14,11,8,5,7,0,2,0,2,0,0,0,0,27,639,673,799,573,459,297,109,71,46,39,24,19,19,6,6,2,4,3,1,2,2,3,0,1,2,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,52],"dead_ch":[],"policy":"FIFO","prio":50,"restarts":0,"restart_us":0,"ontime_us":0,"recover_late":0,"recovering":0,"fault_mode":0,"done":[{"trial":7,"text":"what rent do you pay for your housing?","truth":"what rent do you pay for your housing?","steps":1807,"late":5,"worst_us":22919,"cut":0,"dead_events":18},{"trial":7,"text":"what rent do you pay for your housing?","truth":"what rent do you pay for your housing?","steps":1807,"late":55,"worst_us":1001777,"cut":0,"dead_events":18}]}
+SMOKEEND
+[3] + Done                 hog r 58 3000 2000 20000 
+[2] - Terminated           hog m 
+[1]   Terminated           hog c 
+# 

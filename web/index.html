@@ -51,6 +51,7 @@
       <button role="tab" data-run="F">Decoder crashes</button>
       <button role="tab" data-run="G">Decoder hangs</button>
       <button role="tab" data-run="B">Decoder demoted</button>
+      <button role="tab" data-run="H">Runaway above it</button>
     </div>
     <p class="run-note" id="runNote"></p>
   </section>
@@ -73,16 +74,27 @@
         <div class="btns" id="faultBtns">
           <button id="bCrash">Crash quilld</button>
           <button id="bHang">Hang quilld</button>
-          <button id="bCut" class="ghost">Disconnect 12 electrodes</button>
-          <button id="bGuard" class="ghost">Guard: on</button>
         </div>
-        <p class="muted small" id="cmdNote">Crash: quilld is killed (SIGKILL) at its next step. Hang: it stops stepping, and its watchdog kills it. Either way a new decoder process restores the last checkpoint and replays the bins it missed.</p>
+        <p class="note" id="cmdAck" aria-live="polite"></p>
+        <p class="muted small">Crash: quilld is killed (SIGKILL) at its next step. Hang: it stops stepping, and its watchdog kills it. Either way a new decoder process restores the last checkpoint and replays the bins it missed.</p>
+        <h3 class="h3-gap">Dead electrodes</h3>
+        <p class="muted small">These replay sentence 8 and disconnect 12 electrodes halfway through it, as benches D and E do in every sentence. With the guard off, the decoder reads the silent channels as signal, and on this sentence the text stops at "what rent do you pay" (bench E). With the guard on, it writes on (bench D: "what rent do you pay fo yr hhusing"). Over all 63 sentences the gain is smaller: 8.4% of letters wrong without the guard, 6.5% with it.</p>
+        <div class="btns">
+          <button id="bDemoOff" class="ghost">Sentence 8, cut 12, guard off</button>
+          <button id="bDemoOn" class="ghost">Sentence 8, cut 12, guard on</button>
+        </div>
       </div>
       <div class="card">
         <h3>Who may touch the electrodes</h3>
         <table class="procs" id="procs"><tr><td class="muted">waiting for pidin…</td></tr></table>
         <p class="deny" id="deny">…</p>
         <button class="ghost" id="bProbe">Try it: open /dev/cortex as net_t</button>
+        <h3 class="h3-gap">A runaway above the decoder</h3>
+        <p class="muted small" id="runawayNote">A thread at priority 58, above the decoder (50), its watchdog (55) and its supervisor (56), spins on QNX's one CPU. As SCHED_FIFO it keeps the CPU: for 1 s nothing below it runs, and about 50 steps end late. Under SCHED_SPORADIC, POSIX sporadic scheduling as the QNX kernel implements it, the same thread runs at 58 for at most 1 ms of every 20 ms and at priority 5 the rest of the time: it spins for 5 s and no step is late.</p>
+        <div class="btns">
+          <button id="bRunFifo" class="ghost">Runaway, SCHED_FIFO, 1 s</button>
+          <button id="bRunSS" class="ghost">Runaway, SCHED_SPORADIC, 5 s</button>
+        </div>
       </div>
       <div class="card wide">
         <h3>QNX console</h3>

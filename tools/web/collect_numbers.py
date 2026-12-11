@@ -33,18 +33,19 @@ for ln in open('evidence/offline/results.tsv'):
     if len(p) >= 3: off.setdefault(p[0], {})[p[1].split('/')[-1]] = p[2].rstrip('~')
 offj = json.load(open('evidence/offline/results.tsv.json'))
 summ = json.load(open('evidence/kvm/main/summary.json'))
-CFG = dict(A='intactg', B='intactg', C='intactg', D='top12g', E='top12', F='intactg', G='intactg')
+CFG = dict(A='intactg', B='intactg', C='intactg', D='top12g', E='top12', F='intactg', G='intactg', H='intactg')
 WHAT = dict(A='decoder at SCHED_FIFO 50, spin loop + 32 MB memory streamer at priority 10 on the same core',
             B='decoder demoted to SCHED_RR 10, the load\'s own priority, same load',
             C='no load', D='load as A; the 12 busiest electrodes go silent halfway through every sentence; guard on',
             E='as D with the guard off',
             F='as A, and halfway through every sentence the decoder process is killed (SIGKILL)',
-            G='as A, and halfway through every sentence the decoder hangs (spins without stepping); its watchdog kills it after 50 ms')
+            G='as A, and halfway through every sentence the decoder hangs (spins without stepping); its watchdog kills it after 50 ms',
+            H='as A, plus a runaway thread at priority 58, above the decoder, its watchdog and its supervisor, that never stops spinning; it runs under SCHED_SPORADIC: at 58 for at most 1 ms of every 20 ms, at priority 5 otherwise')
 def parity(q, X):
     o = off[CFG[X]]
     return sum(1 for v in q.values() if o.get(v['name']) == v['text'].rstrip('~'))
 runs, same, total = {}, 0, 0
-for X in 'ABCDEFG':
+for X in 'ABCDEFGH':
     p = f'evidence/kvm/main/bench-{X}.serial'
     q = bench(p)
     r = tot(q); r['setup'] = WHAT[X]
@@ -76,8 +77,9 @@ out = {
             'the remaining two cores, the CPU governor on performance (tools/kvm/run-isolated.sh, run-set.sh)'),
   'runs': runs,
   'parity': {'sentences': total, 'identical_to_offline_decoder': same,
-             'note': 'final QNX text of runs A, C, D, E, F and G compared with the same C decoder run offline on Linux'},
+             'note': 'final QNX text of runs A, C, D, E, F, G and H compared with the same C decoder run offline on Linux'},
   'other_runs': {
+    'main-v5': {'note': 'the same benches A-G a few hours earlier on the previous image (before hog\'s runaway mode and the live demo\'s reset fixes)', **extra('main-v5', 'ACDEFG')},
     'unfenced': {'note': 'same image and layout, A, F, G and C at once, before the laptop\'s other processes (desktop, browser) were fenced '
                          'off the bench cores and their siblings: they could still run beside the guests', **extra('unfenced', 'ACFG')},
     'pinned': {'note': EARLY + 'all five benches at once, pinned', **extra('pinned', 'ACDE')},

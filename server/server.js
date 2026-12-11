@@ -69,11 +69,11 @@ function pauseSoon(ms) {
   clearTimeout(pauseT); if (NO_PAUSE) return;
   pauseT = setTimeout(async () => { if (st.run || capture) return pauseSoon(1000); await monitor('stop'); st.running = false; broadcast('state', state()); }, ms);
 }
-function state() { return { running: st.running, run: st.run && { sent: st.run.sent, owner: st.run.owner, until: st.run.until }, now: Date.now() }; }
+function state() { return { running: st.running, run: st.run && { sent: st.run.sent, owner: st.run.owner, until: st.run.until, demo: st.run.demo || null }, now: Date.now() }; }
 
 // ---------- serial console ----------
 let serial = null, sbuf = '', capture = null;
-const CONSOLE_RE = /^(cortexd|quilld|quillnet|QUILL |probe:|quillctl|slm: Component 'quill|slm: Error)/;
+const CONSOLE_RE = /^(cortexd|quilld|quillnet|QUILL |probe:|hog:|quillctl|slm: Component 'quill|slm: Error)/;
 function pushConsole(line) {
   const e = { t: Date.now(), line };
   st.console.push(e); if (st.console.length > CONSOLE_KEEP) st.console.shift();
@@ -150,17 +150,26 @@ const CMDS = {
   crash: 'quillctl crash',
   hang: 'quillctl hang',
   probe: 'on -T net_t quillctl probe',
+  // a runaway above the decoder: as SCHED_FIFO it takes the CPU for 1 s; as SCHED_SPORADIC it gets 1 ms of every 20 ms
+  'runaway-fifo': 'hog r 58 1000 &',
+  'runaway-ss': 'hog r 58 5000 1000 20000 &',
 };
+// the dead-electrode demo: sentence 8 again, 12 electrodes cut halfway through it (as benches D and E cut every sentence)
+const DEMOS = { 'demo-off': 'off', 'demo-on': 'on' };
+const DEMO_SENT = 7;
 const RUN_MAX = 120000;
-let lastCmd = 0;
-function startRun(owner) {
+let lastCmd = 0, lastRunaway = 0, dirty = false; // dirty: electrodes or the guard were changed, so the next run needs a reset
+function startRun(owner, demo) {
   if (!st.live || !serial) return { ok: false, error: 'QNX is starting' };
   if (st.run) return { ok: true, sent: st.run.sent, joined: true };
-  const sent = SHORT[st.nextSent]; st.nextSent = (st.nextSent + 1) % SHORT.length;
-  st.run = { owner, sent, until: Date.now() + RUN_MAX, t: Date.now() };
+  let sent, pre = '';
+  if (demo) { dirty = true; sent = DEMO_SENT; pre = 'quillctl guard ' + demo + '; quillctl autocut 12 top 1 500'; }
+  else { sent = SHORT[st.nextSent]; st.nextSent = (st.nextSent + 1) % SHORT.length; }
+  st.run = { owner, sent, until: Date.now() + RUN_MAX, t: Date.now(), demo: demo || null };
+  if (pre) { const e = { t: Date.now(), cmd: pre, owner }; st.cmds.push(e); if (st.cmds.length > 20) st.cmds.shift(); broadcast('cmd', e); }
   // type once the guest runs again; if its echo does not come back, type it again
   const t0 = Date.now(), seen = () => st.console.some((e) => e.t >= t0 && e.line === 'quillctl play ' + sent);
-  resume().then(() => setTimeout(() => { typeLine('quillctl play ' + sent); setTimeout(() => { if (!seen() && st.run && st.run.sent === sent) typeLine('quillctl play ' + sent); }, 2500); }, 400));
+  resume().then(() => setTimeout(() => { if (pre) typeLine(pre); typeLine('quillctl play ' + sent); setTimeout(() => { if (!seen() && st.run && st.run.sent === sent) typeLine('quillctl play ' + sent); }, 2500); }, 400));
   const e = { t: Date.now(), cmd: 'quillctl play ' + sent, owner }; st.cmds.push(e); if (st.cmds.length > 20) st.cmds.shift(); broadcast('cmd', e);
   broadcast('state', state());
   return { ok: true, sent };
@@ -170,20 +179,27 @@ function endRun() {
   st.run = null; broadcast('state', state());
   // the next visitor starts clean
   // pause before cortexd's rest between sentences ends (about 0.8 s after this line at this pace), so the finished sentence stays on screen
-  typeLine('quillctl restore; quillctl guard on'); pauseSoon(300);
+  if (dirty) { dirty = false; typeLine('quillctl autocut 0; quillctl restore; quillctl guard on'); }
+  pauseSoon(300);
 }
 setInterval(() => { if (st.run && Date.now() > st.run.until) endRun(); }, 1000);
 async function doCmd(name, owner) {
   if (name === 'run') return startRun(owner);
+  if (DEMOS[name]) {
+    if (st.run) return { ok: false, error: 'Sentence ' + (st.run.sent + 1) + ' is still running; press again when it ends.' };
+    return startRun(owner, DEMOS[name]);
+  }
   if (!CMDS[name]) return { ok: false, error: 'unknown command' };
   if (!st.live || !serial) return { ok: false, error: 'QNX is starting' };
-  if (Date.now() - lastCmd < 800) return { ok: false, error: 'one command at a time' };
-  lastCmd = Date.now();
+  if (Date.now() - lastCmd < 800) return { ok: false, error: 'Not sent: one command per second, and another one just went.' };
+  if (name.startsWith('runaway') && Date.now() - lastRunaway < 6000) return { ok: false, error: 'Not sent: a runaway is still spinning.' };
+  lastCmd = Date.now(); if (name.startsWith('runaway')) lastRunaway = Date.now();
   if (name !== 'probe' && !st.run) {
     const r = startRun(owner); if (!r.ok) return r;
     await new Promise((ok) => setTimeout(ok, 3000));   // let the sentence start, then apply the command to it
   }
   if (name === 'probe' && !st.run) { await resume(); pauseSoon(4000); }
+  if (['cut', 'restore', 'guard-on', 'guard-off'].includes(name)) dirty = true;
   typeLine(CMDS[name]);
   const e = { t: Date.now(), cmd: CMDS[name], owner };
   st.cmds.push(e); if (st.cmds.length > 20) st.cmds.shift();

@@ -145,7 +145,6 @@ function setRun(r) {
 }
 
 // ---------- live QNX ----------
-let guardOn = true, cutOn = false;
 const ME = (() => { try { let v = localStorage.getItem('quill-id'); if (!v) { v = Math.random().toString(36).slice(2, 12); localStorage.setItem('quill-id', v); } return v; } catch { return Math.random().toString(36).slice(2, 12); } })();
 let LS = { running: false, run: null }, skew = 0;
 function live() {
@@ -153,20 +152,20 @@ function live() {
   const pill = $('livePill');
   const setLive = (v) => { pill.textContent = v ? 'live' : 'starting…'; pill.className = 'pill' + (v ? ' on' : ''); runUI(); };
   const con = $('console');
-  let echo = null;   // a command this page typed is shown once as "# cmd"; QNX's own echo of it is not repeated
-  const addLine = (l) => { if (echo && l.trim() === echo) { echo = null; return; } con.textContent += l + '\n'; const lines = con.textContent.split('\n'); if (lines.length > 120) con.textContent = lines.slice(-120).join('\n'); con.scrollTop = con.scrollHeight; };
+  const echoes = [];   // a command this page typed is shown once as "# cmd"; QNX's own echo of it is not repeated
+  const addLine = (l) => { const k = echoes.indexOf(l.trim()); if (k >= 0) { echoes.splice(k, 1); return; } con.textContent += l + '\n'; const lines = con.textContent.split('\n'); if (lines.length > 120) con.textContent = lines.slice(-120).join('\n'); con.scrollTop = con.scrollHeight; };
   es.addEventListener('hello', (m) => { const h = JSON.parse(m.data); hostText(h.host); skew = Date.now() - h.now; LIVE = h.live; setLive(h.live); con.textContent = ''; for (const e of h.console || []) addLine(e.line); if (h.pidin) procs(h.pidin); if (h.snap) snap(h.snap); if (h.state) state(h.state); });
   es.addEventListener('live', (m) => { LIVE = JSON.parse(m.data).live; setLive(LIVE); });
   es.addEventListener('console', (m) => addLine(JSON.parse(m.data).line));
   es.addEventListener('pidin', (m) => procs(JSON.parse(m.data).rows));
-  es.addEventListener('cmd', (m) => { const c = JSON.parse(m.data); addLine('# ' + c.cmd); echo = c.cmd.trim(); });
+  es.addEventListener('cmd', (m) => { const c = JSON.parse(m.data); addLine('# ' + c.cmd); echoes.push(c.cmd.trim()); if (echoes.length > 6) echoes.shift(); if (c.owner && c.owner !== ME && Date.now() - skew - c.t < 5000) ack('Another visitor sent: ' + c.cmd); });
   es.addEventListener('snap', (m) => snap(JSON.parse(m.data)));
   es.addEventListener('state', (m) => state(JSON.parse(m.data)));
   setInterval(runUI, 1000);
 }
 let LIVE = false;
 const HOST_TEXT = {
-  kvm: 'The same QNX image runs right now under KVM on a CPU core of its own (on the Intel laptop the benches ran on, at real-time priority), at T5\'s real pace: a step every 20 ms, a 20 ms deadline, and a watchdog that kills a hung decoder after 50 ms. This web server relays its console and its decoder. Press the button and QNX decodes one of T5\'s sentences while you watch; then crash or hang the decoder and see it come back. If that machine is offline, this server boots the image itself on an emulated CPU instead.',
+  kvm: 'The same QNX image runs right now under KVM on the Intel laptop the benches ran on, on a CPU core of its own at real-time priority, at T5\'s real pace: a step every 20 ms, a 20 ms deadline, and a watchdog that kills a hung decoder after 50 ms. That core is not fenced as tightly as the bench cores, so a step can be late now and then; the page counts every one. This web server relays its console and its decoder. Press the button and QNX decodes one of T5\'s sentences while you watch; then crash or hang the decoder and see it come back. If that machine is offline, this server boots the image itself on an emulated CPU instead.',
   emulated: null,
 };
 let SUB0 = null;
@@ -176,8 +175,9 @@ function state(s) { LS = s; runUI(); if (lastSnap) snap(lastSnap); }
 function runUI() {
   $('bRun').disabled = !LIVE || !!LS.run;
   $('bRun').textContent = LS.run ? 'Decoding sentence ' + (LS.run.sent + 1) + '…' : 'Decode a sentence live';
-  for (const id of ['bCrash', 'bHang', 'bCut', 'bGuard']) $(id).disabled = !LIVE;
-  $('runState').textContent = !LIVE ? 'QNX is booting.' : LS.run ? 'QNX is decoding sentence ' + (LS.run.sent + 1) + ' of 63. Everyone on this page shares it, and any button works now. Cut the electrodes with the guard on and the sentence goes on; on the next sentence switch the guard off first, and it stops.'
+  for (const id of ['bCrash', 'bHang', 'bRunFifo', 'bRunSS']) $(id).disabled = !LIVE;
+  for (const id of ['bDemoOff', 'bDemoOn']) $(id).disabled = !LIVE || !!LS.run;
+  $('runState').textContent = !LIVE ? 'QNX is booting.' : LS.run ? 'QNX is decoding sentence ' + (LS.run.sent + 1) + ' of 63' + (LS.run.demo ? ', with 12 electrodes cut halfway and the guard ' + LS.run.demo : '') + '. Everyone on this page shares this run, and anyone\'s button acts on it.'
     : 'QNX is paused. Any button starts a sentence.';
 }
 function snap(s) {
@@ -197,8 +197,6 @@ function snap(s) {
   if (s.recovering) { r.className = 'live-rec bad'; r.textContent = 'quilld restarted from its checkpoint; catching up on the bins it missed…'; }
   else if (s.restarts) { r.className = 'live-rec'; r.textContent = 'quilld has restarted ' + s.restarts + (s.restarts === 1 ? ' time' : ' times') + ' since boot (by every visitor). Last ' + (s.fault_mode === 2 ? 'hang' : s.fault_mode === 3 ? 'stall' : 'crash') + ': a new process in ' + (s.restart_us / 1000).toFixed(1) + ' ms, on time again in ' + (s.ontime_us / 1000).toFixed(1) + ' ms, ' + s.recover_late + ' late ' + (s.recover_late === 1 ? 'step' : 'steps') + ' in between.'; }
   else r.textContent = '';
-  cutOn = !!s.cut; $('bCut').textContent = cutOn ? 'Reconnect electrodes' : 'Disconnect 12 electrodes';
-  guardOn = !!s.guard; $('bGuard').textContent = 'Guard: ' + (guardOn ? 'on' : 'off');
   if (s.net_probe) $('deny').textContent = 'quillnet (net_t): open("/dev/cortex") → ' + (s.net_probe.errno ? 'errno ' + s.net_probe.errno + ', ' + s.net_probe.result : s.net_probe.result);
 }
 function procs(rows) {
@@ -212,9 +210,11 @@ function procs(rows) {
     t.appendChild(tr);
   }
 }
+let ackT = null;
+function ack(t, bad) { const n = $('cmdAck'); n.textContent = t; n.className = 'note' + (bad ? ' bad' : ''); clearTimeout(ackT); ackT = setTimeout(() => { n.textContent = ''; }, 6000); }
 async function cmd(c) {
-  try { const r = await fetch('/api/cmd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cmd: c, id: ME }) }); const j = await r.json(); if (!j.ok) $('runState').textContent = j.error; }
-  catch { $('runState').textContent = 'The server is not reachable.'; }
+  try { const r = await fetch('/api/cmd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cmd: c, id: ME }) }); const j = await r.json(); if (!j.ok) ack(j.error, true); else if (j.cmd) ack('Sent to QNX: ' + j.cmd); else if (j.joined) ack('A sentence is already running; you joined it.'); }
+  catch { ack('The server is not reachable.', true); }
 }
 
 // ---------- start ----------
@@ -225,8 +225,7 @@ async function cmd(c) {
   for (const b of document.querySelectorAll('.runs button')) { b.hidden = !IDX.runs[b.dataset.run]; b.onclick = () => setRun(b.dataset.run); }
   $('prev').onclick = () => show(cur - 1); $('next').onclick = () => show(cur + 1); $('replay').onclick = () => show(cur);
   $('bRun').onclick = () => cmd('run'); $('bCrash').onclick = () => cmd('crash'); $('bHang').onclick = () => cmd('hang');
-  $('bCut').onclick = () => cmd(cutOn ? 'restore' : 'cut');
-  $('bGuard').onclick = () => cmd(guardOn ? 'guard-off' : 'guard-on'); $('bProbe').onclick = () => cmd('probe');
+  $('bRunFifo').onclick = () => cmd('runaway-fifo'); $('bRunSS').onclick = () => cmd('runaway-ss'); $('bDemoOff').onclick = () => cmd('demo-off'); $('bDemoOn').onclick = () => cmd('demo-on'); $('bProbe').onclick = () => cmd('probe');
   setRun('A');
   live();
 })();
