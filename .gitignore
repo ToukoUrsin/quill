@@ -4,3 +4,4 @@ eval/quill_eval
 data/
 node_modules/
 *.serial
+!evidence/**/*.serial
