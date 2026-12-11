@@ -1,0 +1,12 @@
+# Bench G: as A, and the decoder thread hangs (spins at FIFO 50) halfway through every sentence. Setup: hog c & hog m & quillctl autofault hang 500
+wait quilld: network loaded 300
+sleep 3
+send hog c & hog m & quillctl autofault hang 500
+sleep 1
+stream on
+send quillctl goto 0; echo BENCH''START
+wait BENCHSTART 10
+wait QUILL trial=62 4500
+stream off
+send kill %1 %2; quillctl show; echo BENCH''END
+wait BENCHEND 30

@@ -17,6 +17,7 @@
   <SLM:component name="quill-quilld">
     <SLM:depend state="stateless">quill-cortexd</SLM:depend>
     <SLM:command>/system/bin/quilld</SLM:command>
+    <SLM:args>__QUILLD_ARGS__</SLM:args>
     <SLM:waitfor wait="pathname">/dev/quill</SLM:waitfor>
     <SLM:repair>restart</SLM:repair>
     <SLM:stdout iomode="a">__DEVC_PATH__</SLM:stdout>

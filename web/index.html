@@ -45,10 +45,12 @@
     </div>
 
     <div class="runs" role="tablist" aria-label="Recorded runs">
-      <button role="tab" data-run="A" class="on">Decoder first, CPU flooded</button>
-      <button role="tab" data-run="D">12 electrodes fail mid-sentence</button>
-      <button role="tab" data-run="E">Same failure, no guard</button>
-      <button role="tab" data-run="B">Decoder demoted to the load's priority</button>
+      <button role="tab" data-run="A" class="on">CPU flooded</button>
+      <button role="tab" data-run="D">12 electrodes fail</button>
+      <button role="tab" data-run="E">…with no guard</button>
+      <button role="tab" data-run="F">Decoder crashes</button>
+      <button role="tab" data-run="G">Decoder hangs</button>
+      <button role="tab" data-run="B">Decoder demoted</button>
     </div>
     <p class="run-note" id="runNote"></p>
   </section>
@@ -58,19 +60,23 @@
       <h2>QNX, running right now</h2>
       <span class="pill" id="livePill">starting…</span>
     </div>
-    <p class="sub">The same QNX image boots on this web server. The CPU here is emulated in software (QEMU without KVM) and runs several times slower than real hardware, so cortexd plays T5's signals at 0.4× speed and the deadline stretches with it. The real-time results above come from a real CPU core.</p>
+    <p class="sub">The same QNX image boots on this web server. Press the button and QNX decodes one of T5's sentences while you watch; then crash or hang the decoder and see it come back. The CPU here is emulated in software (QEMU, no KVM), several times slower than real hardware, so cortexd plays the signals at 0.4× speed and each step's deadline stretches from 20 ms to 50 ms. Between visitors the emulator is paused, and QNX's clock stops with it. The real-time results above come from a real CPU core.</p>
     <div class="live-grid">
       <div class="card">
-        <h3>Decoding now</h3>
+        <h3>Decode a sentence on QNX</h3>
+        <button id="bRun" class="primary">Decode a sentence live</button>
+        <p class="muted small" id="runState">QNX is paused until someone presses the button.</p>
         <p class="live-text" id="liveText">…</p>
-        <p class="live-dl" id="liveDl"></p>
         <p class="muted" id="liveTruth"></p>
-        <div class="btns">
-          <button id="bCut">Disconnect 12 electrodes</button>
-          <button id="bRestore" class="ghost">Reconnect</button>
+        <p class="live-dl" id="liveDl"></p>
+        <p class="live-rec" id="liveRec"></p>
+        <div class="btns" id="faultBtns">
+          <button id="bCrash">Crash quilld</button>
+          <button id="bHang">Hang quilld</button>
+          <button id="bCut" class="ghost">Disconnect 12 electrodes</button>
           <button id="bGuard" class="ghost">Guard: on</button>
         </div>
-        <p class="muted small" id="cmdNote"></p>
+        <p class="muted small" id="cmdNote">Crash: quilld is killed (SIGKILL) at its next step. Hang: it stops stepping, and its watchdog kills it. Either way a new decoder process restores the last checkpoint and replays the bins it missed.</p>
       </div>
       <div class="card">
         <h3>Who may touch the electrodes</h3>
@@ -89,8 +95,8 @@
     <h2>How it works</h2>
     <ol class="flow">
       <li><b>cortexd</b> <code>cortex_t</code><span>A resource manager at <code>/dev/cortex</code>. A 10 ms timer releases one bin of T5's recorded electrode counts per tick, at the pace they were recorded.</span></li>
-      <li><b>quilld</b> <code>quill_t</code><span>Reads <code>/dev/cortex</code> at SCHED_FIFO 50 and runs one 20 ms step of the published handwriting network (two GRU layers, written in C). Counts every step that ends more than 20 ms after its tick. A guard feeds lost electrodes their calibration mean.</span></li>
-      <li><b>quillnet</b> <code>net_t</code><span>The only process with a socket. Reads text and counters from <code>/dev/quill</code>. The security policy gives it no right to connect to <code>/dev/cortex</code>.</span></li>
+      <li><b>quilld</b> <code>quill_t</code><span>Reads <code>/dev/cortex</code> at SCHED_FIFO 50 and runs one 20 ms step of the published handwriting network (two GRU layers, written in C). Counts every step that ends more than 20 ms after its tick. A guard feeds lost electrodes their calibration mean. After every step it copies its whole state into shared memory; if the decoder process is killed or hangs, a supervisor forks a new one, which restores that checkpoint and asks cortexd to replay the bins it missed.</span></li>
+      <li><b>quillnet</b> <code>net_t</code><span>The only Quill process with a socket. Reads text and counters from <code>/dev/quill</code>. The security policy gives it no right to connect to <code>/dev/cortex</code>.</span></li>
     </ol>
     <div class="facts" id="facts"></div>
     <p class="credit">Data: Willett, Avansino, Hochberg, Henderson, Shenoy, <a href="https://doi.org/10.1038/s41586-021-03506-2">High-performance brain-to-text communication via handwriting</a>, Nature 2021; recordings and network weights released CC0 on <a href="https://doi.org/10.5061/dryad.wh70rxwmv">Dryad</a>. T5 is a BrainGate clinical trial participant. Quill is not a medical device.</p>

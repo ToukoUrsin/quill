@@ -6,6 +6,7 @@
 #ifndef QUILL_CORE_H
 #define QUILL_CORE_H
 #include <stdint.h>
+#include <stddef.h>
 #define QC_NI 192      /* electrodes (two 96-channel Utah arrays) */
 #define QC_NH 512      /* GRU units per layer */
 #define QC_NO 32       /* 31 characters + new-character signal */
@@ -39,6 +40,8 @@ typedef struct {
 } qc_state;
 
 int  qc_load(qc_model *m, const char *base_path, const char *day_path);
+/* point the shared network at weights already in memory, laid out as in base_path; returns the floats used */
+size_t qc_map(qc_model *m, const float *base);
 void qc_begin(qc_state *s, const qc_model *m, const float *norm /* mean[192], sd[192] */, int guard);
 /* one 20 ms step with two new 10 ms bins; writes 0 or 1 characters to out, returns the count */
 int  qc_push(qc_state *s, const uint8_t *bin_a, const uint8_t *bin_b, char *out);

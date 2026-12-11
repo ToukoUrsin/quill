@@ -3,6 +3,4 @@ image/vm*/
 eval/quill_eval
 data/
 node_modules/
-*.stream.jsonl
-__pycache__/
-tools/export/out/
+*.serial

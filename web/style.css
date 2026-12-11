@@ -60,6 +60,7 @@ h3{font-size:14px;margin:0 0 8px;color:var(--mute);font-weight:600}
 .procs tr.ours td{color:var(--ink);font-weight:600}.procs tr:not(.ours) td{color:#9a9ca3}
 .deny{font:13px ui-monospace,Menlo,monospace;background:#fff3f2;color:var(--red);padding:8px 10px;border-radius:8px;margin:10px 0}
 .console{font:12px/1.5 ui-monospace,Menlo,monospace;background:#16181d;color:#d7dae0;border-radius:10px;padding:12px;height:190px;overflow:auto;margin:0;white-space:pre-wrap}
+.console:empty::before{content:"QNX's serial console. Its output appears here as soon as QNX is up.";color:#8a8f98}
 .flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .flow li{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .flow b{font-size:17px}.flow code{font-size:12px;color:var(--blue);margin-left:6px}
@@ -74,3 +75,7 @@ h3{font-size:14px;margin:0 0 8px;color:var(--mute);font-weight:600}
   .written{font-size:27px;line-height:40px;min-height:120px}.paper{min-height:300px}.written{background-size:100% 40px}
   .caret{height:27px}
 }
+
+button.primary{background:var(--blue);border-color:var(--blue);font-size:15px;padding:10px 18px;margin:2px 0 6px}
+.live-rec{font-size:14px;color:var(--green);min-height:1.2em;margin:4px 0 8px}
+.live-rec.bad{color:var(--red)}

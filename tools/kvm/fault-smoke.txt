@@ -1,0 +1,13 @@
+# Crash and hang recovery, once each, in sentence 0
+wait quilld: network loaded 300
+sleep 3
+send quillctl goto 0
+sleep 5
+send quillctl crash
+wait QUILL recover 60
+sleep 3
+send quillctl hang
+wait QUILL recover 60
+wait QUILL trial=0 120
+send ls -l /dev/shmem; quillctl show; echo DO''NE
+wait DONE 30

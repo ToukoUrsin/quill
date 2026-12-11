@@ -24,8 +24,9 @@
 typedef struct { char name[64]; char day[32]; long nb, nb_rec; uint8_t *bins; float norm[2*QUILL_NCH]; } trial_t;
 static trial_t T[MAXT]; static int ntr;
 static quill_bin_t ring[RING]; static volatile uint32_t cur;          /* newest released seq (0 = none yet) */
-static uint8_t cut[QUILL_NCH]; static int ncut; static uint32_t overruns, stalls; static int goto_trial = -1;
+static uint8_t cut[QUILL_NCH]; static int ncut; static uint32_t overruns, stalls; static int goto_trial = -1, play_trial = -1;
 static quill_autocut_t ac; static uint8_t acut[QUILL_NCH]; static long acut_at = -1;
+static quill_autofault_t af; static long afault_at = -1;
 static uint32_t pace_us = 10000; static int rest_bins = 150; static int once = 0;
 static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
 typedef struct { iofunc_ocb_t o; uint32_t next; } ocb_t;
@@ -101,8 +102,15 @@ static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb)
     break; }
   case DCMD_CORTEX_RESTORE: memset(cut, 0, sizeof cut); ncut = 0; printf("cortexd: all electrodes reconnected\n"); break;
   case DCMD_CORTEX_GOTO: goto_trial = *(int32_t *)d; break;
+  case DCMD_CORTEX_PLAY: play_trial = *(int32_t *)d; break;   /* like GOTO, but now: the current sentence stops, a short rest, then this one */
   case DCMD_CORTEX_AUTOCUT: ac = *(quill_autocut_t *)d; if (ac.k < 0) ac.k = 0; if (ac.k > QUILL_NCH) ac.k = QUILL_NCH;
     printf("cortexd: bench mode: %d electrodes (%s) disconnected at %d/1000 of every sentence\n", ac.k, ac.mode == 1 ? "busiest first" : "random", ac.permille); break;
+  case DCMD_CORTEX_SEEK: {     /* a restarted reader picks up where its checkpoint ends: nothing recorded is lost */
+    uint32_t s = *(uint32_t *)d; ocb_t *o = (ocb_t *)ocb;
+    if ((int32_t)(s - (cur + 1)) > 0 || cur + 1 - s >= RING - 8) { pthread_mutex_unlock(&mu); return ERANGE; }
+    o->next = s; break; }
+  case DCMD_CORTEX_AUTOFAULT: af = *(quill_autofault_t *)d;
+    printf("cortexd: bench mode: the decoder %s at %d/1000 of every sentence\n", af.mode == 1 ? "crashes" : af.mode == 2 ? "hangs" : "runs normally", af.permille); break;
   case DCMD_CORTEX_STATS: {
     quill_cortex_stats_t *s = d; memset(s, 0, sizeof *s);
     s->seq = cur; s->trial = cur_trial; s->ntrials = ntr; s->readers = nreaders; s->ncut = ncut; s->overruns = overruns; s->pace_us = pace_us;
@@ -140,17 +148,20 @@ static void *ticker(void *a) {
       printf("cortexd: %ld ms gap in the tick, schedule restarted\n", (long)((int64_t)(last - cur) * pace_us / 1000)); fflush(stdout);
       t0ns = nowns; s0 = cur + 1; last = s0; stalls++; }
     while ((int32_t)(last - cur) > 0) {
+    if (play_trial >= 0 && play_trial < ntr) { tr = play_trial; play_trial = -1; pos = -10; played = 0; }
     uint32_t s = cur + 1; quill_bin_t *b = &ring[s % RING];
     b->seq = s; b->pace_us = pace_us; b->ncut = ncut; b->flags = 0;
     if (pos < 0 || (once && played)) { b->flags = QB_REST; b->trial = tr; memset(b->ch, 0, QUILL_NCH); if (pos < 0) pos++; }
     else {
       trial_t *t = &T[tr]; b->trial = tr; cur_trial = tr;
-      if (pos == 0) { acut_at = -1; if (ac.k > 0) { pick(t->norm, ac.k, ac.mode, ac.seed, acut); acut_at = (long)(t->nb_rec * (ac.permille / 1000.0)); } }
+      if (pos == 0) { acut_at = -1; if (ac.k > 0) { pick(t->norm, ac.k, ac.mode, ac.seed, acut); acut_at = (long)(t->nb_rec * (ac.permille / 1000.0)); }
+                      afault_at = af.mode ? (long)(t->nb_rec * (af.permille / 1000.0)) : -1; }
       memcpy(b->ch, t->bins + pos * QUILL_NCH, QUILL_NCH);
       for (int c = 0; c < QUILL_NCH; c++) if (cut[c] || (acut_at >= 0 && pos >= acut_at && acut[c])) b->ch[c] = 0;
       b->ncut = ncut + (acut_at >= 0 && pos >= acut_at ? ac.k : 0);
       if (pos == 0) b->flags |= QB_START;
       if (pos == t->nb - 1) b->flags |= QB_END;
+      if (pos == afault_at) b->flags |= af.mode == 2 ? QB_HANG : QB_CRASH;
       if (++pos >= t->nb) {
         pos = -rest_bins;
         if (goto_trial >= 0 && goto_trial < ntr) { tr = goto_trial; goto_trial = -1; }

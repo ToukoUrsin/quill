@@ -124,6 +124,9 @@ function play(d, bits, s) {
     $('worst').className = L[4] > 20000 ? 'late' : '';
     const cutOn = cutSet && d.cut_at != null && bin >= d.cut_at && bin < d.nb;
     $('deadNote').textContent = cutOn ? '12 electrodes disconnected' + (run === 'D' ? '; the guard is covering them.' : '.') : '';
+    if (d.recover && d.fault_at != null && bin >= d.fault_at) { const R = d.recover;
+      $('deadNote').textContent = (R.mode === 2 ? 'The decoder hung; its watchdog killed it.' : 'The decoder was killed (SIGKILL).') + ' A new process ran ' + ms(R.restart_us) + ' later and was on time again after ' + ms(R.ontime_us) + '; ' + R.late + ' late ' + (R.late === 1 ? 'step' : 'steps') + '.'; }
+    if (!d.final) $('deadNote').textContent = 'This run ran out of time before this sentence was decoded.';
     drawRaster(null, cutOn ? cutSet : null);
     drawLat(d.lat, bin, end);
     $('clock').textContent = (Math.min(bin, end) / 100).toFixed(1) + ' s';
@@ -142,25 +145,54 @@ function setRun(r) {
 }
 
 // ---------- live QNX ----------
-let guardOn = true;
+let guardOn = true, cutOn = false;
+const ME = (() => { try { let v = localStorage.getItem('quill-id'); if (!v) { v = Math.random().toString(36).slice(2, 12); localStorage.setItem('quill-id', v); } return v; } catch { return Math.random().toString(36).slice(2, 12); } })();
+let LS = { running: false, run: null }, skew = 0;
 function live() {
   const es = new EventSource('/events');
   const pill = $('livePill');
-  const setLive = (v) => { pill.textContent = v ? 'live' : 'starting…'; pill.className = 'pill' + (v ? ' on' : ''); };
+  const setLive = (v) => { pill.textContent = v ? 'live' : 'starting…'; pill.className = 'pill' + (v ? ' on' : ''); runUI(); };
   const con = $('console');
   const addLine = (l) => { con.textContent += l + '\n'; const lines = con.textContent.split('\n'); if (lines.length > 120) con.textContent = lines.slice(-120).join('\n'); con.scrollTop = con.scrollHeight; };
-  es.addEventListener('hello', (m) => { const h = JSON.parse(m.data); setLive(h.live); con.textContent = ''; for (const e of h.console || []) addLine(e.line); if (h.pidin) procs(h.pidin); if (h.snap) snap(h.snap); });
-  es.addEventListener('live', (m) => setLive(JSON.parse(m.data).live));
+  es.addEventListener('hello', (m) => { const h = JSON.parse(m.data); skew = Date.now() - h.now; LIVE = h.live; setLive(h.live); con.textContent = ''; for (const e of h.console || []) addLine(e.line); if (h.pidin) procs(h.pidin); if (h.snap) snap(h.snap); if (h.state) state(h.state); });
+  es.addEventListener('live', (m) => { LIVE = JSON.parse(m.data).live; setLive(LIVE); });
   es.addEventListener('console', (m) => addLine(JSON.parse(m.data).line));
   es.addEventListener('pidin', (m) => procs(JSON.parse(m.data).rows));
-  es.addEventListener('cmd', (m) => { const c = JSON.parse(m.data); $('cmdNote').textContent = '# ' + c.cmd; });
+  es.addEventListener('cmd', (m) => { const c = JSON.parse(m.data); addLine('# ' + c.cmd); });
   es.addEventListener('snap', (m) => snap(JSON.parse(m.data)));
+  es.addEventListener('state', (m) => state(JSON.parse(m.data)));
+  setInterval(runUI, 1000);
+}
+let LIVE = false;
+let lastSnap = null;
+function state(s) { LS = s; runUI(); if (lastSnap) snap(lastSnap); }
+function runUI() {
+  const mine = LS.run && LS.run.owner === ME, other = LS.run && !mine;
+  const left = LS.run ? Math.max(0, Math.round((LS.run.until - (Date.now() - skew)) / 1000)) : 0;
+  $('bRun').disabled = !LIVE || !!LS.run;
+  $('bRun').textContent = mine ? 'Decoding your sentence…' : 'Decode a sentence live';
+  for (const id of ['bCrash', 'bHang', 'bCut', 'bGuard']) $(id).disabled = !mine;
+  $('runState').textContent = !LIVE ? 'QNX is booting.' : mine ? 'QNX is decoding sentence ' + (LS.run.sent + 1) + ' of 63 for you. Try the buttons below while it writes.'
+    : other ? 'Another visitor is decoding a sentence (' + left + ' s left). You can watch it here.'
+    : LS.running ? 'QNX is running.' : 'QNX is paused until someone presses the button.';
 }
 function snap(s) {
-  if (!s || s.error) return;
-  $('liveText').textContent = (s.writing ? s.text : (s.done && s.done[0] ? s.done[0].text : '')) || '…';
-  $('liveTruth').textContent = 'Prompt: ' + (s.writing ? s.truth : (s.done && s.done[0] ? s.done[0].truth : ''));
-  if (s.steps != null) $('liveDl').textContent = (s.steps - s.late).toLocaleString() + ' / ' + s.steps.toLocaleString() + ' steps on time this pass · slowest ' + (s.worst_us / 1000).toFixed(1) + ' ms · deadline ' + Math.round((s.deadline_us || 20000) / 1000) + ' ms' + (s.cut ? ' · ' + s.cut + ' electrodes disconnected' : '');
+  if (!s || s.error) { if (s && s.error) $('liveRec').textContent = 'quilld is not running: ' + s.error + ' (a new decoder process is starting)'; return; }
+  lastSnap = s;
+  const cl = (t) => (t || '').replace(/>/g, ' ').replace(/~/g, '.');
+  const last = !LS.run && s.done && s.done[0];   // between visitors: show the last finished sentence, not the one QNX paused in
+  $('liveText').textContent = cl(last ? last.text : s.writing ? s.text : (s.done && s.done[0] ? s.done[0].text : '')) || '…';
+  $('liveTruth').textContent = 'Prompt: ' + cl(last ? last.truth : s.writing ? s.truth : (s.done && s.done[0] ? s.done[0].truth : ''));
+  const tl = last ? last.late : s.trial_late != null ? s.trial_late : s.late, tw = last ? last.worst_us : s.trial_worst_us != null ? s.trial_worst_us : s.worst_us;
+  if (last || s.trial_steps != null || s.steps != null) {
+    const n = last ? last.steps : s.trial_steps != null ? s.trial_steps : s.steps;
+    $('liveDl').textContent = (n - tl).toLocaleString() + ' of ' + n.toLocaleString() + ' steps on time in ' + (last ? 'the last sentence' : 'this sentence') + ' · slowest ' + (tw / 1000).toFixed(1) + ' ms · deadline ' + Math.round((s.deadline_us || 20000) / 1000) + ' ms here' + (s.cut ? ' · ' + s.cut + ' electrodes disconnected' : '');
+  }
+  const r = $('liveRec');
+  if (s.recovering) { r.className = 'live-rec bad'; r.textContent = 'quilld restarted from its checkpoint; catching up on the bins it missed…'; }
+  else if (s.restarts) { r.className = 'live-rec'; r.textContent = 'quilld has restarted ' + s.restarts + (s.restarts === 1 ? ' time' : ' times') + ' since boot. Last time: new process running ' + (s.restart_us / 1000).toFixed(1) + ' ms after the ' + (s.fault_mode === 2 ? 'hang' : s.fault_mode === 3 ? 'stall' : 'crash') + ', back on time after ' + (s.ontime_us / 1000).toFixed(1) + ' ms, ' + s.recover_late + ' late ' + (s.recover_late === 1 ? 'step' : 'steps') + ' in between.'; }
+  else r.textContent = '';
+  cutOn = !!s.cut; $('bCut').textContent = cutOn ? 'Reconnect electrodes' : 'Disconnect 12 electrodes';
   guardOn = !!s.guard; $('bGuard').textContent = 'Guard: ' + (guardOn ? 'on' : 'off');
   if (s.net_probe) $('deny').textContent = 'quillnet (net_t): open("/dev/cortex") → ' + (s.net_probe.errno ? 'errno ' + s.net_probe.errno + ', ' + s.net_probe.result : s.net_probe.result);
 }
@@ -176,8 +208,8 @@ function procs(rows) {
   }
 }
 async function cmd(c) {
-  try { const r = await fetch('/api/cmd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cmd: c }) }); const j = await r.json(); if (!j.ok) $('cmdNote').textContent = j.error; }
-  catch { $('cmdNote').textContent = 'not reachable'; }
+  try { const r = await fetch('/api/cmd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cmd: c, id: ME }) }); const j = await r.json(); if (!j.ok) $('runState').textContent = j.error; }
+  catch { $('runState').textContent = 'The server is not reachable.'; }
 }
 
 // ---------- start ----------
@@ -185,9 +217,10 @@ async function cmd(c) {
   IDX = await getJSON('runs/index.json');
   cur = IDX.default || 0;
   $('facts').innerHTML = IDX.facts.map((f) => '<div class="fact"><b>' + f.big + '</b><span>' + f.label + '</span></div>').join('');
-  for (const b of document.querySelectorAll('.runs button')) b.onclick = () => setRun(b.dataset.run);
+  for (const b of document.querySelectorAll('.runs button')) { b.hidden = !IDX.runs[b.dataset.run]; b.onclick = () => setRun(b.dataset.run); }
   $('prev').onclick = () => show(cur - 1); $('next').onclick = () => show(cur + 1); $('replay').onclick = () => show(cur);
-  $('bCut').onclick = () => cmd('cut'); $('bRestore').onclick = () => cmd('restore');
+  $('bRun').onclick = () => cmd('run'); $('bCrash').onclick = () => cmd('crash'); $('bHang').onclick = () => cmd('hang');
+  $('bCut').onclick = () => cmd(cutOn ? 'restore' : 'cut');
   $('bGuard').onclick = () => cmd(guardOn ? 'guard-off' : 'guard-on'); $('bProbe').onclick = () => cmd('probe');
   setRun('A');
   live();

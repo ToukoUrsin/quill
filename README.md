@@ -1,9 +1,8 @@
 # Quill
 
-**Brain-to-text decoding on QNX 8.0.** Quill turns the recorded brain signals of a paralysed man into text, one decoding step every 20 ms, on QNX 8.0. The decoder never misses its deadline, even when the CPU is flooded. If electrodes fail in the middle of a sentence, it keeps writing. The network side of the system has no right to touch the raw neural data, and the kernel enforces that.
+**Brain-to-text decoding on QNX 8.0.** Quill turns the recorded brain signals of a paralysed man into text, one decoding step every 20 ms, on QNX 8.0. The decoder never misses its deadline, even when the CPU is flooded. If the decoder process crashes or hangs, a new one picks up where it left off, in milliseconds. If electrodes fail in the middle of a sentence, it keeps writing. The network side of the system has no right to touch the raw neural data, and the kernel enforces that.
 
 - Live: **https://hk-quill.fly.dev** (QNX 8.0 boots in an emulated CPU on the web server, with recorded real-time runs next to it)
-- Video: {{VIDEO}}
 - Tutorial: [docs/CODELAB.md](docs/CODELAB.md), a blocking resource manager fed by a timer pulse, plus a security policy that locks one process out of it
 
 ## T5
@@ -31,33 +30,44 @@ Three processes, started by SLM in order. Each runs under its own security polic
 | `quilld` | `quill_t` | The decoder. It runs at **SCHED_FIFO 50** with its memory locked (`mlockall`) and blocks on `/dev/cortex`. Every second bin it runs one 20 ms step of the published network, ported to C: z-scoring, Gaussian smoothing, a per-day input layer, two GRU-512 layers and a character readout. As in the paper, the second layer and the readout run on every fifth step (every 100 ms). It times each step against the bin's tick (`ClockCycles`) and counts every step that ends more than 20 ms after its tick. It serves text and counters as JSON at `/dev/quill`. |
 | `quillnet` | `net_t` | The only process with a socket (TCP 7070). It reads `/dev/quill` and nothing else. Under `image/quill.policy` it has no `channel_connect` right to `cortex_t`, so `open("/dev/cortex")` returns **EPERM**. It tries anyway every 5 s and reports the errno, and the live page shows it. |
 
+**Crash and hang recovery.** A process can die: a bug, a bad pointer, a stuck loop. On QNX that kills one process, not the system, so Quill makes the decoder a process that can be replaced:
+
+- quilld's first process is a **supervisor** at SCHED_FIFO 56. It loads the network once into shared memory (`/quill-net`), then `fork()`s the decoder and waits for it. When the decoder dies, it forks a new one at once. The policy grants `quill_t` the `fork` right for exactly this.
+- After every step the decoder copies its whole state (both GRU layers, the smoothing filters, the guard's counters, the text so far) into one of two slots of a **checkpoint** in shared memory (`/quill-ckpt`) and publishes it with a generation counter, so a crash mid-write never leaves a torn copy.
+- A new decoder maps the network, restores the newest checkpoint and asks cortexd, with `devctl(DCMD_CORTEX_SEEK)`, to replay every bin after it from its 512-bin ring. It decodes them back to back until it is on time again.
+- A **watchdog thread** at SCHED_FIFO 55 inside each decoder process kills the process if it makes no step for 50 ms (`-W`), so a hang becomes a crash and takes the same path.
+
 **The dead-electrode guard** is the part of the model that is our own. Over years, implanted electrodes get lost. When a connector fails, the channel suddenly reads zero spikes. The network has never seen that, and it reads a run of zeros as a strong negative signal, not as missing data. The guard learns each channel's firing rate from calibration. When a channel stays silent for longer than its own rate makes plausible (a run with P < 10⁻⁴, at least 500 ms), the guard feeds it its calibration mean (z = 0) until the channel fires again. It is causal, needs no retraining, and costs one counter per channel.
 
 ## Results
 
 All numbers measure our own software. They are in [web/numbers.json](web/numbers.json), with the raw logs in [evidence/](evidence/).
 
-The main run: five QNX 8.0 guests under KVM on a Dell XPS 15 7590 laptop (Intel Core i7-9750H), one vCPU each, every vCPU thread pinned to its own core at SCHED_FIFO 20 on the host, all five at once (`tools/kvm/run-pinned.sh`). Each replays all 63 held-out test sentences, 155,171 decoding steps. A step is late when it ends more than 20 ms after the tick of its bin.
+The main run: QNX 8.0 guests under KVM on a Dell XPS 15 7590 laptop (Intel Core i7-9750H, 6 cores), one vCPU each. Each guest's vCPU thread is pinned to its own core at SCHED_FIFO 20 on the host, and the guests run in a systemd slice that owns cores 1–4 and their hyperthread siblings; every other process on the laptop is held on the remaining two cores for the run (`tools/kvm/run-isolated.sh`). A, F, G and C ran at once, then D, E and B. Each replays all 63 held-out test sentences, 155,171 decoding steps. A step is late when it ends more than 20 ms after the tick of its bin.
 
 | Run | Setup | Late steps | Slowest step | Character errors |
 |---|---|---|---|---|
-| A | quilld at SCHED_FIFO 50; spin loop + 32 MB memcpy streamer at priority 10 on the same core | **0 of 155,171** | 14.5 ms | 3.4% |
-| B | quilld demoted to SCHED_RR 10, the load's own priority | 135,813 of 135,915 (55 sentences before the window closed) | 5.1 s | 22% |
-| C | no load | 0 | 16.3 ms | 3.4% |
-| D | load as A; the 12 busiest electrodes go silent halfway through each sentence; guard on | 20, in 9 sentences | 27.6 ms | 6.5% |
-| E | as D, guard off | 0 | 15.6 ms | 8.4% |
+| A | quilld at SCHED_FIFO 50; spin loop + 32 MB memcpy streamer at priority 10 on the same core | **0 of 155,171** | 15.8 ms | 3.4% |
+| F | as A, and halfway through every sentence the decoder process is killed (SIGKILL) | **0 of 155,171** | 18.0 ms | 3.4% |
+| G | as A, and halfway through every sentence the decoder hangs | 167, all while recovering (at most 4 per hang) | 72.9 ms | 3.4% |
+| C | no load | 0 | 17.3 ms | 3.4% |
+| D | load as A; the 12 busiest electrodes go silent halfway through each sentence; guard on | **0** | 13.6 ms | 6.5% |
+| E | as D, guard off | 0 | 17.7 ms | 8.4% |
+| B | quilld demoted to SCHED_RR 10, the load's own priority | 138,694 of 138,882 (59 sentences before the window closed) | 5.1 s | 13% (59 sentences) |
 
-- **Same text as offline.** In A, C, D and E, the final text on QNX equals the same C decoder run offline on Linux, letter for letter, for all 252 sentences.
-- **D's late steps** come late in the run (sentences 39–62). In each, the step started late; the decode itself never took longer than the deadline. Rerun with only two guests (`tools/kvm/run-pair.sh`), D had 0 late steps (slowest 19.8 ms) and A had 0 (16.6 ms).
-- **Earlier runs** without pinning are in `evidence/kvm/solo` (each guest alone) and `evidence/kvm/shared` (guests sharing the laptop). There, even the run with no load had late steps (4 and 53): the host's scheduler, not the load inside the guest.
+- **Crashes (F).** 63 kills, 63 recoveries. A new decoder was running a median 6.9 ms after the kill (3.5–13.7 ms) and back on time after a median 10.8 ms (5.5–17.5 ms). A step ends a mean 2.5 ms after its tick, so the replayed steps fit inside their own deadlines: not one step was late.
+- **Hangs (G).** The watchdog killed all 63 hung decoders. A hang costs more, because the watchdog waits 50 ms before it acts: a new decoder was running a median 62.7 ms after the last good step, and up to 4 steps per hang ended late before it caught up.
+- **Same text.** In every run except B, the final text on QNX equals the same C decoder run offline on Linux, letter for letter, for all 378 sentences. A crash or a hang changes no letter.
+- **Without the fence** (`evidence/kvm/unfenced`): the same image and layout, before the laptop's desktop and browser were held off the bench cores. Their processes ran beside the guests, and A had 5 late steps (slowest 21.1 ms) and F 1. The fence is part of the setup, as it would be on a device.
+- **Earlier binaries**, before the checkpoint and the supervisor, are in `evidence/kvm/pinned`, `pair`, `solo` and `shared`.
 - **The guard, offline, all 63 sentences** (`evidence/offline`): intact 3.2% → 3.4% with the guard on; 12 electrodes lost 8.4% → 6.5%; 24 lost 36.8% → 24.9%.
 
 ## Try it
 
 Open https://hk-quill.fly.dev:
 
-- **The paper** at the top replays a run recorded on QNX 8.0: letters appear at T5's own pace, and wrong letters get a red mark. The electrode map and the deadline strip move with it. The tabs switch between runs: decoder first with the CPU flooded, 12 electrodes failing mid-sentence (guard on, then off), and the decoder demoted to the load's priority.
-- **QNX, running right now** is the same image booting on the web server under QEMU without KVM. That CPU is emulated and several times slower than real hardware, so cortexd plays at 0.4× speed and the deadline stretches to match. Press *Disconnect 12 electrodes* and watch the text, the guard and the console. Press *Try it: open /dev/cortex as net_t* to have `quillctl` start as `net_t` (`on -T net_t`) and be refused by the policy. The process table is live `pidin` output with each process's security type.
+- **The paper** at the top replays a run recorded on QNX 8.0: letters appear at T5's own pace, and wrong letters get a red mark. The electrode map and the deadline strip move with it. The tabs switch between runs: decoder first with the CPU flooded, 12 electrodes failing mid-sentence (guard on, then off), the decoder demoted to the load's priority, and the decoder killed or hung halfway through every sentence.
+- **QNX, running right now** is the same image booting on the web server under QEMU without KVM. That CPU is emulated and several times slower than real hardware, so cortexd plays at 0.4× speed and the deadline stretches to match. Press *Crash quilld* or *Hang quilld* while it writes: the console shows the kill, the new decoder and how long it took, and the sentence goes on. Press *Disconnect 12 electrodes* and watch the text, the guard and the console. Press *Try it: open /dev/cortex as net_t* to have `quillctl` start as `net_t` (`on -T net_t`) and be refused by the policy. The process table is live `pidin` output with each process's security type.
 
 ## Build and run
 
@@ -67,15 +77,16 @@ You need QNX SDP 8.0 (QNX Everywhere, non-commercial licence). The target is x86
 2. **Image.** `source ~/qnx800/qnxsdp-env.sh; QNX_SDP=~/qnx800 QUILL_DATA=tools/export/out image/build.sh`. This builds the five QNX programs with `make qnx`, stages the data and runs `mkqnximage` with `image/quill.policy`.
 3. **Boot.** `image/run-qemu.sh` uses KVM when it is available. `quillctl show` prints the decoder's state, and `quillctl cut 12 top`, `restore`, `guard on|off` and `prio fifo|rr N` drive it.
 4. **Web.** `node server/server.js`, then open http://localhost:8080. The server starts QEMU itself.
-5. **Benches.** `tools/kvm/run-pinned.sh` runs all five benches at once (KVM, one vCPU each, pinned, see `tools/kvm/bench-*.txt`); `tools/kvm/run-pair.sh` runs any two. Then `tools/web/make_runs.py` turns the logs into the page's replay data and `evidence/kvm/pinned/summary.json`, and `tools/web/collect_numbers.py` writes `web/numbers.json`.
+5. **Benches.** `tools/kvm/run-isolated.sh` runs the seven benches in two batches (KVM, one vCPU each, pinned, inside the fenced slice; the scripts are `tools/kvm/bench-*.txt`); `tools/kvm/run-set.sh` runs any set side by side. Then `tools/web/make_runs.py` turns the logs into the page's replay data and `evidence/kvm/main/summary.json`, and `tools/web/collect_numbers.py` writes `web/numbers.json`.
 6. **Offline accuracy.** `eval/run_eval.sh tools/export/out evidence/offline/results.tsv`, then `python3 eval/score.py tools/export/out/manifest.json evidence/offline/results.tsv`.
 
-The policy was generated, not written by hand: an `--secpol=open` image ran every component and `secpolgenerate` recorded what each process did (`tools/kvm/gen-policy.txt`, `evidence/kvm/gen.serial`). Then two rights were removed by hand: `net_t` lost `channel_connect` to `cortex_t`, and the console gained `settypeid:net_t` so the denial can be shown.
+The policy was generated, not written by hand: an `--secpol=open` image ran every component and `secpolgenerate` recorded what each process did (`tools/kvm/gen-policy.txt`, `evidence/kvm/gen.serial`). Then three edits were made by hand, each marked in `image/quill.policy`: `net_t` lost `channel_connect` to `cortex_t`; the console gained `settypeid:net_t` so the denial can be shown; and `quill_t` gained `fork` for the supervisor.
 
 ## Limits
 
 - Quill is not a medical device and there is no implant. `cortexd` replays recordings at their real pace. The network is the one Willett et al. trained. We ported its inference to C and added the guard; we did not retrain it.
 - The real-time runs used KVM guests on an Intel i7 laptop, not certified hardware. The live page is emulated and runs at 0.4× speed.
+- The faults are injected by a test bench (`quillctl crash`, `quillctl hang`, and the benches' `autofault`), always halfway through a sentence. A crash during the checkpoint write itself is covered by the two slots, but no run aimed at that moment.
 - Error rates are per character, with no language model. The paper reports 0.89% with a language model and 5.4–5.9% online without one.
 
 ## Licence and credits

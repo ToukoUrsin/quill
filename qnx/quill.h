@@ -18,6 +18,8 @@ typedef struct {
 #define QB_START 1     /* first bin of a sentence */
 #define QB_END   2     /* last bin of a sentence */
 #define QB_REST  4     /* between sentences: no handwriting */
+#define QB_CRASH 8     /* bench: the decoder kills itself (SIGKILL) on reading this bin */
+#define QB_HANG  16    /* bench: the decoder's thread spins forever on reading this bin */
 
 typedef struct { int32_t k; int32_t mode; int32_t seed; } quill_cut_t;   /* mode 1 = busiest first, 0 = random */
 typedef struct {
@@ -29,8 +31,14 @@ typedef struct {
 #define DCMD_CORTEX_GOTO    __DIOT(_DCMD_MISC, 0x54, int32_t)
 typedef struct { int32_t k; int32_t mode; int32_t seed; int32_t permille; } quill_autocut_t;  /* bench: cut K electrodes at permille/1000 of every sentence */
 #define DCMD_CORTEX_AUTOCUT __DIOT(_DCMD_MISC, 0x55, quill_autocut_t)
+/* a restarted decoder continues from its checkpoint: deliver bins from this seq on (it must still be in the ring) */
+#define DCMD_CORTEX_SEEK    __DIOT(_DCMD_MISC, 0x56, uint32_t)
+typedef struct { int32_t mode; int32_t permille; } quill_autofault_t;  /* bench: mode 1 crash, 2 hang, 0 off, at permille/1000 of every sentence */
+#define DCMD_CORTEX_AUTOFAULT __DIOT(_DCMD_MISC, 0x57, quill_autofault_t)
+#define DCMD_CORTEX_PLAY    __DIOT(_DCMD_MISC, 0x58, int32_t)   /* play this sentence now (GOTO waits for the current one to end) */
 #define DCMD_QUILL_GUARD    __DIOT(_DCMD_MISC, 0x61, int32_t)
 #define DCMD_QUILL_RESET    __DION(_DCMD_MISC, 0x62)
 typedef struct { int32_t policy; int32_t prio; } quill_prio_t;   /* policy: SCHED_FIFO or SCHED_RR */
 #define DCMD_QUILL_PRIO     __DIOT(_DCMD_MISC, 0x63, quill_prio_t)
+#define DCMD_QUILL_FAULT    __DIOT(_DCMD_MISC, 0x64, int32_t)   /* 1: crash (SIGKILL) at the next bin, 2: hang there */
 #endif

@@ -6,7 +6,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends qemu-system-x86
 WORKDIR /app
 COPY image/run-qemu.sh image/snapshot.sh image/
 # the web server's build: same binaries and policy, cortexd plays at 0.4x (CORTEX_ARGS="-p 25000")
-# because this CPU is emulated; the deadline scales with the pace (two bin periods)
+# because this CPU is emulated; the deadline scales with the pace (two bin periods), and the decoder's
+# watchdog waits 400 ms instead of 50 (QUILLD_ARGS="-W 400")
 COPY image/vm-fly/output/ifs.bin image/vm-fly/output/disk-qemu.qcow2 image/vm/output/
 RUN image/snapshot.sh
 COPY server server

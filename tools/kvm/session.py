@@ -3,7 +3,7 @@
    session.py IMAGE_DIR ACCEL SCRIPT OUT_PREFIX [PORT]
    Writes OUT_PREFIX.serial (everything the console printed) and, while 'stream on' is active,
    OUT_PREFIX.stream.jsonl (each JSON line quillnet sent on TCP 7070, with the host time it arrived).
-   Env: PIN=CPU puts the guest's vCPU thread on that host CPU and QEMU's other threads on HOUSE (default 0,6);\n   RTPRIO=N runs the vCPU thread at SCHED_FIFO N (needs sudo).
+   Env: PIN=CPU puts the guest's vCPU thread on that host CPU and QEMU's other threads on HOUSE (default 0,6);\n   RTPRIO=N runs the vCPU thread at SCHED_FIFO N (needs sudo);\n   QEMU_LOCK=1 locks the guest's RAM (needs a memlock limit above the guest's size).
    Script lines:  send CMD | sleep S | wait REGEX [TIMEOUT_S] | stream on|off | waitcount REGEX N [TIMEOUT_S]"""
 import os, re, socket, subprocess, sys, threading, time, json
 img, accel, script, out = sys.argv[1:5]
@@ -15,6 +15,8 @@ cmd = ["qemu-system-x86_64", "-accel", accel, "-m", mem, "-smp", "1", "-cpu", "m
        "-drive", f"file={disk},if=ide,id=drv0", "-snapshot", "-display", "none", "-monitor", "none",
        "-netdev", f"user,id=net0,hostfwd=tcp:127.0.0.1:{port}-:7070", "-device", "virtio-net-pci,netdev=net0",
        "-chardev", f"socket,id=s0,path={sock},server=on,wait=off,logfile={out}.serial", "-serial", "chardev:s0"]
+if os.environ.get('QEMU_LOCK'):    # lock the guest's RAM in host memory, so the host never swaps or pages it out
+    cmd += ["-overcommit", "mem-lock=on"]
 if os.environ.get('PIN'):          # QEMU's own threads (I/O, serial) stay on the housekeeping CPUs
     cmd = ["taskset", "-c", os.environ.get('HOUSE', '0,6')] + cmd
 q = subprocess.Popen(cmd)

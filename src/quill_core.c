@@ -25,6 +25,17 @@ int qc_load(qc_model *m, const char *base, const char *day) {
   ok = (m->Wd = rd(f, QC_NI * QC_NI)) && (m->bd = rd(f, QC_NI));
   fclose(f); return ok ? 0 : -4;
 }
+/* the same layout as qc_load reads, from a block of floats already in memory (e.g. shared memory) */
+static const float *cur_; static float *take(size_t n) { const float *p = cur_; cur_ += n; return (float *)p; }
+static void mapcell(qc_cell *c, int ni) {
+  c->ni = ni; c->Wg = take((size_t)(ni + QC_NH) * 2 * QC_NH); c->bg = take(2 * QC_NH);
+  c->Wx = take((size_t)ni * QC_NH); c->bx = take(QC_NH); c->Wh = take((size_t)QC_NH * QC_NH); c->bh = take(QC_NH);
+}
+size_t qc_map(qc_model *m, const float *base) {
+  cur_ = base; mapcell(&m->L1, QC_NI); mapcell(&m->L2, QC_NH);
+  m->st = take(QC_NH); m->Wo = take(QC_NH * QC_NO); m->bo = take(QC_NO);
+  return (size_t)(cur_ - base);
+}
 static void matvec(const float *x, int n, const float *W, int m, float *y) {
   for (int i = 0; i < n; i++) { float xi = x[i]; if (xi == 0.f) continue; const float *w = W + (size_t)i * m; for (int j = 0; j < m; j++) y[j] += xi * w[j]; }
 }

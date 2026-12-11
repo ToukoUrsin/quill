@@ -3,7 +3,13 @@
    the bin's nominal 10 ms tick. A step that finishes more than two bin periods (20 ms at the recorded
    pace) after its tick is late: by then the next step's input is already waiting.
    It serves what it has written, and its counters, as JSON at /dev/quill (read-only, for the display).
-   Usage: quilld [-d dir] [-P prio] [-G] (-G: start with the dead-electrode guard off) */
+   Crash and hang recovery: after every step the decoder's whole state (network state, text, counters) is
+   copied into a shared-memory checkpoint. If the decoder process dies, quilld's supervisor (the first quilld
+   process, which only waits) forks a new one at once; it maps the network (also in shared memory) and the
+   checkpoint and asks cortexd to deliver bins from the one after it (cortexd keeps the last 5 s), so it
+   decodes exactly what the old one would have. A watchdog thread above the decoder's priority kills the
+   process if the decoder makes no step for 50 ms (-W), which turns a hang into a crash.
+   Usage: quilld [-d dir] [-P prio] [-G] [-W ms] (-G: start with the dead-electrode guard off) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -12,12 +18,15 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <pthread.h>
+#include <signal.h>
 #include <sched.h>
 #include <sys/mman.h>
 #include <sys/iofunc.h>
 #include <sys/dispatch.h>
 #include <sys/neutrino.h>
 #include <sys/syspage.h>
+#include <sys/stat.h>
+#include <sys/wait.h>
 #include "quill.h"
 #include "../src/quill_core.h"
 
@@ -32,7 +41,8 @@ static qc_model model; static qc_state st;
 /* shared with the /dev/quill thread */
 static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
 static char text[256]; static int tlen; static int cur_trial = -1; static int writing;
-static struct { char text[160]; char truth[160]; int trial; long late; long steps; uint32_t worst_us; long dead_events; int ncut; } H[HIST]; static int nh;
+typedef struct { char text[160]; char truth[160]; int trial; long late; long steps; uint32_t worst_us; long dead_events; int ncut; } hist_t;
+static hist_t H[HIST]; static int nh;
 static long steps, late, late_trial, steps_trial; static uint32_t worst_us, worst_trial; static double sum_us;
 static uint32_t lat_hist[64];    /* 0.5 ms buckets */
 static uint32_t trial_seq0; static int guard_on = 1, ncut, ndead; static long dead_events_total; static uint32_t seq;
@@ -87,19 +97,137 @@ static void account(uint64_t t_rel, uint32_t lag) {        /* mu held */
   if (us > deadline_us) { late++; late_trial++; }
   int b = us / 500; if (b > 63) b = 63; lat_hist[b]++;
 }
+/* ---- the network in shared memory: loaded from disk once, mapped read-only by every later start ---- */
+#define NET_MAGIC 0x514e4554u
+typedef struct { uint32_t magic, ready; int nt, nd; meta_t M[MAXT]; char dname[MAXD][32]; size_t base_n; float data[]; } arena_t;
+static int net_map(void) {                                   /* a restart: the weights are already there */
+  int fd = shm_open("/quill-net", O_RDONLY, 0); if (fd < 0) return -1;
+  struct stat sb; if (fstat(fd, &sb)) { close(fd); return -1; }
+  arena_t *a = mmap(NULL, sb.st_size, PROT_READ, MAP_SHARED, fd, 0); close(fd);
+  if (a == MAP_FAILED) return -1;
+  if (a->magic != NET_MAGIC || !a->ready) { munmap(a, sb.st_size); return -1; }
+  nt = a->nt; nd = a->nd; memcpy(M, a->M, sizeof M); memcpy(dname, a->dname, sizeof dname);
+  const float *p = a->data + a->base_n;
+  for (int d = 0; d < nd; d++) { dW[d] = (float *)p; p += QC_NI * QC_NI; dB[d] = (float *)p; p += QC_NI; }
+  qc_map(&model, a->data); model.Wd = dW[0]; model.bd = dB[0];
+  return 0;
+}
+static int net_load(const char *dir) {                       /* first start: read the files, then publish them */
+  if (load(dir)) return -1;
+  char b[512]; snprintf(b, sizeof b, "%s/base.f32", dir);
+  struct stat sb; if (stat(b, &sb)) return -1;
+  size_t base_n = sb.st_size / 4, tot = sizeof(arena_t) + (base_n + (size_t)nd * (QC_NI * QC_NI + QC_NI)) * 4;
+  shm_unlink("/quill-net");
+  int fd = shm_open("/quill-net", O_RDWR | O_CREAT, 0600); arena_t *a = MAP_FAILED;
+  if (fd >= 0 && !ftruncate(fd, tot)) a = mmap(NULL, tot, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+  if (fd >= 0) close(fd);
+  if (a == MAP_FAILED) { perror("quilld: /quill-net"); return -1; }
+  FILE *f = fopen(b, "rb"); if (!f || fread(a->data, 4, base_n, f) != base_n) { if (f) fclose(f); return -1; } fclose(f);
+  float *p = a->data + base_n;
+  for (int d = 0; d < nd; d++) {
+    memcpy(p, dW[d], QC_NI * QC_NI * 4); free(dW[d]); dW[d] = p; p += QC_NI * QC_NI;
+    memcpy(p, dB[d], QC_NI * 4); free(dB[d]); dB[d] = p; p += QC_NI;
+  }
+  if (qc_map(&model, a->data) != base_n) { fprintf(stderr, "quilld: %s has an unexpected size\n", b); return -1; }
+  model.Wd = dW[0]; model.bd = dB[0];
+  a->nt = nt; a->nd = nd; memcpy(a->M, M, sizeof M); memcpy(a->dname, dname, sizeof dname); a->base_n = base_n;
+  a->magic = NET_MAGIC; __atomic_store_n(&a->ready, 1, __ATOMIC_RELEASE);
+  return 0;
+}
+
+/* ---- the checkpoint: two slots in a shared-memory object, the newer one published by gen ---- */
+#define CK_MAGIC 0x51434b32u
+typedef struct {
+  uint32_t seq_done; int cur_trial, writing, flushing; uint32_t trial_seq0; int tlen; char text[256];
+  long steps, late, late_trial, steps_trial, late_dec, dead_events_total; uint32_t worst_us, worst_trial, worst_lag;
+  double sum_us; uint32_t lat_hist[64]; int guard_on, nh; hist_t H[HIST]; qc_state st;
+} ck_slot_t;
+typedef struct {
+  uint32_t magic; volatile uint32_t gen; ck_slot_t s[2];
+  uint32_t fault_seq; int fault_mode; uint64_t fault_cc;   /* the bin a bench fault fired on, and when */
+  uint32_t restarts; uint32_t restart_us, ontime_us; long recover_late;
+} ck_t;
+static int wd_ms = 50;          /* no step for this long at FIFO: hung (a step is due every 20 ms) */
+static ck_t *ck; static volatile uint32_t progress; static volatile int pending_fault; static uint32_t resume_seq;
+static int recovering; static long recover_late0; static uint64_t recover_cc0;
+static void ck_save(uint32_t seq_done, int fl) {           /* mu held, decoder thread only */
+  if (!ck) return;
+  uint32_t g = ck->gen + 1; ck_slot_t *s = &ck->s[g & 1];
+  s->seq_done = seq_done; s->cur_trial = cur_trial; s->writing = writing; s->flushing = fl; s->trial_seq0 = trial_seq0;
+  s->tlen = tlen; memcpy(s->text, text, sizeof text);
+  s->steps = steps; s->late = late; s->late_trial = late_trial; s->steps_trial = steps_trial; s->late_dec = late_dec;
+  s->dead_events_total = dead_events_total; s->worst_us = worst_us; s->worst_trial = worst_trial; s->worst_lag = worst_lag;
+  s->sum_us = sum_us; memcpy(s->lat_hist, lat_hist, sizeof lat_hist); s->guard_on = guard_on; s->nh = nh; memcpy(s->H, H, sizeof H);
+  s->st = st;
+  __atomic_store_n(&ck->gen, g, __ATOMIC_RELEASE);
+}
+static int flushing_ck;
+static uint32_t ck_restore(void) {                         /* before the decoder starts; returns the next seq to read, 0 = none */
+  if (!ck || ck->magic != CK_MAGIC || !ck->gen) return 0;
+  ck_slot_t *s = &ck->s[__atomic_load_n(&ck->gen, __ATOMIC_ACQUIRE) & 1];
+  cur_trial = s->cur_trial; writing = s->writing; flushing_ck = s->flushing; trial_seq0 = s->trial_seq0;
+  tlen = s->tlen; memcpy(text, s->text, sizeof text);
+  steps = s->steps; late = s->late; late_trial = s->late_trial; steps_trial = s->steps_trial; late_dec = s->late_dec;
+  dead_events_total = s->dead_events_total; worst_us = s->worst_us; worst_trial = s->worst_trial; worst_lag = s->worst_lag;
+  sum_us = s->sum_us; memcpy(lat_hist, s->lat_hist, sizeof lat_hist); guard_on = s->guard_on; nh = s->nh; memcpy(H, s->H, sizeof H);
+  st = s->st; st.m = &model;
+  if (cur_trial >= 0) { model.Wd = dW[M[cur_trial].d]; model.bd = dB[M[cur_trial].d]; }
+  return s->seq_done + 1;
+}
+static void fault_now(int mode, uint32_t s) {               /* decoder thread, mu not held */
+  if (ck) { ck->fault_seq = s; ck->fault_mode = mode; ck->fault_cc = ClockCycles(); }
+  if (mode == 1) raise(SIGKILL);
+  for (;;) ;                                                 /* mode 2: a hang at real-time priority */
+}
+static void *watchdog(void *a) {
+  struct sched_param sp = { .sched_priority = 55 }; pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);
+  uint32_t last = progress; int idle = 0; uint64_t last_cc = ClockCycles();
+  for (;;) {
+    struct timespec ts = { 0, 5 * 1000000L }; nanosleep(&ts, NULL);
+    if (progress != last || dec_policy != SCHED_FIFO || !progress) { last = progress; idle = 0; last_cc = ClockCycles(); continue; }   /* armed after this process's first step */
+    if ((idle += 5) >= wd_ms) {
+      if (ck) {                     /* a stall nobody injected: record when the decoder last stepped, so the restart can be timed */
+        uint32_t sd = ck->s[ck->gen & 1].seq_done;
+        if (!(ck->fault_mode && ck->fault_seq >= sd)) { ck->fault_seq = sd; ck->fault_mode = 3; ck->fault_cc = last_cc; }
+      }
+      printf("quilld: watchdog: no decoding step for %d ms, killing the decoder; a new one starts from the checkpoint\n", idle); fflush(stdout);
+      raise(SIGKILL);
+    }
+  }
+  return NULL;
+}
 static void *decoder(void *a) {
   int prio = (int)(intptr_t)a;
   struct sched_param sp = { .sched_priority = prio }; pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);
   int fd = open("/dev/cortex", O_RDONLY);
   if (fd < 0) { perror("quilld: open /dev/cortex"); exit(1); }
   quill_bin_t A, B; int have = 0; char out[64]; int flushing = 0;
+  uint32_t from = resume_seq;
+  if (from) {
+    int e = devctl(fd, DCMD_CORTEX_SEEK, &from, sizeof from, NULL);
+    pthread_mutex_lock(&mu);
+    if (e == EOK) {
+      flushing = flushing_ck; recovering = 1; recover_late0 = late; ck->restarts++;
+      recover_cc0 = ck->fault_mode && ck->fault_seq >= from - 1 ? ck->fault_cc : 0;
+      if (recover_cc0) ck->restart_us = (uint32_t)((ClockCycles() - recover_cc0) * 1000000ULL / cps);
+      if (recover_cc0) printf("quilld: restarted, checkpoint at bin %u restored, %.1f ms after the %s\n", from - 1, ck->restart_us / 1000.0,
+                              ck->fault_mode == 1 ? "crash" : ck->fault_mode == 2 ? "hang" : "stall");
+      else printf("quilld: restarted, checkpoint at bin %u restored\n", from - 1);
+    } else {
+      printf("quilld: checkpoint at bin %u is no longer in cortexd's buffer (%s): starting with the next sentence\n", from - 1, strerror(e));
+      writing = 0; cur_trial = -1;
+    }
+    pthread_mutex_unlock(&mu); fflush(stdout);
+  }
   for (;;) {
     quill_bin_t *x = have ? &B : &A;
     if (read(fd, x, sizeof *x) != sizeof *x) { perror("quilld: read /dev/cortex"); exit(1); }
+    if (pending_fault) fault_now(pending_fault, x->seq);
+    if ((x->flags & (QB_CRASH | QB_HANG)) && ck && (int32_t)(x->seq - ck->fault_seq) > 0) fault_now(x->flags & QB_HANG ? 2 : 1, x->seq);
     if (x->flags & QB_START) {               /* a new sentence: align pairs to its first bin */
       if (have) { have = 0; A = B; x = &A; }
       pthread_mutex_lock(&mu);
-      if (flushing && writing) { while (qc_flush(&st, out) >= 0) ; finish_trial(); }
+      if (flushing && writing) { while (qc_flush(&st, out) >= 0) progress++; finish_trial(); }   /* progress: the watchdog sees these steps */
       flushing = 0;
       if (x->trial == 0) { steps = late = late_dec = 0; worst_us = worst_lag = 0; sum_us = 0; memset(lat_hist, 0, sizeof lat_hist); dead_events_total = 0; }  /* counters cover one pass of the playlist */
       cur_trial = x->trial; trial_seq0 = x->seq; tlen = 0; text[0] = 0; writing = 1; late_trial = steps_trial = 0; worst_trial = 0;
@@ -121,6 +249,17 @@ static void *decoder(void *a) {
       account(B.t_rel, B.lag_us);
       if (n < 0) { finish_trial(); writing = 0; flushing = 0; }
     }
+    if (recovering) {             /* back on time: the first step that ends within its deadline */
+      uint32_t us = (uint32_t)((ClockCycles() - B.t_rel) * 1000000ULL / cps) + B.lag_us;
+      if (us <= deadline_us) {
+        recovering = 0; ck->recover_late = late - recover_late0;
+        ck->ontime_us = recover_cc0 ? (uint32_t)((ClockCycles() - recover_cc0) * 1000000ULL / cps) : 0;
+        printf("QUILL recover n=%u mode=%d restart_us=%u ontime_us=%u late=%ld trial=%d\n", ck->restarts, ck->fault_mode,
+               recover_cc0 ? ck->restart_us : 0, ck->ontime_us, ck->recover_late, cur_trial); fflush(stdout);
+      }
+    }
+    ck_save(B.seq, flushing);
+    progress++;
     pthread_mutex_unlock(&mu);
   }
   return NULL;
@@ -138,12 +277,13 @@ static int snapshot(char *p, int cap) {
   n += jstr(p + n, cap - n, cur_trial >= 0 ? M[cur_trial].name : "");
   n += snprintf(p + n, cap - n, ",\"writing\":%d,\"text\":", writing); n += jstr(p + n, cap - n, text);
   n += snprintf(p + n, cap - n, ",\"truth\":"); n += jstr(p + n, cap - n, cur_trial >= 0 ? M[cur_trial].truth : "");
-  n += snprintf(p + n, cap - n, ",\"steps\":%ld,\"late\":%ld,\"worst_us\":%u,\"mean_us\":%.0f,\"deadline_us\":%u,\"worst_lag_us\":%u,\"late_decode_only\":%ld,\"guard\":%d,\"cut\":%d,\"dead\":%d,\"dead_events\":%ld,\"trial_late\":%ld,\"trial_worst_us\":%u,\"hist\":[",
-    steps, late, worst_us, steps ? sum_us / steps : 0.0, deadline_us, worst_lag, late_dec, guard_on, ncut, ndead, dead_events_total + st.dead_events, late_trial, worst_trial);
+  n += snprintf(p + n, cap - n, ",\"steps\":%ld,\"late\":%ld,\"worst_us\":%u,\"mean_us\":%.0f,\"deadline_us\":%u,\"worst_lag_us\":%u,\"late_decode_only\":%ld,\"guard\":%d,\"cut\":%d,\"dead\":%d,\"dead_events\":%ld,\"trial_late\":%ld,\"trial_steps\":%ld,\"trial_worst_us\":%u,\"hist\":[",
+    steps, late, worst_us, steps ? sum_us / steps : 0.0, deadline_us, worst_lag, late_dec, guard_on, ncut, ndead, dead_events_total + st.dead_events, late_trial, steps_trial, worst_trial);
   for (int i = 0; i < 64; i++) n += snprintf(p + n, cap - n, "%s%u", i ? "," : "", lat_hist[i]);
   n += snprintf(p + n, cap - n, "],\"dead_ch\":[");
   int first = 1; for (int c = 0; c < QUILL_NCH; c++) if (writing && st.dead[c]) { n += snprintf(p + n, cap - n, "%s%d", first ? "" : ",", c); first = 0; }
-  n += snprintf(p + n, cap - n, "],\"policy\":\"%s\",\"prio\":%d,\"done\":[", dec_policy == SCHED_FIFO ? "FIFO" : "RR", dec_prio);
+  n += snprintf(p + n, cap - n, "],\"policy\":\"%s\",\"prio\":%d,\"restarts\":%u,\"restart_us\":%u,\"ontime_us\":%u,\"recover_late\":%ld,\"recovering\":%d,\"fault_mode\":%d,\"done\":[",
+    dec_policy == SCHED_FIFO ? "FIFO" : "RR", dec_prio, ck ? ck->restarts : 0, ck ? ck->restart_us : 0, ck ? ck->ontime_us : 0, ck ? ck->recover_late : 0, recovering, ck ? ck->fault_mode : 0);
   for (int i = 0; i < nh; i++) {
     n += snprintf(p + n, cap - n, "%s{\"trial\":%d,\"text\":", i ? "," : "", H[i].trial); n += jstr(p + n, cap - n, H[i].text);
     n += snprintf(p + n, cap - n, ",\"truth\":"); n += jstr(p + n, cap - n, H[i].truth);
@@ -174,6 +314,8 @@ static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb)
     if (pthread_setschedparam(dec_th, q->policy, &sp) == EOK) { dec_policy = q->policy; dec_prio = q->prio;
       printf("quilld: decoder now %s %d\n", q->policy == SCHED_FIFO ? "FIFO" : "RR", q->prio); }
     break; }
+  case DCMD_QUILL_FAULT: pending_fault = *(int32_t *)_DEVCTL_DATA(msg->i) == 2 ? 2 : 1;
+    printf("quilld: test bench: the decoder will %s at the next bin\n", pending_fault == 2 ? "hang" : "crash (SIGKILL)"); break;
   case DCMD_QUILL_RESET: steps = late = late_dec = 0; worst_us = worst_lag = 0; sum_us = 0; memset(lat_hist, 0, sizeof lat_hist); nh = 0; break;
   default: pthread_mutex_unlock(&mu); return ENOSYS;
   }
@@ -184,22 +326,44 @@ static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb)
 static resmgr_connect_funcs_t cf; static resmgr_io_funcs_t iof; static iofunc_attr_t attr;
 static iofunc_funcs_t ocb_funcs = { _IOFUNC_NFUNCS, qocb_calloc, qocb_free };
 static iofunc_mount_t mnt = { .funcs = &ocb_funcs };
+/* The first quilld process stays small and above everything else, and only starts decoder processes:
+   when one dies (crash, or killed by its watchdog), it forks the next at once. The new process inherits this
+   priority while it maps the network and restores the checkpoint, so a busy system cannot slow the restart;
+   then its threads drop to their own priorities. SLM restarts this supervisor if it ever dies. */
+static void supervise(int prio) {
+  struct sched_param sp = { .sched_priority = prio + 6 };
+  if (pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp)) return;   /* not allowed: run as one process */
+  for (;;) {
+    pid_t p = fork();
+    if (p == 0) return;
+    if (p < 0) { perror("quilld: fork"); sleep(1); continue; }
+    int s; while (waitpid(p, &s, 0) < 0 && errno == EINTR) ;
+    if (WIFEXITED(s)) exit(WEXITSTATUS(s));               /* a clean exit (bad arguments, missing files) is final */
+  }
+}
+
 int main(int argc, char **argv) {
   const char *dir = "/data/quill"; int prio = 50, opt;
-  while ((opt = getopt(argc, argv, "d:P:G")) != -1) switch (opt) {
-    case 'd': dir = optarg; break; case 'P': prio = atoi(optarg); break; case 'G': guard_on = 0; break; }
+  while ((opt = getopt(argc, argv, "d:P:GW:")) != -1) switch (opt) {
+    case 'd': dir = optarg; break; case 'P': prio = atoi(optarg); break; case 'G': guard_on = 0; break; case 'W': wd_ms = atoi(optarg); break; }
   cps = SYSPAGE_ENTRY(qtime)->cycles_per_sec;
-  char b[512], d0[512]; snprintf(b, sizeof b, "%s/base.f32", dir);
-  if (load(dir)) { fprintf(stderr, "quilld: nothing to decode in %s\n", dir); return 1; }
-  snprintf(d0, sizeof d0, "%s/days/%s.f32", dir, dname[0]);
-  if (qc_load(&model, b, d0)) { fprintf(stderr, "quilld: cannot load the network from %s\n", b); return 1; }
+  supervise(prio);
+  if (net_map() && net_load(dir)) { fprintf(stderr, "quilld: cannot load the network from %s\n", dir); return 1; }
   if (mlockall(MCL_CURRENT | MCL_FUTURE)) perror("quilld: mlockall");
   dispatch_t *dpp = dispatch_create(); resmgr_attr_t ra; memset(&ra, 0, sizeof ra); ra.nparts_max = 1; ra.msg_max_size = 2048;
   iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &cf, _RESMGR_IO_NFUNCS, &iof); iof.read = io_read; iof.devctl = io_devctl;
   iofunc_attr_init(&attr, S_IFCHR | 0444, NULL, NULL); attr.mount = &mnt;
   if (resmgr_attach(dpp, &ra, "/dev/quill", _FTYPE_ANY, 0, &cf, &iof, &attr) == -1) { perror("quilld: resmgr_attach /dev/quill"); return 1; }
-  printf("quilld: network loaded (%d sessions, %d sentences), guard %s, decoding at FIFO %d\n", nd, nt, guard_on ? "on" : "off", prio); fflush(stdout);
+  int sfd = shm_open("/quill-ckpt", O_RDWR | O_CREAT, 0600);
+  if (sfd < 0 || ftruncate(sfd, sizeof(ck_t)) || (ck = mmap(NULL, sizeof(ck_t), PROT_READ | PROT_WRITE, MAP_SHARED, sfd, 0)) == MAP_FAILED) {
+    perror("quilld: checkpoint"); ck = NULL;
+  } else if (ck->magic != CK_MAGIC) { memset(ck, 0, sizeof *ck); ck->magic = CK_MAGIC; }
+  resume_seq = ck_restore();
+  if (!resume_seq)
+    printf("quilld: network loaded (%d sessions, %d sentences), guard %s, decoding at FIFO %d\n", nd, nt, guard_on ? "on" : "off", prio);
+  fflush(stdout);
   dec_prio = prio; pthread_create(&dec_th, NULL, decoder, (void *)(intptr_t)prio);
+  pthread_t wd; pthread_create(&wd, NULL, watchdog, NULL);
   struct sched_param sp = { .sched_priority = 10 }; pthread_setschedparam(pthread_self(), SCHED_RR, &sp);
   dispatch_context_t *ctp = dispatch_context_alloc(dpp);
   for (;;) { ctp = dispatch_block(ctp); dispatch_handler(ctp); }
