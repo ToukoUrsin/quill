@@ -1,0 +1,35 @@
+<!-- Quill. Each process runs as its own non-root user under its own security type:
+     cortex_t  cortexd   the electrode front end, /dev/cortex
+     quill_t   quilld    the decoder, reads /dev/cortex, serves /dev/quill
+     net_t     quillnet  the only process with a socket; reads /dev/quill, may not connect to /dev/cortex
+     SLM restarts any of them that dies. -->
+  <SLM:component name="quill-cortexd">
+    <SLM:depend state="stateless">root-fs</SLM:depend>
+    <SLM:command>/system/bin/cortexd</SLM:command>
+    <SLM:args>__CORTEX_ARGS__</SLM:args>
+    <SLM:waitfor wait="pathname">/dev/cortex</SLM:waitfor>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:stdout iomode="a">__DEVC_PATH__</SLM:stdout>
+    <SLM:stderr iomode="a">__DEVC_PATH__</SLM:stderr>
+    SLMTYPE_P(cortex_t)SLMUSER_P(701)
+  </SLM:component>
+
+  <SLM:component name="quill-quilld">
+    <SLM:depend state="stateless">quill-cortexd</SLM:depend>
+    <SLM:command>/system/bin/quilld</SLM:command>
+    <SLM:waitfor wait="pathname">/dev/quill</SLM:waitfor>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:stdout iomode="a">__DEVC_PATH__</SLM:stdout>
+    <SLM:stderr iomode="a">__DEVC_PATH__</SLM:stderr>
+    SLMTYPE_P(quill_t)SLMUSER_P(702)
+  </SLM:component>
+
+  <SLM:component name="quill-net">
+    <SLM:depend state="stateless">network-init</SLM:depend>
+    <SLM:depend state="stateless">quill-quilld</SLM:depend>
+    <SLM:command>/system/bin/quillnet</SLM:command>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:stdout iomode="a">__DEVC_PATH__</SLM:stdout>
+    <SLM:stderr iomode="a">__DEVC_PATH__</SLM:stderr>
+    SLMTYPE_P(net_t)SLMUSER_P(703)
+  </SLM:component>

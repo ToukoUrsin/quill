@@ -1,0 +1,7 @@
+*
+!image/run-qemu.sh
+!image/snapshot.sh
+!image/vm-fly/output/ifs.bin
+!image/vm-fly/output/disk-qemu.qcow2
+!server/
+!web/

@@ -1,0 +1,10 @@
+[     4.2] wait quilld: network loaded ok
+[     7.2] send quillctl guard off; quillctl autocut 12 top 1 500; hog c & hog m &
+[     8.2] stream on
+[     8.2] send quillctl goto 0; echo BENCH''START
+[    10.0] wait BENCHSTART ok
+[  3151.4] wait QUILL trial=62 ok
+[  3151.4] stream off
+[  3151.4] send kill %1 %2; quillctl show; echo BENCH''END
+[  3152.4] wait BENCHEND ok
+[  3152.4] end ok

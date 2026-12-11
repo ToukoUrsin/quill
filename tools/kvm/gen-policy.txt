@@ -1,0 +1,33 @@
+# Exercise everything once on the policy-generation image, then dump the generated policy.
+wait quilld: network loaded 300
+sleep 4
+stream on
+send pidin -f an_
+sleep 2
+send quillctl stats
+send quillctl show
+send quillctl cut 12 top
+sleep 1
+send quillctl restore
+send quillctl cut 24 rand 3
+sleep 1
+send quillctl restore
+send quillctl guard off
+send quillctl guard on
+send quillctl prio rr 10
+sleep 1
+send quillctl prio fifo 50
+send quillctl reset
+send quillctl goto 1
+send hog c &
+send hog m &
+wait QUILL trial=0 120
+send slay hog
+sleep 2
+send pidin -f an_
+sleep 2
+stream off
+send echo POL''START; cat /dev/secpolgenerate/policy; echo POL''END
+wait POLEND 60
+send cat /dev/secpolgenerate/errors; echo ERR''END
+wait ERREND 30

@@ -1,0 +1,19 @@
+# The shipped image (secure policy): who runs as what, the refusal, the bench controls.
+wait quilld: network loaded 300
+sleep 6
+stream on
+send pidin -f an_
+sleep 2
+send id; on -T net_t quillctl probe; quillctl probe
+sleep 2
+send quillctl stats; quillctl show
+send quillctl cut 12 top
+wait QUILL trial=0 120
+send quillctl restore
+send hog c & hog m &
+waitcount QUILL trial= 2 120
+send kill %1 %2
+sleep 2
+stream off
+send pidin -f an_; echo SMOKE''END
+wait SMOKEEND 30

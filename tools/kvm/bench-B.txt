@@ -1,0 +1,12 @@
+# Bench B: every held-out sentence through /dev/cortex in real time. Setup: quillctl prio rr 10; hog c & hog m &
+wait quilld: network loaded 300
+sleep 3
+send quillctl prio rr 10; hog c & hog m &
+sleep 1
+stream on
+send quillctl goto 0; echo BENCH''START
+wait BENCHSTART 10
+wait QUILL trial=62 4500
+stream off
+send kill %1 %2; quillctl show; echo BENCH''END
+wait BENCHEND 30

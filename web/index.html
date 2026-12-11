@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quill: handwriting from the brain, decoded on QNX</title>
+<meta name="description" content="A paralysed man imagines writing. Quill turns his recorded brain activity into text on QNX 8.0, every 20 ms, on time.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">Q</span> Quill</div>
+  <nav><a href="#live">Live QNX</a><a href="#how">How it works</a><a href="https://github.com/ToukoUrsin/quill" rel="noopener">Code</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">T5 is paralysed from the neck down. He imagines holding a pen. These are his recorded brain signals, decoded into text by QNX.</p>
+
+    <div class="stage">
+      <article class="paper" aria-live="polite">
+        <div class="paper-head">
+          <span class="badge" id="runBadge">Recorded on QNX 8.0</span>
+          <span class="clock" id="clock">0.0 s</span>
+        </div>
+        <div class="written" id="written"><span class="caret"></span></div>
+        <div class="prompt"><span>Prompt on T5's screen</span><p id="prompt">…</p></div>
+        <div class="paper-foot">
+          <button class="ghost" id="prev" aria-label="Previous sentence">←</button>
+          <span id="sentLabel">sentence</span>
+          <button class="ghost" id="next" aria-label="Next sentence">→</button>
+          <button class="ghost" id="replay">Replay</button>
+        </div>
+      </article>
+
+      <aside class="array">
+        <canvas id="raster" width="560" height="300" aria-label="192 electrodes, lit when they fire"></canvas>
+        <div class="array-cap"><b>192 electrodes</b> in T5's motor cortex, lit as they fire (10 ms bins). <span id="deadNote"></span></div>
+        <div class="deadline">
+          <div class="dl-row"><span>Steps on time</span><b id="onTime">–</b></div>
+          <div class="dl-row"><span>Slowest step</span><b id="worst">–</b><i>deadline 20 ms</i></div>
+          <canvas id="lat" width="560" height="64" aria-label="latency of each 100 ms window against the 20 ms deadline"></canvas>
+        </div>
+      </aside>
+    </div>
+
+    <div class="runs" role="tablist" aria-label="Recorded runs">
+      <button role="tab" data-run="A" class="on">Decoder first, CPU flooded</button>
+      <button role="tab" data-run="D">12 electrodes fail mid-sentence</button>
+      <button role="tab" data-run="E">Same failure, no guard</button>
+      <button role="tab" data-run="B">Decoder demoted to the load's priority</button>
+    </div>
+    <p class="run-note" id="runNote"></p>
+  </section>
+
+  <section class="live" id="live">
+    <div class="sec-head">
+      <h2>QNX, running right now</h2>
+      <span class="pill" id="livePill">starting…</span>
+    </div>
+    <p class="sub">The same QNX image boots on this web server. The CPU here is emulated in software (QEMU without KVM) and runs several times slower than real hardware, so cortexd plays T5's signals at 0.4× speed and the deadline stretches with it. The real-time results above come from a real CPU core.</p>
+    <div class="live-grid">
+      <div class="card">
+        <h3>Decoding now</h3>
+        <p class="live-text" id="liveText">…</p>
+        <p class="live-dl" id="liveDl"></p>
+        <p class="muted" id="liveTruth"></p>
+        <div class="btns">
+          <button id="bCut">Disconnect 12 electrodes</button>
+          <button id="bRestore" class="ghost">Reconnect</button>
+          <button id="bGuard" class="ghost">Guard: on</button>
+        </div>
+        <p class="muted small" id="cmdNote"></p>
+      </div>
+      <div class="card">
+        <h3>Who may touch the electrodes</h3>
+        <table class="procs" id="procs"><tr><td class="muted">waiting for pidin…</td></tr></table>
+        <p class="deny" id="deny">…</p>
+        <button class="ghost" id="bProbe">Try it: open /dev/cortex as net_t</button>
+      </div>
+      <div class="card wide">
+        <h3>QNX console</h3>
+        <pre class="console" id="console"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How it works</h2>
+    <ol class="flow">
+      <li><b>cortexd</b> <code>cortex_t</code><span>A resource manager at <code>/dev/cortex</code>. A 10 ms timer releases one bin of T5's recorded electrode counts per tick, at the pace they were recorded.</span></li>
+      <li><b>quilld</b> <code>quill_t</code><span>Reads <code>/dev/cortex</code> at SCHED_FIFO 50 and runs one 20 ms step of the published handwriting network (two GRU layers, written in C). Counts every step that ends more than 20 ms after its tick. A guard feeds lost electrodes their calibration mean.</span></li>
+      <li><b>quillnet</b> <code>net_t</code><span>The only process with a socket. Reads text and counters from <code>/dev/quill</code>. The security policy gives it no right to connect to <code>/dev/cortex</code>.</span></li>
+    </ol>
+    <div class="facts" id="facts"></div>
+    <p class="credit">Data: Willett, Avansino, Hochberg, Henderson, Shenoy, <a href="https://doi.org/10.1038/s41586-021-03506-2">High-performance brain-to-text communication via handwriting</a>, Nature 2021; recordings and network weights released CC0 on <a href="https://doi.org/10.5061/dryad.wh70rxwmv">Dryad</a>. T5 is a BrainGate clinical trial participant. Quill is not a medical device.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

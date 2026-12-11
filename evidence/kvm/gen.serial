@@ -1,0 +1,562 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+overriding mask for controller 2, vector_base 0
+---> Starting policy generator
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+secpolgenerate: ignoring missing policy file /data/var/secpol/secpol.bin
+
+---> Loading security policy
+slog2_api: cannot connect to slogger2 server...errno=No such file or directory
+slm: [COMMAND] startup 'all'
+qh: slogger2 does not appear to be running.  Registration will be attempted when it is running.
+qh: Waiting for /dev/slog2
+slm: Component 'slog2': Mark active
+slm: Component 'pci-server': Mark active
+slm: Component 'pci-server-patchup': Mark active
+slm: Component 'devb': Mark active
+slm: Component 'root-fs': Mark active
+slm: Component 'random': Mark active
+slm: Component 'fsevmgr': Mark active
+slm: Component 'devc': Mark active
+slm: Component 'pipe': Mark active
+slm: Component 'devc-pty': Mark active
+slm: Component 'io-sock': Mark active
+slm: Component 'network-init': Mark active
+slm: Component 'console': Mark active
+slm: Component 'mqueue': Mark active
+slm: Component 'post_start': Mark active
+slm: Component 'quill-cortexd': Mark active
+slm: Component 'quill-quilld': Mark active
+slm: Component 'quill-net': Mark active
+slm: [START] Component 'slog2'
+slm: [WAITFOR] Component 'slog2'
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+Startup complete
+QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:22
+# cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
+quilld: network loaded (10 sessions, 63 sentences), guard on, decoding at FIFO 50
+pidin -f an_
+     pid name                                                                             type             
+       1 /proc/boot/procnto-smp-instr                                                     -                
+   69635 proc/boot/secpolgenerate                                                         -                
+  131074 proc/boot/slm                                                                    slm_t            
+  135172 proc/boot/slogger2                                                               slogger2_t__run  
+  135173 proc/boot/pci-server                                                             pci_server_t     
+  163846 proc/boot/devb-eide                                                              devb_t__run      
+  217095 system/bin/random                                                                random_t__run    
+  217096 proc/boot/devc-ser8250                                                           devc_con_t__run  
+  217097 system/bin/pipe                                                                  pipe_t__run      
+  217098 system/bin/devc-pty                                                              devc_pty_t__run  
+  217099 system/bin/io-sock                                                               io_sock_t__run   
+  217100 system/bin/mqueue                                                                mqueue_t__run    
+  217102 system/bin/cortexd                                                               cortex_t         
+  229392 proc/boot/fsevmgr                                                                fsevmgr_t__run   
+  229393 proc/boot/ksh                                                                    console_t        
+  311315 system/bin/dhcpcd                                                                dhcpcd_t         
+  331789 system/bin/quilld                                                                quill_t          
+  331791 system/bin/quillnet                                                              net_t            
+  389138 proc/boot/pidin                                                                  console_t        
+# quillctl stats
+seq 675 trial 0/63 readers 2 cut 0 overruns 0 pace 10000 us
+# quillctl show
+{"seq":676,"trial":0,"name":"t5.2019.05.08_2","writing":1,"text":"you ","truth":"you want me to sing?","steps":263,"late":0,"worst_us":2960,"mean_us":1450,"guard":1,"cut":0,"dead":0,"dead_events":3,"trial_late":0,"trial_worst_us":2960,"hist":[19,5,191,0,1,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dead_ch":[],"policy":"FIFO","prio":50,"done":[]}
+# quillctl cut 12 top
+cortexd: test bench disconnected 12 electrodes (busiest first)
+# quillctl restore
+cortexd: all electrodes reconnected
+# quillctl cut 24 rand 3
+cortexd: test bench disconnected 24 electrodes (random)
+# quillctl restore
+cortexd: all electrodes reconnected
+# quillctl guard off
+quilld: dead-electrode guard off
+# quillctl guard on
+quilld: dead-electrode guard on
+# quillctl prio rr 10
+quilld: decoder now RR 10
+# quillctl prio fifo 50
+quilld: decoder now FIFO 50
+# quillctl reset
+# quillctl goto 1
+# hog c &
+[1] 737298
+# hog m &
+[2] 737301
+# QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=3178 guard=1 cut=0 dead_events=43 text=you>want>me>to>ssng?
+slay hog
+slay: system/bin/hog 737298 on (tty not known) (y/N)? N
+slay: system/bin/hog 737301 on (tty not known) (y/N)? N
+# echo POL''START; cat /dev/secpolgenerate/policy; echo POL''END
+POLSTART
+# This represents a policy that should allow a system to perform all the
+# same actions as have been observed since the policy generator has been
+# running.
+
+# There have been one or more uses of secpol_resmgr_attach() that can have
+# permissions set for them in the policy. See the mount_point entries at
+# the end.
+
+# Don't want any default abilities
+type default_rules;
+allow default_rules self:ability {};
+
+type console_t;
+type cortex_t;
+type default;
+type devb_t;
+type devb_t__run;
+type devc_con_t;
+type devc_con_t__run;
+type devc_pty_t;
+type devc_pty_t__run;
+type dhcpcd_t;
+type fsevmgr_t;
+type fsevmgr_t__run;
+type io_sock_t;
+type io_sock_t__run;
+type mqueue_t;
+type mqueue_t__run;
+type net_t;
+type pci_server_t;
+type pipe_t;
+type pipe_t__run;
+type quill_t;
+type random_t;
+type random_t__run;
+type slm_t;
+type slogger2_t;
+type slogger2_t__run;
+
+ability iofunc/dup allow { root };
+ability vfs/mount-blk allow { root };
+ability vfs/pregrow allow { root };
+ability vfs/relearn allow { root };
+ability vfs/stats-clear allow { root };
+ability vfs/fs-control allow { root };
+ability network/privport allow { root };
+ability network/rawsocket allow { root };
+ability network/reuseport allow { root };
+ability network/ipsec allow { root };
+ability network/admin allow { root };
+ability network/jailroot allow { root nonroot };
+
+class slm {
+    query
+    control
+};
+
+# === Rules for type console_t ============
+allow console_t self:ability {
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    xprocess_query:20-22,24-25,33-34,37-38,43,48,701-703
+    channel_connect:devb_t,devc_con_t,cortex_t,quill_t
+};
+
+# === Rules for type cortex_t ============
+allow_attach cortex_t {
+    /dev/cortex
+};
+allow cortex_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:devb_t,devc_con_t
+};
+
+# === Rules for type default ============
+allow_link default {
+    /proc/boot/libsecpol.so.1
+};
+
+# === Rules for type devb_t ============
+allow_attach devb_t {
+    mount:/
+    /dev/hd0
+    /dev/hd0t177
+    /dev/hd0t178
+    /dev/hd0t179
+    /boot
+    /system
+    /data
+};
+allow devb_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+};
+allow devb_t self:ability {
+    setuid:20
+    setgid:20
+    mem_lock
+    interrupt:14-15
+    io:1
+    public_channel
+    channel_connect:slogger2_t,pci_server_t
+    settypeid:devb_t__run
+};
+derive_type devb_t run devb_t__run;
+
+# === Rules for type devb_t__run ============
+allow_attach devb_t__run {
+    /boot
+    /system
+    /data
+};
+allow devb_t__run self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+};
+allow devb_t__run self:ability {
+    setuid:20
+    setgid:20
+};
+
+# === Rules for type devc_con_t ============
+allow_attach devc_con_t {
+    /dev/ser1
+    /dev/ser2
+};
+allow devc_con_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    session
+    prot_exec
+    interrupt:3-4
+    io:0
+    map_fixed
+    public_channel
+    settypeid:devc_con_t__run
+};
+derive_type devc_con_t run devc_con_t__run;
+
+# === Rules for type devc_con_t__run ============
+allow devc_con_t__run self:ability {
+    nonroot
+    session
+};
+
+# === Rules for type devc_pty_t ============
+allow_attach devc_pty_t {
+    /dev/ttyp0
+    /dev/ptyp0
+    /dev/ttyp1
+    /dev/ptyp1
+    /dev/ttyp2
+    /dev/ptyp2
+    /dev/ttyp3
+    /dev/ptyp3
+    /dev/ttyp4
+    /dev/ptyp4
+    /dev/ttyp5
+    /dev/ptyp5
+    /dev/ttyp6
+    /dev/ptyp6
+    /dev/ttyp7
+    /dev/ptyp7
+};
+allow devc_pty_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:devc_pty_t__run
+};
+derive_type devc_pty_t run devc_pty_t__run;
+
+# === Rules for type dhcpcd_t ============
+allow dhcpcd_t self:ability {
+    nonroot
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    channel_connect:slogger2_t,devb_t,random_t,pipe_t,io_sock_t
+    network/privport
+    network/rawsocket
+    network/admin
+    network/jailroot
+};
+allow dhcpcd_t self:ability {
+    setuid:38
+    channel_connect:io_sock_t
+};
+
+# === Rules for type fsevmgr_t ============
+allow_attach fsevmgr_t {
+    /dev/fsmgr
+    /dev/fsnotify
+};
+allow fsevmgr_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger2_t
+    settypeid:fsevmgr_t__run
+};
+derive_type fsevmgr_t run fsevmgr_t__run;
+
+# === Rules for type io_sock_t ============
+allow_attach io_sock_t {
+    socket+:/dev/socket/1
+    socket+:/dev/socket/2
+    socket+:/dev/socket/28
+    socket+:/dev/socket/17
+    socket+:/dev/socket/38
+    socket+:/dev/socket/27
+    /dev/tun
+    /dev/tap
+    /dev/vmnet
+    mount:/
+    /dev/io-sock
+    /dev/bpf
+    /dev/netmap
+    /dev/pfil
+    /dev/pf
+};
+allow io_sock_t self:ability {
+    nonroot
+    getid
+    pathspace
+    rlimit:14
+    mem_phys:4273803264-4273807359
+    mem_lock
+    prot_exec
+    interrupt:256-258
+    io:0
+    map_fixed
+    public_channel
+    able_create
+    xprocess_query:33
+    channel_connect:slogger2_t,pci_server_t,devb_t,random_t
+    settypeid:io_sock_t__run
+};
+derive_type io_sock_t run io_sock_t__run;
+
+# === Rules for type io_sock_t__run ============
+allow io_sock_t__run self:ability {
+    nonroot
+    getid
+    channel_connect:devb_t
+};
+
+# === Rules for type mqueue_t ============
+allow_attach mqueue_t {
+    mqueue:/
+    /dev/mqueue
+};
+allow mqueue_t self:ability {
+    nonroot
+    pathspace
+    confset:19-20,32
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:mqueue_t__run
+};
+derive_type mqueue_t run mqueue_t__run;
+
+# === Rules for type net_t ============
+allow net_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    channel_connect:devc_con_t,io_sock_t,cortex_t,quill_t
+    network/jailroot
+};
+
+# === Rules for type pci_server_t ============
+allow_attach pci_server_t {
+    all+:/dev/pci/server_id_1
+};
+allow pci_server_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    mem_phys:0-4095,2147483648-2147487743,3758096384-3758100479,4026531840-4026535935,4273803264-4273807359
+    mem_peer:33
+    mem_lock
+    prot_exec
+    io:0
+    map_fixed
+    public_channel
+    xprocess_query:34
+    channel_connect:slogger2_t
+};
+
+# === Rules for type pipe_t ============
+allow_attach pipe_t {
+    pipe:/
+    /dev/pipe
+};
+allow pipe_t self:ability {
+    setuid:24
+    setgid:24
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:pipe_t__run
+};
+derive_type pipe_t run pipe_t__run;
+
+# === Rules for type pipe_t__run ============
+allow pipe_t__run self:ability {
+    setuid:24
+    setgid:24
+};
+
+# === Rules for type quill_t ============
+allow_attach quill_t {
+    /dev/quill
+};
+allow quill_t self:ability {
+    nonroot
+    pathspace
+    mem_lock
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:devb_t,devc_con_t,cortex_t
+};
+
+# === Rules for type random_t ============
+allow_attach random_t {
+    /dev/random
+    /dev/urandom
+};
+allow random_t self:ability {
+    nonroot
+    srandom
+    channel_connect:devb_t
+    settypeid:random_t__run
+};
+allow random_t self:ability {
+    setuid:22
+    setgid:22
+    pathspace
+    mem_lock
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger2_t
+};
+derive_type random_t run random_t__run;
+
+# === Rules for type random_t__run ============
+allow random_t__run self:ability {
+    nonroot
+    srandom
+};
+
+# === Rules for type slm_t ============
+allow_attach slm_t {
+    /dev/slm
+};
+allow slm_t self:ability {
+    spawn_setuid:21,25,33-34,37-38,43,48,701-703
+    spawn_setgid:21,25,33-34,37-38,43,48,701-703
+    pathspace
+    confset:2,206-207
+    spawn
+    fork
+    prot_exec
+    map_fixed
+    child_newapp
+    public_channel
+    xprocess_query:20-22,24-25,33-34,37,43,48,701
+    channel_connect:slogger2_t,pci_server_t,devb_t,random_t,devc_con_t,pipe_t,io_sock_t,mqueue_t,cortex_t,quill_t
+    settypeid:console_t,slm_t,slogger2_t,pci_server_t,devb_t,random_t,devc_con_t,pipe_t,devc_pty_t,io_sock_t,mqueue_t,cortex_t,fsevmgr_t,dhcpcd_t,quill_t,net_t
+    vfs/mount-blk
+    network/admin
+    network/jailroot
+};
+
+# === Rules for type slogger2_t ============
+allow_attach slogger2_t {
+    /dev/slog
+    /dev/slog2/notify
+    /dev/slog2/stdout
+    /dev/slog2/stderr
+    /dev/console
+};
+allow slogger2_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    xprocess_query:0,38
+    channel_connect:random_t
+    settypeid:slogger2_t__run
+};
+derive_type slogger2_t run slogger2_t__run;
+
+# === Rules for type slogger2_t__run ============
+allow slogger2_t__run self:ability {
+    nonroot
+    xprocess_query:0,38
+    channel_connect:random_t
+};
+
+# === Mount point permission rules ============
+# These represent uses of secpol_resmgr_attach(). By using mount_point
+# rules you can set the permissions used for these mount points.
+# mount_point ... /dev/console;
+# mount_point ... /dev/pci/server_id_1;
+# mount_point ... /dev/random;
+# mount_point ... /dev/ser1;
+# mount_point ... /dev/ser2;
+# mount_point ... /dev/socket/1;
+# mount_point ... /dev/socket/2;
+# mount_point ... /dev/socket/28;
+# mount_point ... /dev/socket/17;
+# mount_point ... /dev/socket/38;
+# mount_point ... /dev/socket/27;
+# mount_point ... /dev/tun;
+# mount_point ... /dev/tap;
+# mount_point ... /dev/vmnet;
+# mount_point ... /;
+# mount_point ... /dev/io-sock/;
+# mount_point ... /dev/bpf;
+# mount_point ... /dev/netmap;
+# mount_point ... /dev/pfil;
+# mount_point ... /dev/pf;
+# mount_point ... /dev/fsmgr;
+# mount_point ... /dev/fsnotify;
+POLEND
+# cat /dev/secpolgenerate/errors; echo ERR''END
+# This file represents errors that have been encountered.  These errors might be
+# expected.  Alternatively, some of these rules might need to be added to the
+# security policy.
+
+ERREND
+# 

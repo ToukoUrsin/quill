@@ -1,0 +1,110 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+overriding mask for controller 2, vector_base 0
+---> Loading security policy
+slog2_api: cannot connect to slogger2 server...errno=No such file or directory
+slm: [COMMAND] startup 'all'
+qh: slogger2 does not appear to be running.  Registration will be attempted when it is running.
+qh: Waiting for /dev/slog2
+slm: Component 'slog2': Mark active
+slm: Component 'pci-server': Mark active
+slm: Component 'pci-server-patchup': Mark active
+slm: Component 'devb': Mark active
+slm: Component 'root-fs': Mark active
+slm: Component 'random': Mark active
+slm: Component 'fsevmgr': Mark active
+slm: Component 'devc': Mark active
+slm: Component 'pipe': Mark active
+slm: Component 'devc-pty': Mark active
+slm: Component 'io-sock': Mark active
+slm: Component 'network-init': Mark active
+slm: Component 'console': Mark active
+slm: Component 'mqueue': Mark active
+slm: Component 'post_start': Mark active
+slm: Component 'quill-cortexd': Mark active
+slm: Component 'quill-quilld': Mark active
+slm: Component 'quill-net': Mark active
+slm: [START] Component 'slog2'
+slm: [WAITFOR] Component 'slog2'
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+Startup complete
+QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+To exit QEMU, type <ctrl>a x
+
+[?7h# Process count:21
+cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
+quilld: network loaded (10 sessions, 63 sentences), guard on, decoding at FIFO 50
+quillnet: open("/dev/cortex") = -1, errno 1 (Operation not permitted)
+pidin -f an_
+     pid name                                                                             type             
+       1 /proc/boot/procnto-smp-instr                                                     -                
+   20482 proc/boot/slm                                                                    slm_t            
+   24579 proc/boot/slogger2                                                               slogger2_t__run  
+   24580 proc/boot/pci-server                                                             pci_server_t     
+   53253 proc/boot/devb-eide                                                              devb_t__run      
+  106502 system/bin/random                                                                random_t__run    
+  106503 proc/boot/devc-ser8250                                                           devc_con_t__run  
+  106504 system/bin/pipe                                                                  pipe_t__run      
+  106505 system/bin/devc-pty                                                              devc_pty_t__run  
+  106506 system/bin/io-sock                                                               io_sock_t__run   
+  106507 system/bin/mqueue                                                                mqueue_t__run    
+  106509 system/bin/cortexd                                                               cortex_t         
+  114704 proc/boot/fsevmgr                                                                fsevmgr_t__run   
+  118799 proc/boot/ksh                                                                    console_t        
+  200722 system/bin/dhcpcd                                                                dhcpcd_t         
+  221196 system/bin/quilld                                                                quill_t          
+  221198 system/bin/quillnet                                                              net_t            
+  438292 system/bin/ping                                                                  dhcpcd_t         
+  438293 system/bin/ping                                                                  dhcpcd_t         
+  438294 system/bin/ping                                                                  dhcpcd_t         
+  438297 system/bin/ping                                                                  dhcpcd_t         
+  438301 system/bin/ping                                                                  dhcpcd_t         
+  438302 system/bin/ping                                                                  dhcpcd_t         
+  495633 proc/boot/pidin                                                                  console_t        
+# id; on -T net_t quillctl probe; quillctl probe
+uid=0(root) gid=0(root) groups=0(root)
+probe: open("/dev/cortex") = -1, errno 1 (Operation not permitted)
+probe: open("/dev/cortex") succeeded
+# quillctl stats; quillctl show
+seq 1043 trial 0/63 readers 2 cut 0 overruns 0 pace 10000 us
+{"seq":1044,"trial":0,"name":"t5.2019.05.08_2","writing":1,"text":"you wan","truth":"you want me to sing?","steps":447,"late":0,"worst_us":2999,"mean_us":1511,"guard":1,"cut":0,"dead":0,"dead_events":5,"trial_late":0,"trial_worst_us":2999,"hist":[26,5,330,2,1,83,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dead_ch":[],"policy":"FIFO","prio":50,"done":[]}
+# quillctl cut 12 top
+cortexd: test bench disconnected 12 electrodes (busiest first)
+# QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=2999 guard=1 cut=12 dead_events=27 text=you>want>me>to>sing>
+quillctl restore
+cortexd: all electrodes reconnected
+# hog c & hog m &
+[1] 589841
+[2] 589843
+# QUILL trial=1 name=t5.2019.05.08_5 steps=3636 late=0 worst_us=2379 guard=1 cut=0 dead_events=87 text=have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
+kill %1 %2
+# pidin -f an_; echo SMOKE''END
+     pid name                                                                             type             
+       1 /proc/boot/procnto-smp-instr                                                     -                
+   20482 proc/boot/slm                                                                    slm_t            
+   24579 proc/boot/slogger2                                                               slogger2_t__run  
+   24580 proc/boot/pci-server                                                             pci_server_t     
+   53253 proc/boot/devb-eide                                                              devb_t__run      
+  106502 system/bin/random                                                                random_t__run    
+  106503 proc/boot/devc-ser8250                                                           devc_con_t__run  
+  106504 system/bin/pipe                                                                  pipe_t__run      
+  106505 system/bin/devc-pty                                                              devc_pty_t__run  
+  106506 system/bin/io-sock                                                               io_sock_t__run   
+  106507 system/bin/mqueue                                                                mqueue_t__run    
+  106509 system/bin/cortexd                                                               cortex_t         
+  114704 proc/boot/fsevmgr                                                                fsevmgr_t__run   
+  118799 proc/boot/ksh                                                                    console_t        
+  200722 system/bin/dhcpcd                                                                dhcpcd_t         
+  221196 system/bin/quilld                                                                quill_t          
+  221198 system/bin/quillnet                                                              net_t            
+  606225 proc/boot/pidin                                                                  console_t        
+SMOKEEND
+[2] + Terminated           hog m 
+[1] - Terminated           hog c 
+# 

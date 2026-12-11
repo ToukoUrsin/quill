@@ -1,0 +1,6 @@
+    #~30.builtin (Quill: SLM starts everything)
+#if defined(OPT_SLM_yes)
+    START_P(slm_t) slm -Vv __IFS_PATH__/slm.cfg &
+#else
+    __IFS_PATH__/startup.sh
+#endif

@@ -1,0 +1,10 @@
+[     4.2] wait quilld: network loaded ok
+[     7.2] send echo idle
+[     8.2] stream on
+[     8.2] send quillctl goto 0; echo BENCH''START
+[     8.4] wait BENCHSTART ok
+[  3151.2] wait QUILL trial=62 ok
+[  3151.2] stream off
+[  3151.2] send kill %1 %2; quillctl show; echo BENCH''END
+[  3151.4] wait BENCHEND ok
+[  3151.4] end ok

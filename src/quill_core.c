@@ -1,0 +1,107 @@
+#include "quill_core.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+const char QC_CHARS[] = "abcdefghijklmnopqrstuvwxyz>,'~?";   /* '>' = space, '~' = period, as in the dataset */
+
+static float *rd(FILE *f, size_t n) {
+  float *p = malloc(n * 4);
+  if (!p || fread(p, 4, n, f) != n) { free(p); return NULL; }
+  return p;
+}
+static int rdcell(FILE *f, qc_cell *c, int ni) {
+  c->ni = ni;
+  return (c->Wg = rd(f, (size_t)(ni + QC_NH) * 2 * QC_NH)) && (c->bg = rd(f, 2 * QC_NH)) &&
+         (c->Wx = rd(f, (size_t)ni * QC_NH)) && (c->bx = rd(f, QC_NH)) &&
+         (c->Wh = rd(f, (size_t)QC_NH * QC_NH)) && (c->bh = rd(f, QC_NH));
+}
+int qc_load(qc_model *m, const char *base, const char *day) {
+  FILE *f = fopen(base, "rb"); if (!f) return -1;
+  int ok = rdcell(f, &m->L1, QC_NI) && rdcell(f, &m->L2, QC_NH) && (m->st = rd(f, QC_NH)) &&
+           (m->Wo = rd(f, QC_NH * QC_NO)) && (m->bo = rd(f, QC_NO));
+  fclose(f); if (!ok) return -2;
+  f = fopen(day, "rb"); if (!f) return -3;
+  ok = (m->Wd = rd(f, QC_NI * QC_NI)) && (m->bd = rd(f, QC_NI));
+  fclose(f); return ok ? 0 : -4;
+}
+static void matvec(const float *x, int n, const float *W, int m, float *y) {
+  for (int i = 0; i < n; i++) { float xi = x[i]; if (xi == 0.f) continue; const float *w = W + (size_t)i * m; for (int j = 0; j < m; j++) y[j] += xi * w[j]; }
+}
+static float sg(float x) { return 1.f / (1.f + expf(-x)); }
+static void gru(const qc_cell *c, const float *x, float *h) {
+  float g[2*QC_NH], a[QC_NH], b[QC_NH], xh[QC_NI + QC_NH > 2*QC_NH ? QC_NI + QC_NH : 2*QC_NH];
+  memcpy(xh, x, c->ni * 4); memcpy(xh + c->ni, h, QC_NH * 4);
+  memcpy(g, c->bg, 2*QC_NH*4); matvec(xh, c->ni + QC_NH, c->Wg, 2*QC_NH, g);
+  memcpy(a, c->bx, QC_NH*4); matvec(x, c->ni, c->Wx, QC_NH, a);
+  memcpy(b, c->bh, QC_NH*4); matvec(h, QC_NH, c->Wh, QC_NH, b);
+  for (int j = 0; j < QC_NH; j++) { float r = sg(g[j]), u = sg(g[QC_NH + j]); float cc = tanhf(a[j] + r * b[j]); h[j] = u * h[j] + (1 - u) * cc; }
+}
+void qc_begin(qc_state *s, const qc_model *m, const float *norm, int guard) {
+  memset(s, 0, sizeof *s); s->m = m; s->T = -1; s->guard = guard;
+  for (int c = 0; c < QC_NI; c++) {
+    s->mean[c] = norm[c]; s->sd[c] = norm[QC_NI + c];
+    double lam = norm[c] > 1e-4 ? norm[c] : 1e-4;      /* mean count per 10 ms bin */
+    long t = (long)ceil(log(1e4) / lam);               /* a silent run this long has P < 1e-4 */
+    s->thr[c] = t < 50 ? 50 : t;                       /* and never shorter than 500 ms */
+  }
+  float gs = 0; for (int k = -QC_RAD; k <= QC_RAD; k++) { s->gk[k + QC_RAD] = expf(-0.5f * k * k / 4.f); gs += s->gk[k + QC_RAD]; }
+  for (int k = 0; k < 2*QC_RAD+1; k++) s->gk[k] /= gs;
+  memcpy(s->h1, m->st, QC_NH * 4);
+}
+static float in_val(qc_state *s, const uint8_t *bin, int c) {
+  float v = bin[c];
+  if (s->guard) {
+    if (v > 0) { s->run[c] = 0; if (s->dead[c]) { s->dead[c] = 0; s->ndead--; } }
+    else if (++s->run[c] >= s->thr[c]) {
+      if (!s->dead[c]) { s->dead[c] = 1; s->ndead++; s->dead_events++; }
+      return s->mean[c];
+    }
+  }
+  return v;
+}
+static int emit(qc_state *s, long e, long dcp, char *out) {
+  const float *q = s->cp[dcp % (QC_OFF+3)]; int b = 0;
+  for (int k = 1; k < 31; k++) if (q[k] > q[b]) b = k;
+  *out = QC_CHARS[b]; return 1;
+}
+#define NS(i) s->ns[(i) % (QC_OFF+3)]
+/* one RNN step at position n (input already in the ring if n < T) */
+static int rnn_step(qc_state *s, char *out) {
+  const qc_model *m = s->m; long n = s->step++; long t = n - QC_RAD; int w = 0;
+  if (t < 0) return 0;
+  float x[QC_NI];
+  long T = s->T;
+  if (T < 0 || t < T) {
+    float sm[QC_NI]; memset(sm, 0, sizeof sm);
+    for (int k = -QC_RAD; k <= QC_RAD; k++) {
+      long q = t + k; if (q < 0) q = -q - 1; if (T >= 0 && q >= T) q = 2*T - q - 1;
+      const float *zq = s->z[q % QC_ZR]; float g = s->gk[k + QC_RAD];
+      for (int c = 0; c < QC_NI; c++) sm[c] += g * zq[c];
+    }
+    memcpy(x, m->bd, QC_NI * 4); matvec(sm, QC_NI, m->Wd, QC_NI, x);
+  } else memset(x, 0, sizeof x);              /* zero input flushes the 1 s output delay, as in training */
+  gru(&m->L1, x, s->h1); if (t % QC_SKIP == 0) gru(&m->L2, s->h1, s->h2);
+  float o[QC_NO]; memcpy(o, m->bo, QC_NO * 4); matvec(s->h2, QC_NH, m->Wo, QC_NO, o);
+  long d = t - QC_DELAY;
+  if (d >= 0 && (T < 0 || d < T)) { NS(d) = sg(o[31]); memcpy(s->cp[d % (QC_OFF+3)], o, 31 * 4); }
+  long e = d - QC_OFF;
+  if (e >= 1 && (T < 0 || e < T) && NS(e) > 0.3f && NS(e - 1) <= 0.3f) w += emit(s, e, e + QC_OFF, out + w);
+  if (T >= 0 && d == T - 1) {                 /* onsets in the last OFF steps: identity from the last step */
+    for (long ee = (T - QC_OFF > 1 ? T - QC_OFF : 1); ee < T; ee++)
+      if (NS(ee) > 0.3f && NS(ee - 1) <= 0.3f) w += emit(s, ee, T - 1, out + w);
+    s->done = 1;
+  }
+  return w;
+}
+int qc_push(qc_state *s, const uint8_t *a, const uint8_t *b, char *out) {
+  float *z = s->z[s->n % QC_ZR];
+  for (int c = 0; c < QC_NI; c++) z[c] = 0.5f * ((in_val(s, a, c) - s->mean[c]) / s->sd[c] + (in_val(s, b, c) - s->mean[c]) / s->sd[c]);
+  s->n++;
+  return rnn_step(s, out);
+}
+void qc_end(qc_state *s) { s->T = s->n; }
+int qc_flush(qc_state *s, char *out) {
+  if (s->done) return -1;
+  return rnn_step(s, out);
+}

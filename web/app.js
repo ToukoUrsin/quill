@@ -1,0 +1,194 @@
+'use strict';
+// Quill page: plays recorded QNX runs (text, timing) over T5's real electrode activity, and shows the live QNX guest.
+const $ = (id) => document.getElementById(id);
+const NCH = 192;
+let IDX = null, run = 'A', cur = 0, playing = null;
+const cache = new Map();
+
+async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
+async function getBin(u) { const r = await fetch(u); if (!r.ok) throw new Error(u); return new Uint8Array(await r.arrayBuffer()); }
+function load(k, f) { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); }
+const clean = (s) => s.replace(/>/g, ' ').replace(/~/g, '.');
+const fmtInt = (n) => n.toLocaleString('en-US');
+const ms = (us) => us >= 100000 ? (us / 1e6).toFixed(1) + ' s' : (us / 1000).toFixed(1) + ' ms';
+
+// ---------- alignment: which written characters differ from the prompt ----------
+function marks(text, truth) {
+  const n = text.length, m = truth.length, W = m + 1;
+  const d = new Uint16Array((n + 1) * W);
+  for (let i = 0; i <= n; i++) d[i * W] = i;
+  for (let j = 0; j <= m; j++) d[j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    d[i * W + j] = Math.min(d[(i - 1) * W + j] + 1, d[i * W + j - 1] + 1, d[(i - 1) * W + j - 1] + (text[i - 1] === truth[j - 1] ? 0 : 1));
+  // the prompt prefix the text best matches (the sentence is still being written)
+  let bj = 0; for (let j = 0; j <= m; j++) if (d[n * W + j] < d[n * W + bj]) bj = j;
+  const bad = new Array(n).fill(false); let i = n, j = bj;
+  while (i > 0) {
+    if (j > 0 && d[i * W + j] === d[(i - 1) * W + j - 1] + (text[i - 1] === truth[j - 1] ? 0 : 1)) { bad[i - 1] = text[i - 1] !== truth[j - 1]; i--; j--; }
+    else if (d[i * W + j] === d[(i - 1) * W + j] + 1) { bad[i - 1] = true; i--; }
+    else j--;
+  }
+  return bad;
+}
+let shownText = '';
+function renderText(text, truth) {
+  if (text === shownText) return;
+  const bad = marks(text, truth), el = $('written');
+  let h = '';
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i] === ' ' ? ' ' : text[i].replace(/[&<>]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[x]);
+    const cls = (bad[i] ? 'bad ' : '') + (i >= shownText.length ? 'new' : '');
+    h += cls ? '<span class="' + cls.trim() + '">' + c + '</span>' : c;
+  }
+  el.innerHTML = h + '<span class="caret"></span>';
+  shownText = text;
+}
+
+// ---------- electrode raster ----------
+const rc = $('raster'), rx = rc.getContext('2d');
+const glow = new Float32Array(NCH);
+// two 96-electrode arrays drawn as 10 x 10 grids without corners (channel order, not the physical map)
+const cells = []; {
+  const pos = []; for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) if (!((r === 0 || r === 9) && (c === 0 || c === 9))) pos.push([r, c]);
+  for (let a = 0; a < 2; a++) for (let k = 0; k < 96; k++) cells.push({ a, r: pos[k][0], c: pos[k][1] });
+}
+function drawRaster(dead, cutSet) {
+  const W = rc.width, H = rc.height, g = 26, s = 22, ox = [20, W / 2 + 10], oy = 24;
+  rx.clearRect(0, 0, W, H);
+  rx.font = '600 12px ui-sans-serif, -apple-system, sans-serif'; rx.fillStyle = '#6b6f78';
+  rx.fillText('array 1', ox[0], 14); rx.fillText('array 2', ox[1], 14);
+  for (let ch = 0; ch < NCH; ch++) {
+    const p = cells[ch], x = ox[p.a] + p.c * g, y = oy + p.r * g, v = glow[ch];
+    const isCut = cutSet && cutSet.has(ch);
+    rx.fillStyle = isCut ? '#f6dcda' : 'rgb(' + Math.round(233 - 197 * v) + ',' + Math.round(236 - 164 * v) + ',' + Math.round(243 - 27 * v) + ')';
+    rx.beginPath(); rx.roundRect(x, y, s, s, 5); rx.fill();
+    if (isCut) { rx.strokeStyle = '#c4312b'; rx.lineWidth = 2; rx.beginPath(); rx.moveTo(x + 6, y + 6); rx.lineTo(x + s - 6, y + s - 6); rx.moveTo(x + s - 6, y + 6); rx.lineTo(x + 6, y + s - 6); rx.stroke(); }
+  }
+}
+function stepGlow(bits, step) {
+  for (let ch = 0; ch < NCH; ch++) glow[ch] *= 0.80;
+  if (!bits || step < 0 || (step + 1) * 24 > bits.length) return;
+  const o = step * 24;
+  for (let ch = 0; ch < NCH; ch++) if (bits[o + (ch >> 3)] & (1 << (ch & 7))) glow[ch] = Math.min(1, glow[ch] + 0.75);
+}
+
+// ---------- latency strip ----------
+const lc = $('lat'), lx = lc.getContext('2d');
+function drawLat(lat, upto, nb) {
+  const W = lc.width, H = lc.height, top = 25000;
+  lx.clearRect(0, 0, W, H);
+  const y20 = H - (20000 / top) * (H - 6);
+  lx.strokeStyle = '#c4312b'; lx.setLineDash([4, 4]); lx.lineWidth = 1; lx.beginPath(); lx.moveTo(0, y20); lx.lineTo(W, y20); lx.stroke(); lx.setLineDash([]);
+  lx.fillStyle = '#c4312b'; lx.font = '11px ui-sans-serif, sans-serif'; lx.fillText('20 ms', W - 36, y20 - 3);
+  for (const [bin, us] of lat) {
+    if (bin > upto) break;
+    const x = (bin / nb) * W, h = Math.min(us, top) / top * (H - 6);
+    lx.fillStyle = us > 20000 ? '#c4312b' : '#2448d8';
+    lx.fillRect(x, H - h, Math.max(1.5, W / (nb / 10) - 0.5), h);
+  }
+}
+
+// ---------- playback ----------
+async function show(i, autoplay = true) {
+  cur = (i + IDX.sentences.length) % IDX.sentences.length;
+  const s = IDX.sentences[cur];
+  $('prompt').textContent = s.truth;
+  $('sentLabel').textContent = 'Sentence ' + (cur + 1) + ' of ' + IDX.sentences.length + ' · ' + s.day;
+  shownText = null; renderText('', s.truth);
+  const [d, bits] = await Promise.all([load(run + '/' + cur, () => getJSON('runs/' + run + '/' + cur + '.json')), load('r' + cur, () => getBin('raster/' + cur + '.bin'))]);
+  if (autoplay) play(d, bits, s);
+}
+function play(d, bits, s) {
+  if (playing) cancelAnimationFrame(playing.raf);
+  glow.fill(0);
+  const at = (e) => e[0] + (e[2] || 0);   // when a text change reached the screen (late runs: bin + lag)
+  const end = Math.max(d.nb + 120, d.text.length ? at(d.text[d.text.length - 1]) : 0) + 20;
+  const p = { t0: performance.now(), raf: 0 };
+  playing = p;
+  let ti = 0, li = 0, lastStep = -1;
+  const cutSet = d.cut_ch ? new Set(d.cut_ch) : null;
+  const frame = (now) => {
+    if (playing !== p) return;
+    const bin = Math.floor((now - p.t0) / 10);
+    const step = Math.floor(bin / 2);
+    for (let k = lastStep + 1; k <= step; k++) stepGlow(bits, k < d.nb / 2 ? k : -1);
+    lastStep = step;
+    while (ti + 1 < d.text.length && at(d.text[ti + 1]) <= bin) ti++;
+    renderText(d.text.length && at(d.text[0]) <= bin ? clean(d.text[ti][1]) : '', s.truth);
+    while (li + 1 < d.lat.length && d.lat[li + 1][0] <= bin) li++;
+    const L = d.lat[li] && d.lat[li][0] <= bin ? d.lat[li] : [0, 0, 0, 0, 0];
+    const steps = L[3], late = L[2];
+    $('onTime').textContent = fmtInt(steps - late) + ' / ' + fmtInt(steps);
+    $('onTime').className = late ? 'late' : '';
+    $('worst').textContent = ms(L[4]);
+    $('worst').className = L[4] > 20000 ? 'late' : '';
+    const cutOn = cutSet && d.cut_at != null && bin >= d.cut_at && bin < d.nb;
+    $('deadNote').textContent = cutOn ? '12 electrodes disconnected' + (run === 'D' ? '; the guard is covering them.' : '.') : '';
+    drawRaster(null, cutOn ? cutSet : null);
+    drawLat(d.lat, bin, end);
+    $('clock').textContent = (Math.min(bin, end) / 100).toFixed(1) + ' s';
+    if (bin < end + 300) p.raf = requestAnimationFrame(frame);
+    else setTimeout(() => { if (playing === p) show(cur + 1); }, 1200);
+  };
+  p.raf = requestAnimationFrame(frame);
+}
+function setRun(r) {
+  run = r;
+  for (const b of document.querySelectorAll('.runs button')) b.classList.toggle('on', b.dataset.run === r);
+  const R = IDX.runs[r];
+  $('runNote').textContent = R.note;
+  $('runBadge').textContent = R.badge;
+  show(cur);
+}
+
+// ---------- live QNX ----------
+let guardOn = true;
+function live() {
+  const es = new EventSource('/events');
+  const pill = $('livePill');
+  const setLive = (v) => { pill.textContent = v ? 'live' : 'starting…'; pill.className = 'pill' + (v ? ' on' : ''); };
+  const con = $('console');
+  const addLine = (l) => { con.textContent += l + '\n'; const lines = con.textContent.split('\n'); if (lines.length > 120) con.textContent = lines.slice(-120).join('\n'); con.scrollTop = con.scrollHeight; };
+  es.addEventListener('hello', (m) => { const h = JSON.parse(m.data); setLive(h.live); con.textContent = ''; for (const e of h.console || []) addLine(e.line); if (h.pidin) procs(h.pidin); if (h.snap) snap(h.snap); });
+  es.addEventListener('live', (m) => setLive(JSON.parse(m.data).live));
+  es.addEventListener('console', (m) => addLine(JSON.parse(m.data).line));
+  es.addEventListener('pidin', (m) => procs(JSON.parse(m.data).rows));
+  es.addEventListener('cmd', (m) => { const c = JSON.parse(m.data); $('cmdNote').textContent = '# ' + c.cmd; });
+  es.addEventListener('snap', (m) => snap(JSON.parse(m.data)));
+}
+function snap(s) {
+  if (!s || s.error) return;
+  $('liveText').textContent = (s.writing ? s.text : (s.done && s.done[0] ? s.done[0].text : '')) || '…';
+  $('liveTruth').textContent = 'Prompt: ' + (s.writing ? s.truth : (s.done && s.done[0] ? s.done[0].truth : ''));
+  if (s.steps != null) $('liveDl').textContent = (s.steps - s.late).toLocaleString() + ' / ' + s.steps.toLocaleString() + ' steps on time this pass · slowest ' + (s.worst_us / 1000).toFixed(1) + ' ms · deadline ' + Math.round((s.deadline_us || 20000) / 1000) + ' ms' + (s.cut ? ' · ' + s.cut + ' electrodes disconnected' : '');
+  guardOn = !!s.guard; $('bGuard').textContent = 'Guard: ' + (guardOn ? 'on' : 'off');
+  if (s.net_probe) $('deny').textContent = 'quillnet (net_t): open("/dev/cortex") → ' + (s.net_probe.errno ? 'errno ' + s.net_probe.errno + ', ' + s.net_probe.result : s.net_probe.result);
+}
+function procs(rows) {
+  const ours = { cortexd: 1, quilld: 1, quillnet: 1 };
+  const t = $('procs'); t.innerHTML = '';
+  const sorted = rows.slice().sort((a, b) => (ours[b.name.split('/').pop()] || 0) - (ours[a.name.split('/').pop()] || 0));
+  for (const r of sorted.slice(0, 9)) {
+    const n = r.name.split('/').pop(), tr = document.createElement('tr');
+    if (ours[n]) tr.className = 'ours';
+    tr.innerHTML = '<td>' + r.pid + '</td><td>' + n + '</td><td>' + r.type + '</td>';
+    t.appendChild(tr);
+  }
+}
+async function cmd(c) {
+  try { const r = await fetch('/api/cmd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cmd: c }) }); const j = await r.json(); if (!j.ok) $('cmdNote').textContent = j.error; }
+  catch { $('cmdNote').textContent = 'not reachable'; }
+}
+
+// ---------- start ----------
+(async () => {
+  IDX = await getJSON('runs/index.json');
+  cur = IDX.default || 0;
+  $('facts').innerHTML = IDX.facts.map((f) => '<div class="fact"><b>' + f.big + '</b><span>' + f.label + '</span></div>').join('');
+  for (const b of document.querySelectorAll('.runs button')) b.onclick = () => setRun(b.dataset.run);
+  $('prev').onclick = () => show(cur - 1); $('next').onclick = () => show(cur + 1); $('replay').onclick = () => show(cur);
+  $('bCut').onclick = () => cmd('cut'); $('bRestore').onclick = () => cmd('restore');
+  $('bGuard').onclick = () => cmd(guardOn ? 'guard-off' : 'guard-on'); $('bProbe').onclick = () => cmd('probe');
+  setRun('A');
+  live();
+})();

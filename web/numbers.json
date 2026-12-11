@@ -1,0 +1,249 @@
+{
+ "machine": "QNX 8.0 x86_64 guest under KVM, 1 vCPU, on a Dell XPS 15 7590 laptop (Intel Core i7-9750H, 6 cores)",
+ "data": "63 held-out sentences of participant T5 (Willett et al. 2021, Dryad doi:10.5061/dryad.wh70rxwmv), 3484 characters",
+ "deadline_ms": 20,
+ "late_means": "a decoding step that ends more than 20 ms after the tick of its bin",
+ "batch": "main run: all five benches at once as five single-vCPU guests, each guest's vCPU thread pinned to its own laptop core at SCHED_FIFO 20 on Linux, the CPU governor on performance (tools/kvm/run-pinned.sh)",
+ "runs": {
+  "A": {
+   "sentences": 63,
+   "steps": 155171,
+   "late": 0,
+   "sentences_with_late": 0,
+   "worst_ms": 14.5,
+   "setup": "decoder at SCHED_FIFO 50, spin loop + 32 MB memory streamer at priority 10 on the same core",
+   "char_errors": 117,
+   "chars": 3484,
+   "cer": 0.0336,
+   "identical_to_offline": 63
+  },
+  "B": {
+   "sentences": 55,
+   "steps": 135915,
+   "late": 135813,
+   "sentences_with_late": 55,
+   "worst_ms": 5075.1,
+   "setup": "decoder demoted to SCHED_RR 10, the load's own priority, same load",
+   "char_errors": 664,
+   "chars": 3018,
+   "cer": 0.22,
+   "identical_to_offline": 8,
+   "note": "the demoted decoder fell up to 5 s behind, so the bench window closed after 55 of 63 sentences; steps that end that late also lose bins, so its text differs from the offline decoder"
+  },
+  "C": {
+   "sentences": 63,
+   "steps": 155171,
+   "late": 0,
+   "sentences_with_late": 0,
+   "worst_ms": 16.3,
+   "setup": "no load",
+   "char_errors": 117,
+   "chars": 3484,
+   "cer": 0.0336,
+   "identical_to_offline": 63
+  },
+  "D": {
+   "sentences": 63,
+   "steps": 155171,
+   "late": 20,
+   "sentences_with_late": 9,
+   "worst_ms": 27.6,
+   "setup": "load as A; the 12 busiest electrodes go silent halfway through every sentence; guard on",
+   "char_errors": 225,
+   "chars": 3484,
+   "cer": 0.0646,
+   "identical_to_offline": 63,
+   "note": "the 20 late steps fall in 9 sentences in the last third of the run (trials 39-62); in each one the step started late, while the decode itself never took longer than the deadline (late_decode_only = 0 in the stream). Run again with only two guests (below, \"pair\"), D had none"
+  },
+  "E": {
+   "sentences": 63,
+   "steps": 155171,
+   "late": 0,
+   "sentences_with_late": 0,
+   "worst_ms": 15.6,
+   "setup": "as D with the guard off",
+   "char_errors": 294,
+   "chars": 3484,
+   "cer": 0.0844,
+   "identical_to_offline": 63
+  }
+ },
+ "parity": {
+  "sentences": 252,
+  "identical_to_offline_decoder": 252,
+  "note": "final QNX text of runs A, C, D and E compared with the same C decoder run offline on Linux"
+ },
+ "other_runs": {
+  "pair": {
+   "note": "D and A again, only these two guests, pinned as above (tools/kvm/run-pair.sh)",
+   "A": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 16.6,
+    "identical_to_offline": 63
+   },
+   "D": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 19.8,
+    "identical_to_offline": 63
+   }
+  },
+  "solo": {
+   "note": "each bench alone on the laptop, not pinned",
+   "A": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 14.6,
+    "identical_to_offline": 63
+   },
+   "C": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 4,
+    "sentences_with_late": 2,
+    "worst_ms": 22.8,
+    "identical_to_offline": 63
+   },
+   "D": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 10,
+    "sentences_with_late": 6,
+    "worst_ms": 27.7,
+    "identical_to_offline": 63
+   },
+   "E": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 11.5,
+    "identical_to_offline": 63
+   }
+  },
+  "shared": {
+   "note": "A, D and E side by side, then B and C, not pinned, normal power settings: the host's own scheduler delayed a few steps even in the idle run",
+   "A": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 2,
+    "sentences_with_late": 2,
+    "worst_ms": 22.2,
+    "identical_to_offline": 63
+   },
+   "C": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 53,
+    "sentences_with_late": 6,
+    "worst_ms": 31.2,
+    "identical_to_offline": 63
+   },
+   "D": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 2,
+    "sentences_with_late": 2,
+    "worst_ms": 22.8,
+    "identical_to_offline": 63
+   },
+   "E": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 59,
+    "sentences_with_late": 6,
+    "worst_ms": 25.6,
+    "identical_to_offline": 63
+   }
+  }
+ },
+ "guard_offline": {
+  "intact": {
+   "errors": 113,
+   "cer": 0.0324,
+   "ci95": [
+    0.0253,
+    0.0399
+   ]
+  },
+  "intactg": {
+   "errors": 117,
+   "cer": 0.0336,
+   "ci95": [
+    0.0263,
+    0.0408
+   ]
+  },
+  "top12": {
+   "errors": 294,
+   "cer": 0.0844,
+   "ci95": [
+    0.0558,
+    0.122
+   ]
+  },
+  "top12g": {
+   "errors": 225,
+   "cer": 0.0646,
+   "ci95": [
+    0.0431,
+    0.0928
+   ]
+  },
+  "top24": {
+   "errors": 1282,
+   "cer": 0.368,
+   "ci95": [
+    0.3285,
+    0.4014
+   ]
+  },
+  "top24g": {
+   "errors": 869,
+   "cer": 0.2494,
+   "ci95": [
+    0.2032,
+    0.2955
+   ]
+  },
+  "rand24s1": {
+   "errors": 159,
+   "cer": 0.0456,
+   "ci95": [
+    0.0369,
+    0.0547
+   ]
+  },
+  "rand24s1g": {
+   "errors": 150,
+   "cer": 0.0431,
+   "ci95": [
+    0.0344,
+    0.0519
+   ]
+  },
+  "rand48s1": {
+   "errors": 249,
+   "cer": 0.0715,
+   "ci95": [
+    0.0591,
+    0.0851
+   ]
+  },
+  "rand48s1g": {
+   "errors": 219,
+   "cer": 0.0629,
+   "ci95": [
+    0.0505,
+    0.0766
+   ]
+  }
+ }
+}
