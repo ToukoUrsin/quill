@@ -60,7 +60,7 @@
       <h2>QNX, running right now</h2>
       <span class="pill" id="livePill">starting…</span>
     </div>
-    <p class="sub">The same QNX image boots on this web server. Press the button and QNX decodes one of T5's sentences while you watch; then crash or hang the decoder and see it come back. The CPU here is emulated in software (QEMU, no KVM), several times slower than real hardware, so cortexd plays the signals at 0.4× speed and each step's deadline stretches from 20 ms to 50 ms. Between visitors the emulator is paused, and QNX's clock stops with it. The real-time results above come from a real CPU core.</p>
+    <p class="sub" id="liveSub">The same QNX image boots on this web server. Press the button and QNX decodes one of T5's sentences while you watch; then crash or hang the decoder and see it come back. The CPU here is emulated in software (QEMU, no KVM), several times slower than real hardware, so cortexd plays the signals at 0.4× speed, each step's deadline stretches from 20 ms to 50 ms, and the watchdog waits 400 ms instead of 50 ms before it kills a hung decoder. Between visitors the emulator is paused, and QNX's clock stops with it. The real-time results above come from a real CPU core.</p>
     <div class="live-grid">
       <div class="card">
         <h3>Decode a sentence on QNX</h3>

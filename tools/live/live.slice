@@ -1,0 +1,4 @@
+[Unit]
+Description=The Quill live demo's own core (CPU 5 and its hyperthread sibling 11)
+[Slice]
+AllowedCPUs=5,11

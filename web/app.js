@@ -117,7 +117,7 @@ function play(d, bits, s) {
     renderText(d.text.length && at(d.text[0]) <= bin ? clean(d.text[ti][1]) : '', s.truth);
     while (li + 1 < d.lat.length && d.lat[li + 1][0] <= bin) li++;
     const L = d.lat[li] && d.lat[li][0] <= bin ? d.lat[li] : [0, 0, 0, 0, 0];
-    const steps = L[3], late = L[2];
+    const steps = L[3], late = Math.min(L[2], L[3]);
     $('onTime').textContent = fmtInt(steps - late) + ' / ' + fmtInt(steps);
     $('onTime').className = late ? 'late' : '';
     $('worst').textContent = ms(L[4]);
@@ -153,28 +153,32 @@ function live() {
   const pill = $('livePill');
   const setLive = (v) => { pill.textContent = v ? 'live' : 'starting…'; pill.className = 'pill' + (v ? ' on' : ''); runUI(); };
   const con = $('console');
-  const addLine = (l) => { con.textContent += l + '\n'; const lines = con.textContent.split('\n'); if (lines.length > 120) con.textContent = lines.slice(-120).join('\n'); con.scrollTop = con.scrollHeight; };
-  es.addEventListener('hello', (m) => { const h = JSON.parse(m.data); skew = Date.now() - h.now; LIVE = h.live; setLive(h.live); con.textContent = ''; for (const e of h.console || []) addLine(e.line); if (h.pidin) procs(h.pidin); if (h.snap) snap(h.snap); if (h.state) state(h.state); });
+  let echo = null;   // a command this page typed is shown once as "# cmd"; QNX's own echo of it is not repeated
+  const addLine = (l) => { if (echo && l.trim() === echo) { echo = null; return; } con.textContent += l + '\n'; const lines = con.textContent.split('\n'); if (lines.length > 120) con.textContent = lines.slice(-120).join('\n'); con.scrollTop = con.scrollHeight; };
+  es.addEventListener('hello', (m) => { const h = JSON.parse(m.data); hostText(h.host); skew = Date.now() - h.now; LIVE = h.live; setLive(h.live); con.textContent = ''; for (const e of h.console || []) addLine(e.line); if (h.pidin) procs(h.pidin); if (h.snap) snap(h.snap); if (h.state) state(h.state); });
   es.addEventListener('live', (m) => { LIVE = JSON.parse(m.data).live; setLive(LIVE); });
   es.addEventListener('console', (m) => addLine(JSON.parse(m.data).line));
   es.addEventListener('pidin', (m) => procs(JSON.parse(m.data).rows));
-  es.addEventListener('cmd', (m) => { const c = JSON.parse(m.data); addLine('# ' + c.cmd); });
+  es.addEventListener('cmd', (m) => { const c = JSON.parse(m.data); addLine('# ' + c.cmd); echo = c.cmd.trim(); });
   es.addEventListener('snap', (m) => snap(JSON.parse(m.data)));
   es.addEventListener('state', (m) => state(JSON.parse(m.data)));
   setInterval(runUI, 1000);
 }
 let LIVE = false;
+const HOST_TEXT = {
+  kvm: 'The same QNX image runs right now under KVM on a CPU core of its own (on the Intel laptop the benches ran on, at real-time priority), at T5\'s real pace: a step every 20 ms, a 20 ms deadline, and a watchdog that kills a hung decoder after 50 ms. This web server relays its console and its decoder. Press the button and QNX decodes one of T5\'s sentences while you watch; then crash or hang the decoder and see it come back. If that machine is offline, this server boots the image itself on an emulated CPU instead.',
+  emulated: null,
+};
+let SUB0 = null;
+function hostText(h) { const p = $('liveSub'); if (SUB0 === null) SUB0 = p.textContent; p.textContent = HOST_TEXT[h] || SUB0; }
 let lastSnap = null;
 function state(s) { LS = s; runUI(); if (lastSnap) snap(lastSnap); }
 function runUI() {
-  const mine = LS.run && LS.run.owner === ME, other = LS.run && !mine;
-  const left = LS.run ? Math.max(0, Math.round((LS.run.until - (Date.now() - skew)) / 1000)) : 0;
   $('bRun').disabled = !LIVE || !!LS.run;
-  $('bRun').textContent = mine ? 'Decoding your sentence…' : 'Decode a sentence live';
-  for (const id of ['bCrash', 'bHang', 'bCut', 'bGuard']) $(id).disabled = !mine;
-  $('runState').textContent = !LIVE ? 'QNX is booting.' : mine ? 'QNX is decoding sentence ' + (LS.run.sent + 1) + ' of 63 for you. Try the buttons below while it writes.'
-    : other ? 'Another visitor is decoding a sentence (' + left + ' s left). You can watch it here.'
-    : LS.running ? 'QNX is running.' : 'QNX is paused until someone presses the button.';
+  $('bRun').textContent = LS.run ? 'Decoding sentence ' + (LS.run.sent + 1) + '…' : 'Decode a sentence live';
+  for (const id of ['bCrash', 'bHang', 'bCut', 'bGuard']) $(id).disabled = !LIVE;
+  $('runState').textContent = !LIVE ? 'QNX is booting.' : LS.run ? 'QNX is decoding sentence ' + (LS.run.sent + 1) + ' of 63. Everyone on this page shares it, and any button works now. Cut the electrodes with the guard on and the sentence goes on; on the next sentence switch the guard off first, and it stops.'
+    : 'QNX is paused. Any button starts a sentence.';
 }
 function snap(s) {
   if (!s || s.error) { if (s && s.error) $('liveRec').textContent = 'quilld is not running: ' + s.error + ' (a new decoder process is starting)'; return; }
@@ -182,7 +186,8 @@ function snap(s) {
   const cl = (t) => (t || '').replace(/>/g, ' ').replace(/~/g, '.');
   const last = !LS.run && s.done && s.done[0];   // between visitors: show the last finished sentence, not the one QNX paused in
   $('liveText').textContent = cl(last ? last.text : s.writing ? s.text : (s.done && s.done[0] ? s.done[0].text : '')) || '…';
-  $('liveTruth').textContent = 'Prompt: ' + cl(last ? last.truth : s.writing ? s.truth : (s.done && s.done[0] ? s.done[0].truth : ''));
+  // while QNX writes, the prompt stays hidden so the page shows only what the decoder wrote; it appears when the sentence ends
+  $('liveTruth').textContent = LS.run && s.writing ? 'The sentence T5 was asked to write appears here when QNX finishes it.' : (last ? 'Last sentence decoded. ' : '') + 'Prompt: ' + cl(last ? last.truth : s.writing ? s.truth : (s.done && s.done[0] ? s.done[0].truth : ''));
   const tl = last ? last.late : s.trial_late != null ? s.trial_late : s.late, tw = last ? last.worst_us : s.trial_worst_us != null ? s.trial_worst_us : s.worst_us;
   if (last || s.trial_steps != null || s.steps != null) {
     const n = last ? last.steps : s.trial_steps != null ? s.trial_steps : s.steps;
@@ -190,7 +195,7 @@ function snap(s) {
   }
   const r = $('liveRec');
   if (s.recovering) { r.className = 'live-rec bad'; r.textContent = 'quilld restarted from its checkpoint; catching up on the bins it missed…'; }
-  else if (s.restarts) { r.className = 'live-rec'; r.textContent = 'quilld has restarted ' + s.restarts + (s.restarts === 1 ? ' time' : ' times') + ' since boot. Last time: new process running ' + (s.restart_us / 1000).toFixed(1) + ' ms after the ' + (s.fault_mode === 2 ? 'hang' : s.fault_mode === 3 ? 'stall' : 'crash') + ', back on time after ' + (s.ontime_us / 1000).toFixed(1) + ' ms, ' + s.recover_late + ' late ' + (s.recover_late === 1 ? 'step' : 'steps') + ' in between.'; }
+  else if (s.restarts) { r.className = 'live-rec'; r.textContent = 'quilld has restarted ' + s.restarts + (s.restarts === 1 ? ' time' : ' times') + ' since boot (by every visitor). Last ' + (s.fault_mode === 2 ? 'hang' : s.fault_mode === 3 ? 'stall' : 'crash') + ': a new process in ' + (s.restart_us / 1000).toFixed(1) + ' ms, on time again in ' + (s.ontime_us / 1000).toFixed(1) + ' ms, ' + s.recover_late + ' late ' + (s.recover_late === 1 ? 'step' : 'steps') + ' in between.'; }
   else r.textContent = '';
   cutOn = !!s.cut; $('bCut').textContent = cutOn ? 'Reconnect electrodes' : 'Disconnect 12 electrodes';
   guardOn = !!s.guard; $('bGuard').textContent = 'Guard: ' + (guardOn ? 'on' : 'off');

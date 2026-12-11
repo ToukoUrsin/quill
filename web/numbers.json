@@ -10,7 +10,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 15.8,
+   "worst_ms": 13.5,
    "setup": "decoder at SCHED_FIFO 50, spin loop + 32 MB memory streamer at priority 10 on the same core",
    "char_errors": 117,
    "chars": 3484,
@@ -18,16 +18,16 @@
    "identical_to_offline": 63
   },
   "B": {
-   "sentences": 59,
-   "steps": 138882,
-   "late": 138694,
-   "sentences_with_late": 59,
-   "worst_ms": 5066.1,
+   "sentences": 54,
+   "steps": 127916,
+   "late": 127634,
+   "sentences_with_late": 54,
+   "worst_ms": 5067.9,
    "setup": "decoder demoted to SCHED_RR 10, the load's own priority, same load",
-   "char_errors": 436,
-   "chars": 3256,
-   "cer": 0.1339,
-   "identical_to_offline": 27,
+   "char_errors": 605,
+   "chars": 3010,
+   "cer": 0.201,
+   "identical_to_offline": 16,
    "note": "the demoted decoder fell seconds behind, so the bench window closed before all 63 sentences were done; steps that end that late also lose bins, so its text differs from the offline decoder"
   },
   "C": {
@@ -35,7 +35,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 17.3,
+   "worst_ms": 18.1,
    "setup": "no load",
    "char_errors": 117,
    "chars": 3484,
@@ -47,7 +47,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 13.6,
+   "worst_ms": 12.5,
    "setup": "load as A; the 12 busiest electrodes go silent halfway through every sentence; guard on",
    "char_errors": 225,
    "chars": 3484,
@@ -59,7 +59,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 17.7,
+   "worst_ms": 11.9,
    "setup": "as D with the guard off",
    "char_errors": 294,
    "chars": 3484,
@@ -71,7 +71,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 18.0,
+   "worst_ms": 18.3,
    "setup": "as A, and halfway through every sentence the decoder process is killed (SIGKILL)",
    "char_errors": 117,
    "chars": 3484,
@@ -80,14 +80,14 @@
    "recovery": {
     "faults": 63,
     "restart_ms": {
-     "min": 3.474,
-     "median": 6.895,
-     "max": 13.658
+     "min": 4.879,
+     "median": 7.25,
+     "max": 17.827
     },
     "back_on_time_ms": {
-     "min": 5.493,
-     "median": 10.843,
-     "max": 17.451
+     "min": 6.384,
+     "median": 11.017,
+     "max": 27.351
     },
     "late_steps_during_recovery": 0,
     "most_late_in_one_recovery": 0,
@@ -98,9 +98,9 @@
   "G": {
    "sentences": 63,
    "steps": 155171,
-   "late": 167,
+   "late": 166,
    "sentences_with_late": 63,
-   "worst_ms": 72.9,
+   "worst_ms": 69.5,
    "setup": "as A, and halfway through every sentence the decoder hangs (spins without stepping); its watchdog kills it after 50 ms",
    "char_errors": 117,
    "chars": 3484,
@@ -109,17 +109,17 @@
    "recovery": {
     "faults": 63,
     "restart_ms": {
-     "min": 50.618,
-     "median": 62.659,
-     "max": 76.276
+     "min": 50.694,
+     "median": 61.599,
+     "max": 71.724
     },
     "back_on_time_ms": {
-     "min": 55.434,
-     "median": 69.539,
-     "max": 91.983
+     "min": 54.698,
+     "median": 66.209,
+     "max": 81.658
     },
-    "late_steps_during_recovery": 167,
-    "most_late_in_one_recovery": 4,
+    "late_steps_during_recovery": 166,
+    "most_late_in_one_recovery": 3,
     "watchdog_kills": 63
    },
    "late_outside_recovery": 0

@@ -2,7 +2,7 @@
 
 **Brain-to-text decoding on QNX 8.0.** Quill turns the recorded brain signals of a paralysed man into text, one decoding step every 20 ms, on QNX 8.0. The decoder never misses its deadline, even when the CPU is flooded. If the decoder process crashes or hangs, a new one picks up where it left off, in milliseconds. If electrodes fail in the middle of a sentence, it keeps writing. The network side of the system has no right to touch the raw neural data, and the kernel enforces that.
 
-- Live: **https://hk-quill.fly.dev** (QNX 8.0 boots in an emulated CPU on the web server, with recorded real-time runs next to it)
+- Live: **https://hk-quill.fly.dev** (QNX 8.0 running under KVM on its own core of the bench laptop, relayed by the web server, with recorded real-time runs next to it)
 - Tutorial: [docs/CODELAB.md](docs/CODELAB.md), a blocking resource manager fed by a timer pulse, plus a security policy that locks one process out of it
 
 ## T5
@@ -13,10 +13,10 @@ The team published the recordings and the trained network under CC0 (Dryad, doi:
 
 ## The problem
 
-In every one of these systems, decoding happens on a computer outside the skull. Neuralink's implant sends its signals to "the Neuralink Application, which decodes the data stream into actions and intents". Paradromics decodes on "a compact external computing system". Blackrock sells "a neural signal processor". That computer has two jobs that pull against each other:
+In every one of these systems, decoding happens on a computer outside the skull. Neuralink's implant sends its signals to "the Neuralink Application, which decodes the data stream into actions and intents" ([neuralink.com/technology](https://neuralink.com/technology)). Paradromics decodes on "a compact external computing system" ([paradromics.com/connexus](https://paradromics.com/connexus)). Blackrock sells "a neural signal processor" ([blackrockneurotech.com/our-tech](https://blackrockneurotech.com/our-tech)). That computer has two jobs that pull against each other:
 
 1. **A deadline.** T5's network takes one step every 20 ms. A step that runs late delays every letter after it. Meanwhile the same computer runs a radio, a display and software updates.
-2. **A wall.** Raw neural data is about as private as data gets. In the US, a BCI with a network connection is a "cyber device" under section 524B of the FD&C Act, and FDA's 2026 cybersecurity guidance asks for a security architecture. The part of the system that talks to the network should not be able to read the electrodes.
+2. **A wall.** Raw neural data is about as private as data gets. In the US, a BCI with a network connection is a "cyber device" under section 524B of the FD&C Act, and FDA's cybersecurity guidance of 3 February 2026 asks for a security architecture ([fda.gov/media/119933/download](https://www.fda.gov/media/119933/download)). The part of the system that talks to the network should not be able to read the electrodes.
 
 QNX was built for exactly this pair: a priority scheduler that is predictable, and a microkernel in which every service is a separate process whose rights the kernel checks.
 
@@ -47,17 +47,18 @@ The main run: QNX 8.0 guests under KVM on a Dell XPS 15 7590 laptop (Intel Core 
 
 | Run | Setup | Late steps | Slowest step | Character errors |
 |---|---|---|---|---|
-| A | quilld at SCHED_FIFO 50; spin loop + 32 MB memcpy streamer at priority 10 on the same core | **0 of 155,171** | 15.8 ms | 3.4% |
-| F | as A, and halfway through every sentence the decoder process is killed (SIGKILL) | **0 of 155,171** | 18.0 ms | 3.4% |
-| G | as A, and halfway through every sentence the decoder hangs | 167, all while recovering (at most 4 per hang) | 72.9 ms | 3.4% |
-| C | no load | 0 | 17.3 ms | 3.4% |
-| D | load as A; the 12 busiest electrodes go silent halfway through each sentence; guard on | **0** | 13.6 ms | 6.5% |
-| E | as D, guard off | 0 | 17.7 ms | 8.4% |
-| B | quilld demoted to SCHED_RR 10, the load's own priority | 138,694 of 138,882 (59 sentences before the window closed) | 5.1 s | 13% (59 sentences) |
+| A | quilld at SCHED_FIFO 50; spin loop + 32 MB memcpy streamer at priority 10 on the same core | **0 of 155,171** | 13.5 ms | 3.4% |
+| F | as A, and halfway through every sentence the decoder process is killed (SIGKILL) | **0 of 155,171** | 18.3 ms | 3.4% |
+| G | as A, and halfway through every sentence the decoder hangs | 166, all while recovering (at most 3 per hang) | 69.5 ms | 3.4% |
+| C | no load | 0 | 18.1 ms | 3.4% |
+| D | load as A; the 12 busiest electrodes go silent halfway through each sentence; guard on | **0** | 12.5 ms | 6.5% |
+| E | as D, guard off | 0 | 11.9 ms | 8.4% |
+| B | quilld demoted to SCHED_RR 10, the load's own priority | 127,634 of 127,916 (54 sentences before the window closed) | 5.1 s | 20% (54 sentences) |
 
-- **Crashes (F).** 63 kills, 63 recoveries. A new decoder was running a median 6.9 ms after the kill (3.5–13.7 ms) and back on time after a median 10.8 ms (5.5–17.5 ms). A step ends a mean 2.5 ms after its tick, so the replayed steps fit inside their own deadlines: not one step was late.
-- **Hangs (G).** The watchdog killed all 63 hung decoders. A hang costs more, because the watchdog waits 50 ms before it acts: a new decoder was running a median 62.7 ms after the last good step, and up to 4 steps per hang ended late before it caught up.
+- **Crashes (F).** 63 kills, 63 recoveries. A new decoder was running a median 7.3 ms after the kill (4.9–17.8 ms) and back on time after a median 11.0 ms (6.4–27.4 ms). A step ends a mean 2.5 ms after its tick, so the replayed steps fit inside their own deadlines: not one step was late.
+- **Hangs (G).** The watchdog killed all 63 hung decoders. A hang costs more, because the watchdog waits 50 ms before it acts: a new decoder was running a median 61.6 ms after the last good step, and up to 3 steps per hang ended late before it caught up.
 - **Same text.** In every run except B, the final text on QNX equals the same C decoder run offline on Linux, letter for letter, for all 378 sentences. A crash or a hang changes no letter.
+- **The previous build** (`evidence/kvm/main-v3`): the same benches, run a few hours earlier on the build before the live demo's fixes (the `play` command and the watchdog's arming). Same results: 0 late steps in A, C, D, E and F.
 - **Without the fence** (`evidence/kvm/unfenced`): the same image and layout, before the laptop's desktop and browser were held off the bench cores. Their processes ran beside the guests, and A had 5 late steps (slowest 21.1 ms) and F 1. The fence is part of the setup, as it would be on a device.
 - **Earlier binaries**, before the checkpoint and the supervisor, are in `evidence/kvm/pinned`, `pair`, `solo` and `shared`.
 - **The guard, offline, all 63 sentences** (`evidence/offline`): intact 3.2% → 3.4% with the guard on; 12 electrodes lost 8.4% → 6.5%; 24 lost 36.8% → 24.9%.
@@ -67,7 +68,7 @@ The main run: QNX 8.0 guests under KVM on a Dell XPS 15 7590 laptop (Intel Core 
 Open https://hk-quill.fly.dev:
 
 - **The paper** at the top replays a run recorded on QNX 8.0: letters appear at T5's own pace, and wrong letters get a red mark. The electrode map and the deadline strip move with it. The tabs switch between runs: decoder first with the CPU flooded, 12 electrodes failing mid-sentence (guard on, then off), the decoder demoted to the load's priority, and the decoder killed or hung halfway through every sentence.
-- **QNX, running right now** is the same image booting on the web server under QEMU without KVM. That CPU is emulated and several times slower than real hardware, so cortexd plays at 0.4× speed and the deadline stretches to match. Press *Crash quilld* or *Hang quilld* while it writes: the console shows the kill, the new decoder and how long it took, and the sentence goes on. Press *Disconnect 12 electrodes* and watch the text, the guard and the console. Press *Try it: open /dev/cortex as net_t* to have `quillctl` start as `net_t` (`on -T net_t`) and be refused by the policy. The process table is live `pidin` output with each process's security type.
+- **QNX, running right now** is the same image under KVM on the laptop the benches ran on, with a core of its own: the vCPU at SCHED_FIFO 20 on CPU 5, QEMU's other threads on its sibling, and every other process on the laptop held off that core (`tools/live/`). It runs at T5's real pace: a step every 20 ms, a 20 ms deadline, a 50 ms watchdog. The web server relays its console and decoder to every visitor, and all visitors share one run. If the laptop is offline, the web server boots the image itself on an emulated CPU (QEMU without KVM, 0.4× speed, 50 ms deadline, 400 ms watchdog) and says so. Press *Decode a sentence live*, then *Crash quilld* or *Hang quilld* while it writes: the console shows the kill, the new decoder and how long it took, and the sentence goes on. Press *Disconnect 12 electrodes* with the guard on and the sentence goes on; on the next sentence switch the guard off first, then disconnect, and the text stops. Press *Try it: open /dev/cortex as net_t* to have `quillctl` start as `net_t` (`on -T net_t`) and be refused by the policy. The process table is live `pidin` output with each process's security type.
 
 ## Build and run
 
@@ -85,7 +86,7 @@ The policy was generated, not written by hand: an `--secpol=open` image ran ever
 ## Limits
 
 - Quill is not a medical device and there is no implant. `cortexd` replays recordings at their real pace. The network is the one Willett et al. trained. We ported its inference to C and added the guard; we did not retrain it.
-- The real-time runs used KVM guests on an Intel i7 laptop, not certified hardware. The live page is emulated and runs at 0.4× speed.
+- The real-time runs used KVM guests on an Intel i7 laptop, not certified hardware. The live page runs on that laptop under KVM; when it is offline, the fallback on the web server is emulated and runs at 0.4× speed.
 - The faults are injected by a test bench (`quillctl crash`, `quillctl hang`, and the benches' `autofault`), always halfway through a sentence. A crash during the checkpoint write itself is covered by the two slots, but no run aimed at that moment.
 - Error rates are per character, with no language model. The paper reports 0.89% with a language model and 5.4–5.9% online without one.
 
