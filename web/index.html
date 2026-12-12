@@ -24,6 +24,7 @@
           <span class="clock" id="clock">0.0 s</span>
         </div>
         <div class="written" id="written"><span class="caret"></span></div>
+        <div class="said" id="saidBox"><span>Read as words by the language model (quillsay, priority 10)</span><p id="said">…</p></div>
         <div class="prompt"><span>Prompt on T5's screen</span><p id="prompt">…</p></div>
         <div class="paper-foot">
           <button class="ghost" id="prev" aria-label="Previous sentence">←</button>
@@ -68,6 +69,7 @@
         <button id="bRun" class="primary">Decode a sentence live</button>
         <p class="muted small" id="runState">QNX is paused until someone presses the button.</p>
         <p class="live-text" id="liveText">…</p>
+        <p class="live-said" id="liveSaid"></p>
         <p class="muted" id="liveTruth"></p>
         <p class="live-dl" id="liveDl"></p>
         <p class="live-rec" id="liveRec"></p>
@@ -87,6 +89,7 @@
       <div class="card">
         <h3>Who may touch the electrodes</h3>
         <table class="procs" id="procs"><tr><td class="muted">waiting for pidin…</td></tr></table>
+        <p class="note" id="procsAt"></p>
         <p class="deny" id="deny">…</p>
         <button class="ghost" id="bProbe">Try it: open /dev/cortex as net_t</button>
         <h3 class="h3-gap">A runaway above the decoder</h3>
@@ -108,7 +111,8 @@
     <ol class="flow">
       <li><b>cortexd</b> <code>cortex_t</code><span>A resource manager at <code>/dev/cortex</code>. A 10 ms timer releases one bin of T5's recorded electrode counts per tick, at the pace they were recorded.</span></li>
       <li><b>quilld</b> <code>quill_t</code><span>Reads <code>/dev/cortex</code> at SCHED_FIFO 50 and runs one 20 ms step of the published handwriting network (two GRU layers, written in C). Counts every step that ends more than 20 ms after its tick. A guard feeds lost electrodes their calibration mean. After every step it copies its whole state into shared memory; a warm standby decoder, already loaded and blocked on a mutex the running decoder holds, waits beside it. A watchdog thread above it checks every millisecond that the step in progress is still moving, and kills a decoder that has stopped. When the decoder dies, the kernel hands the standby that mutex at once; it restores the checkpoint and asks cortexd to replay the bins it missed, and a supervisor forks a new standby.</span></li>
-      <li><b>quillnet</b> <code>net_t</code><span>The only Quill process with a socket. Reads text and counters from <code>/dev/quill</code>. The security policy gives it no right to connect to <code>/dev/cortex</code>.</span></li>
+      <li><b>quillsay</b> <code>lm_t</code><span>The language model, at priority 10, far below the decoder. For each letter quilld writes, it reads the network's 31 probabilities from shared memory it may only read, and finds the likeliest English words for the letters so far: a 65,000-word vocabulary and 2.3 million word pairs counted in Wikipedia articles (WikiText-103). It serves the result at <code>/dev/quill-say</code>. When the CPU is short, the words come later; the decoder's steps do not.</span></li>
+      <li><b>quillnet</b> <code>net_t</code><span>The only Quill process with a socket. Reads text and counters from <code>/dev/quill</code> and the words from <code>/dev/quill-say</code>. The security policy gives it no right to connect to <code>/dev/cortex</code>.</span></li>
     </ol>
     <div class="facts" id="facts"></div>
     <p class="credit">Data: Willett, Avansino, Hochberg, Henderson, Shenoy, <a href="https://doi.org/10.1038/s41586-021-03506-2">High-performance brain-to-text communication via handwriting</a>, Nature 2021; recordings and network weights released CC0 on <a href="https://doi.org/10.5061/dryad.wh70rxwmv">Dryad</a>. T5 is a BrainGate clinical trial participant. Quill is not a medical device.</p>

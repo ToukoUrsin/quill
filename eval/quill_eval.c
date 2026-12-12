@@ -22,13 +22,17 @@ int main(int argc, char **argv) {
   long dropat = (long)(nb * frac);
   static qc_state s; qc_begin(&s, &m, norm, guard);
   char out[4096]; int no = 0; uint8_t a[QC_NI], b[QC_NI];
+  FILE *lpf = NULL; const char *lpd = getenv("QE_LP");   /* QE_LP=dir: also write each character's 31 log-probabilities */
+  if (lpd) { const char *bn = strrchr(argv[3], '/'); snprintf(p, sizeof p, "%s/%s.lp", lpd, bn ? bn + 1 : argv[3]); lpf = fopen(p, "wb"); }
+#define LPW(w) do { if (lpf) for (long k = s.nemit - (w); k < s.nemit; k++) fwrite(s.lp[k % QC_LPN], 4, 31, lpf); } while (0)
   long T = nb / 2;
   for (long n = 0; n < T; n++) {
     memcpy(a, bins + (2*n) * QC_NI, QC_NI); memcpy(b, bins + (2*n+1) * QC_NI, QC_NI);
     if (K) for (int c = 0; c < QC_NI; c++) if (drop[c]) { if (2*n >= dropat) a[c] = 0; if (2*n+1 >= dropat) b[c] = 0; }
-    no += qc_push(&s, a, b, out + no);
+    int w1 = qc_push(&s, a, b, out + no); no += w1; LPW(w1);
   }
-  qc_end(&s); int w; while ((w = qc_flush(&s, out + no)) >= 0) no += w;
+  qc_end(&s); int w; while ((w = qc_flush(&s, out + no)) >= 0) { no += w; LPW(w); }
+  if (lpf) fclose(lpf);
   out[no] = 0; printf("%s\t%s\t%ld\n", argv[3], out, s.dead_events);
   return 0;
 }

@@ -1,7 +1,8 @@
 <!-- Quill. Each process runs as its own non-root user under its own security type:
      cortex_t  cortexd   the electrode front end, /dev/cortex
      quill_t   quilld    the decoder, reads /dev/cortex, serves /dev/quill
-     net_t     quillnet  the only process with a socket; reads /dev/quill, may not connect to /dev/cortex
+     lm_t      quillsay  the language model: reads the letters' probabilities (shared memory, read-only), serves /dev/quill-say
+     net_t     quillnet  the only process with a socket; reads /dev/quill and /dev/quill-say, may not connect to /dev/cortex
      SLM restarts any of them that dies. -->
   <SLM:component name="quill-cortexd">
     <SLM:depend state="stateless">root-fs</SLM:depend>
@@ -16,6 +17,7 @@
 
   <SLM:component name="quill-quilld">
     <SLM:depend state="stateless">quill-cortexd</SLM:depend>
+    <SLM:depend state="stateless">quill-say</SLM:depend>
     <SLM:command>/system/bin/quilld</SLM:command>
     <SLM:args>__QUILLD_ARGS__</SLM:args>
     <SLM:waitfor wait="pathname">/dev/quill</SLM:waitfor>
@@ -23,6 +25,17 @@
     <SLM:stdout iomode="a">__DEVC_PATH__</SLM:stdout>
     <SLM:stderr iomode="a">__DEVC_PATH__</SLM:stderr>
     SLMTYPE_P(quill_t)SLMUSER_P(702)
+  </SLM:component>
+
+  <!-- the language model loads its 19 MB before the decoder starts, so reading it from disk never overlaps decoding -->
+  <SLM:component name="quill-say">
+    <SLM:depend state="stateless">quill-cortexd</SLM:depend>
+    <SLM:command>/system/bin/quillsay</SLM:command>
+    <SLM:waitfor wait="pathname">/dev/quill-say</SLM:waitfor>
+    <SLM:repair>restart</SLM:repair>
+    <SLM:stdout iomode="a">__DEVC_PATH__</SLM:stdout>
+    <SLM:stderr iomode="a">__DEVC_PATH__</SLM:stderr>
+    SLMTYPE_P(lm_t)SLMUSER_P(704)
   </SLM:component>
 
   <SLM:component name="quill-net">

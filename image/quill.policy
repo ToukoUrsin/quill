@@ -31,6 +31,7 @@ type fsevmgr_t;
 type fsevmgr_t__run;
 type io_sock_t;
 type io_sock_t__run;
+type lm_t;
 type mqueue_t;
 type mqueue_t__run;
 type net_t;
@@ -69,10 +70,10 @@ allow console_t self:ability {
     prot_exec
     pgrp
     map_fixed
-    xprocess_query:20-22,24-25,33-34,37-38,43,48,701-703
-    channel_connect:devb_t,devc_con_t,cortex_t,quill_t
-    # Quill: lets the bench run "on -T net_t quillctl probe"
-    settypeid:net_t
+    xprocess_query:20-22,24-25,33-34,37-38,43,48,701-704
+    channel_connect:devb_t,devc_con_t,cortex_t,quill_t,lm_t
+    # Quill: lets the bench run "on -T net_t quillctl probe" (and lm_t)
+    settypeid:net_t,lm_t
 };
 
 # === Rules for type cortex_t ============
@@ -275,6 +276,21 @@ allow io_sock_t__run self:ability {
     channel_connect:devb_t
 };
 
+# === Rules for type lm_t ============
+# Quill: the language model (quillsay). It serves /dev/quill-say and reads the decoder's letter probabilities from
+# shared memory it may only read. No channel_connect to cortex_t or quill_t: it cannot reach the electrodes or the decoder.
+allow_attach lm_t {
+    /dev/quill-say
+};
+allow lm_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:devb_t,devc_con_t
+};
+
 # === Rules for type mqueue_t ============
 allow_attach mqueue_t {
     mqueue:/
@@ -292,13 +308,13 @@ allow mqueue_t self:ability {
 derive_type mqueue_t run mqueue_t__run;
 
 # === Rules for type net_t ============
-# Quill: the network process may talk to the socket stack and read the decoder's snapshot (quill_t).
+# Quill: the network process may talk to the socket stack, read the decoder's snapshot (quill_t) and the language model's (lm_t).
 # It has no channel_connect:cortex_t, so the kernel refuses it any connection to the electrode front end.
 allow net_t self:ability {
     nonroot
     prot_exec
     map_fixed
-    channel_connect:devc_con_t,io_sock_t,quill_t
+    channel_connect:devc_con_t,io_sock_t,quill_t,lm_t
     network/jailroot
 };
 
@@ -393,8 +409,8 @@ allow_attach slm_t {
     /dev/slm
 };
 allow slm_t self:ability {
-    spawn_setuid:21,25,33-34,37-38,43,48,701-703
-    spawn_setgid:21,25,33-34,37-38,43,48,701-703
+    spawn_setuid:21,25,33-34,37-38,43,48,701-704
+    spawn_setgid:21,25,33-34,37-38,43,48,701-704
     pathspace
     confset:2,206-207
     spawn
@@ -403,9 +419,9 @@ allow slm_t self:ability {
     map_fixed
     child_newapp
     public_channel
-    xprocess_query:20-22,24-25,33-34,37,43,48,701
-    channel_connect:slogger2_t,pci_server_t,devb_t,random_t,devc_con_t,pipe_t,io_sock_t,mqueue_t,cortex_t,quill_t
-    settypeid:console_t,slm_t,slogger2_t,pci_server_t,devb_t,random_t,devc_con_t,pipe_t,devc_pty_t,io_sock_t,mqueue_t,cortex_t,fsevmgr_t,dhcpcd_t,quill_t,net_t
+    xprocess_query:20-22,24-25,33-34,37,43,48,701-704
+    channel_connect:slogger2_t,pci_server_t,devb_t,random_t,devc_con_t,pipe_t,io_sock_t,mqueue_t,cortex_t,quill_t,lm_t
+    settypeid:console_t,slm_t,slogger2_t,pci_server_t,devb_t,random_t,devc_con_t,pipe_t,devc_pty_t,io_sock_t,mqueue_t,cortex_t,fsevmgr_t,dhcpcd_t,quill_t,net_t,lm_t
     vfs/mount-blk
     network/admin
     network/jailroot

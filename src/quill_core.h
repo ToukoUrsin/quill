@@ -16,6 +16,7 @@
 #define QC_OFF 5       /* a character's identity is read 5 steps after its onset */
 #define QC_ZR (2*QC_RAD+1)
 #define QC_FLUSH (QC_RAD+QC_DELAY) /* steps after the last bin until the last character is out */
+#define QC_LPN 16
 
 typedef struct { float *Wg,*bg,*Wx,*bx,*Wh,*bh; int ni; } qc_cell;
 typedef struct {
@@ -37,6 +38,9 @@ typedef struct {
      plausible is treated as disconnected and fed its calibration mean (z = 0) until it fires again */
   int guard; long run[QC_NI]; long thr[QC_NI]; uint8_t dead[QC_NI]; int ndead; long dead_events;
   int done;
+  long nemit;                            /* characters emitted this trial */
+  float lp[QC_LPN][31];                  /* log-probabilities of the last QC_LPN emitted characters, by nemit % QC_LPN,
+                                            for a language model in another process */
 } qc_state;
 
 int  qc_load(qc_model *m, const char *base_path, const char *day_path);

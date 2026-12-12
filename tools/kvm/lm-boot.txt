@@ -1,0 +1,6 @@
+# Boot order check: the language model loads before the decoder starts.
+wait quillsay: language model loaded 300
+wait quilld: network loaded 300
+waitcount QUILLSAY trial= 2 300
+send pidin -f an_; echo SMOKE''END
+wait SMOKEEND 30

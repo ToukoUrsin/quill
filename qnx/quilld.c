@@ -13,6 +13,7 @@
    decodes exactly what the old one would have. A watchdog thread above the decoder's priority kills the
    process if a step stops moving for 2 checks 1 ms apart (-S; a step takes 2.5 ms on average and its deadline is
    20 ms, so the standby can still redo it in time), or if the decoder makes no step for 50 ms (-W). A hang becomes a crash.
+   For the language model, each letter's 31 log-probabilities go to the shared memory /quill-lp, which quillsay may only read.
    Usage: quilld [-d dir] [-P prio] [-G] [-W ms] [-S ms] (-G: start with the dead-electrode guard off) */
 #include <stdio.h>
 #include <stdlib.h>
@@ -96,9 +97,22 @@ static void *logger(void *a) {
   }
   return NULL;
 }
+static quill_lp_t *lpm;   /* the letters' probabilities, for the language model (another process, far below the decoder) */
 static void emit(const char *out, int n) {   /* mu held */
-  for (int i = 0; i < n && tlen < (int)sizeof text - 1; i++) text[tlen++] = out[i];
+  for (int i = 0; i < n && tlen < (int)sizeof text - 1; i++) {
+    if (lpm && tlen < QLP_MAX) memcpy(lpm->lp[tlen], st.lp[(st.nemit - n + i) % QC_LPN], sizeof lpm->lp[0]);
+    text[tlen++] = out[i];
+  }
   text[tlen] = 0;
+  if (lpm) __atomic_store_n(&lpm->n, tlen, __ATOMIC_RELEASE);
+}
+static void lp_open(void) {                  /* created by the supervisor; every decoder maps it */
+  int fd = shm_open("/quill-lp", O_RDWR | O_CREAT, 0644);
+  if (fd >= 0) fchmod(fd, 0644);             /* readable by quillsay's user, writable only by ours */
+  if (fd < 0 || ftruncate(fd, sizeof(quill_lp_t)) || (lpm = mmap(NULL, sizeof(quill_lp_t), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0)) == MAP_FAILED) {
+    perror("quilld: /quill-lp"); lpm = NULL;
+  } else if (lpm->magic != QLP_MAGIC) { memset(lpm, 0, sizeof *lpm); lpm->magic = QLP_MAGIC; lpm->trial = -1; }
+  if (fd >= 0) close(fd);
 }
 static void finish_trial(void) {             /* mu held */
   if (cur_trial < 0) return;
@@ -109,6 +123,7 @@ static void finish_trial(void) {             /* mu held */
   qlog("QUILL trial=%d name=%s steps=%ld late=%ld worst_us=%u guard=%d cut=%d dead_events=%ld text=%s\n",
        cur_trial, M[cur_trial].name, steps_trial, late_trial, worst_trial, st.guard, ncut, st.dead_events, text);
   dead_events_total += st.dead_events; st.dead_events = 0;
+  if (lpm) __atomic_store_n(&lpm->done, 1, __ATOMIC_RELEASE);
 }
 static uint32_t worst_lag; static long late_dec;   /* timer lag alone; steps late even without the lag */
 static uint32_t deadline_us = 20000;   /* two bin periods: by then the next step's input is complete */
@@ -163,7 +178,7 @@ static int net_load(const char *dir) {                       /* first start: rea
 }
 
 /* ---- the checkpoint: two slots in a shared-memory object, the newer one published by gen ---- */
-#define CK_MAGIC 0x51434b34u
+#define CK_MAGIC 0x51434b35u
 typedef struct {
   uint32_t seq_done; int cur_trial, writing, flushing; uint32_t trial_seq0; int tlen; char text[256];
   long steps, late, late_trial, steps_trial, late_dec, dead_events_total; uint32_t worst_us, worst_trial, worst_lag;
@@ -285,6 +300,7 @@ static void *decoder(void *a) {
       cur_trial = x->trial; trial_seq0 = x->seq; tlen = 0; text[0] = 0; writing = 1; late_trial = steps_trial = 0; worst_trial = 0;
       model.Wd = dW[M[cur_trial].d]; model.bd = dB[M[cur_trial].d];
       qc_begin(&st, &model, M[cur_trial].norm, guard_on);
+      if (lpm) { __atomic_store_n(&lpm->n, 0, __ATOMIC_RELEASE); lpm->done = 0; lpm->trial = cur_trial; __atomic_store_n(&lpm->seq0, trial_seq0, __ATOMIC_RELEASE); }
       pthread_mutex_unlock(&mu);
     }
     if (!have) { have = 1; continue; }
@@ -434,6 +450,7 @@ int main(int argc, char **argv) {
   supervise(prio);
   if (is_standby) { struct sched_param lo = { .sched_priority = 20 }; pthread_setschedparam(pthread_self(), SCHED_RR, &lo); }
   if (net_map() && net_load(dir)) { fprintf(stderr, "quilld: cannot load the network from %s\n", dir); return 1; }
+  lp_open();
   if (mlockall(MCL_CURRENT | MCL_FUTURE)) perror("quilld: mlockall");
   if (!ck) ck_open();
   if (ck) {

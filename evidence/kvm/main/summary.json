@@ -3,7 +3,7 @@
   "sentences": 63,
   "steps": 155171,
   "late": 0,
-  "worst_us": 12254,
+  "worst_us": 19309,
   "errors": 117,
   "chars": 3484,
   "cer": 0.0336,
@@ -17,9 +17,11 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 8744,
+    "worst_us": 11484,
     "dead_events": 15,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>want>me>to>sing?",
+    "lm_errors": 0
    },
    {
     "i": 1,
@@ -29,9 +31,11 @@
     "errors": 0,
     "steps": 3636,
     "late": 0,
-    "worst_us": 8832,
+    "worst_us": 11844,
     "dead_events": 87,
-    "recover": null
+    "recover": null,
+    "lm_text": "have>you>ever>seen>a>large>cat>food>itself>into>a>tiny>shoe>box?",
+    "lm_errors": 1
    },
    {
     "i": 2,
@@ -41,9 +45,11 @@
     "errors": 3,
     "steps": 3521,
     "late": 0,
-    "worst_us": 9508,
+    "worst_us": 12181,
     "dead_events": 28,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~",
+    "lm_errors": 0
    },
    {
     "i": 3,
@@ -53,9 +59,11 @@
     "errors": 6,
     "steps": 5049,
     "late": 0,
-    "worst_us": 12205,
+    "worst_us": 19309,
     "dead_events": 77,
-    "recover": null
+    "recover": null,
+    "lm_text": "because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>where>all>a's>body>was>dumped~",
+    "lm_errors": 2
    },
    {
     "i": 4,
@@ -65,9 +73,11 @@
     "errors": 3,
     "steps": 3824,
     "late": 0,
-    "worst_us": 9668,
+    "worst_us": 11526,
     "dead_events": 53,
-    "recover": null
+    "recover": null,
+    "lm_text": "there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~",
+    "lm_errors": 1
    },
    {
     "i": 5,
@@ -77,9 +87,11 @@
     "errors": 3,
     "steps": 3948,
     "late": 0,
-    "worst_us": 9617,
+    "worst_us": 11620,
     "dead_events": 109,
-    "recover": null
+    "recover": null,
+    "lm_text": "so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~",
+    "lm_errors": 0
    },
    {
     "i": 6,
@@ -89,9 +101,11 @@
     "errors": 0,
     "steps": 3431,
     "late": 0,
-    "worst_us": 10313,
+    "worst_us": 10605,
     "dead_events": 96,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~",
+    "lm_errors": 0
    },
    {
     "i": 7,
@@ -101,9 +115,11 @@
     "errors": 0,
     "steps": 1807,
     "late": 0,
-    "worst_us": 9355,
+    "worst_us": 14626,
     "dead_events": 18,
-    "recover": null
+    "recover": null,
+    "lm_text": "what>rent>do>you>pay>for>your>housing?",
+    "lm_errors": 0
    },
    {
     "i": 8,
@@ -113,9 +129,11 @@
     "errors": 7,
     "steps": 4281,
     "late": 0,
-    "worst_us": 9725,
+    "worst_us": 12690,
     "dead_events": 48,
-    "recover": null
+    "recover": null,
+    "lm_text": "plainly,>there>is>a>clear>and>present>need>to>secure>formation>in>the>public>and>private>sectors~",
+    "lm_errors": 2
    },
    {
     "i": 9,
@@ -125,9 +143,11 @@
     "errors": 4,
     "steps": 3008,
     "late": 0,
-    "worst_us": 8621,
+    "worst_us": 11269,
     "dead_events": 52,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>thought>i>could>far>it>but>got>trapped>by>my>ego>and>refusal>to>fail~",
+    "lm_errors": 2
    },
    {
     "i": 10,
@@ -137,9 +157,11 @@
     "errors": 1,
     "steps": 3188,
     "late": 0,
-    "worst_us": 9137,
+    "worst_us": 7415,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "then>it>wobble>under>her>weight>and>tilted>forwards~",
+    "lm_errors": 1
    },
    {
     "i": 11,
@@ -149,9 +171,11 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 5391,
+    "worst_us": 7283,
     "dead_events": 15,
-    "recover": null
+    "recover": null,
+    "lm_text": "nd>hyhyrother's>in>hong>kong>all>that>week~",
+    "lm_errors": 4
    },
    {
     "i": 12,
@@ -161,9 +185,11 @@
     "errors": 1,
     "steps": 4241,
     "late": 0,
-    "worst_us": 11103,
+    "worst_us": 11573,
     "dead_events": 46,
-    "recover": null
+    "recover": null,
+    "lm_text": "then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~",
+    "lm_errors": 0
    },
    {
     "i": 13,
@@ -173,9 +199,11 @@
     "errors": 1,
     "steps": 2161,
     "late": 0,
-    "worst_us": 7525,
+    "worst_us": 12566,
     "dead_events": 23,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>didn't>like>being>tied>up>to>the>women~",
+    "lm_errors": 0
    },
    {
     "i": 14,
@@ -185,9 +213,11 @@
     "errors": 1,
     "steps": 930,
     "late": 0,
-    "worst_us": 5955,
+    "worst_us": 7298,
     "dead_events": 6,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>can>rent>money~",
+    "lm_errors": 0
    },
    {
     "i": 15,
@@ -197,9 +227,11 @@
     "errors": 2,
     "steps": 3235,
     "late": 0,
-    "worst_us": 6332,
+    "worst_us": 9497,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~",
+    "lm_errors": 0
    },
    {
     "i": 16,
@@ -209,9 +241,11 @@
     "errors": 9,
     "steps": 4496,
     "late": 0,
-    "worst_us": 9196,
+    "worst_us": 12409,
     "dead_events": 90,
-    "recover": null
+    "recover": null,
+    "lm_text": "his>pot>was>in>his>hand>still,>if>receded>lm>like>the>torch>of>justice~",
+    "lm_errors": 4
    },
    {
     "i": 17,
@@ -221,9 +255,11 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 11725,
+    "worst_us": 13045,
     "dead_events": 17,
-    "recover": null
+    "recover": null,
+    "lm_text": "mai,be>get>your>horses>to>swim>across~",
+    "lm_errors": 2
    },
    {
     "i": 18,
@@ -233,9 +269,11 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 10274,
+    "worst_us": 12082,
     "dead_events": 7,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>thought>they>were>staying>the>night~",
+    "lm_errors": 0
    },
    {
     "i": 19,
@@ -245,9 +283,11 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 9310,
+    "worst_us": 11942,
     "dead_events": 23,
-    "recover": null
+    "recover": null,
+    "lm_text": "it>seemed>a>poor>thing>to>have>descended>to~",
+    "lm_errors": 0
    },
    {
     "i": 20,
@@ -257,9 +297,11 @@
     "errors": 4,
     "steps": 2865,
     "late": 0,
-    "worst_us": 10227,
+    "worst_us": 14067,
     "dead_events": 29,
-    "recover": null
+    "recover": null,
+    "lm_text": "this>sudden>talk>of>alibi>made>the>whole>thing>sound>serious~",
+    "lm_errors": 2
    },
    {
     "i": 21,
@@ -269,9 +311,11 @@
     "errors": 1,
     "steps": 4266,
     "late": 0,
-    "worst_us": 9204,
+    "worst_us": 12784,
     "dead_events": 48,
-    "recover": null
+    "recover": null,
+    "lm_text": "is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?",
+    "lm_errors": 0
    },
    {
     "i": 22,
@@ -281,9 +325,11 @@
     "errors": 1,
     "steps": 2532,
     "late": 0,
-    "worst_us": 5201,
+    "worst_us": 12164,
     "dead_events": 47,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>accept>that>it>precludes>class>a>development~",
+    "lm_errors": 0
    },
    {
     "i": 23,
@@ -293,9 +339,11 @@
     "errors": 0,
     "steps": 2472,
     "late": 0,
-    "worst_us": 5129,
+    "worst_us": 13309,
     "dead_events": 298,
-    "recover": null
+    "recover": null,
+    "lm_text": "at>that>moment>she>heard>rapid>footsteps~",
+    "lm_errors": 0
    },
    {
     "i": 24,
@@ -305,9 +353,11 @@
     "errors": 2,
     "steps": 1548,
     "late": 0,
-    "worst_us": 5035,
+    "worst_us": 12616,
     "dead_events": 14,
-    "recover": null
+    "recover": null,
+    "lm_text": "but>i>have>to>hear>the>whole>tale~",
+    "lm_errors": 0
    },
    {
     "i": 25,
@@ -317,9 +367,11 @@
     "errors": 1,
     "steps": 2475,
     "late": 0,
-    "worst_us": 5206,
+    "worst_us": 12966,
     "dead_events": 14,
-    "recover": null
+    "recover": null,
+    "lm_text": "this>fuzzy,>probabilistic>approach>is>a>sensible>one~",
+    "lm_errors": 0
    },
    {
     "i": 26,
@@ -329,9 +381,11 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 5394,
+    "worst_us": 15206,
     "dead_events": 33,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>needed>to>develop>his>mind~",
+    "lm_errors": 0
    },
    {
     "i": 27,
@@ -341,9 +395,11 @@
     "errors": 0,
     "steps": 2394,
     "late": 0,
-    "worst_us": 5130,
+    "worst_us": 16326,
     "dead_events": 38,
-    "recover": null
+    "recover": null,
+    "lm_text": "people>here>are>also>adopting>a>healthier>diet~",
+    "lm_errors": 0
    },
    {
     "i": 28,
@@ -353,9 +409,11 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 5053,
+    "worst_us": 12104,
     "dead_events": 37,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>royal>navy>had>left>its>mark~",
+    "lm_errors": 0
    },
    {
     "i": 29,
@@ -365,9 +423,11 @@
     "errors": 3,
     "steps": 1886,
     "late": 0,
-    "worst_us": 5012,
+    "worst_us": 11516,
     "dead_events": 41,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>long>shower>relayed>her>still>further~",
+    "lm_errors": 1
    },
    {
     "i": 30,
@@ -377,9 +437,11 @@
     "errors": 1,
     "steps": 2350,
     "late": 0,
-    "worst_us": 5111,
+    "worst_us": 11251,
     "dead_events": 263,
-    "recover": null
+    "recover": null,
+    "lm_text": "thrown>in>nuts>and>carrots>and>blend~",
+    "lm_errors": 0
    },
    {
     "i": 31,
@@ -389,9 +451,11 @@
     "errors": 0,
     "steps": 2263,
     "late": 0,
-    "worst_us": 8480,
+    "worst_us": 11596,
     "dead_events": 22,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
+    "lm_errors": 0
    },
    {
     "i": 32,
@@ -401,9 +465,11 @@
     "errors": 0,
     "steps": 2801,
     "late": 0,
-    "worst_us": 11844,
+    "worst_us": 10840,
     "dead_events": 39,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
+    "lm_errors": 0
    },
    {
     "i": 33,
@@ -413,9 +479,11 @@
     "errors": 5,
     "steps": 3936,
     "late": 0,
-    "worst_us": 10602,
+    "worst_us": 8614,
     "dead_events": 102,
-    "recover": null
+    "recover": null,
+    "lm_text": "why>ar>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?",
+    "lm_errors": 1
    },
    {
     "i": 34,
@@ -425,9 +493,11 @@
     "errors": 0,
     "steps": 2151,
     "late": 0,
-    "worst_us": 9713,
+    "worst_us": 13616,
     "dead_events": 66,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>had>round>red>cheeks,>just>like>a>wooden>doll~",
+    "lm_errors": 0
    },
    {
     "i": 35,
@@ -437,9 +507,11 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 9552,
+    "worst_us": 12489,
     "dead_events": 70,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>have>sever>apples,>seven>oranges>and>seven>bananas~",
+    "lm_errors": 1
    },
    {
     "i": 36,
@@ -449,9 +521,11 @@
     "errors": 1,
     "steps": 2387,
     "late": 0,
-    "worst_us": 11296,
+    "worst_us": 11817,
     "dead_events": 95,
-    "recover": null
+    "recover": null,
+    "lm_text": "grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~",
+    "lm_errors": 0
    },
    {
     "i": 37,
@@ -461,9 +535,11 @@
     "errors": 1,
     "steps": 3639,
     "late": 0,
-    "worst_us": 9729,
+    "worst_us": 12146,
     "dead_events": 506,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>reckon>his>success>on>the>field>depends>on>learning>the>ling~",
+    "lm_errors": 2
    },
    {
     "i": 38,
@@ -473,9 +549,11 @@
     "errors": 1,
     "steps": 1466,
     "late": 0,
-    "worst_us": 5266,
+    "worst_us": 13079,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "i'm>not>tough>enough>to>toe>the>line~",
+    "lm_errors": 0
    },
    {
     "i": 39,
@@ -485,9 +563,11 @@
     "errors": 1,
     "steps": 2212,
     "late": 0,
-    "worst_us": 5180,
+    "worst_us": 13506,
     "dead_events": 15,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
+    "lm_errors": 0
    },
    {
     "i": 40,
@@ -497,9 +577,11 @@
     "errors": 0,
     "steps": 2650,
     "late": 0,
-    "worst_us": 5182,
+    "worst_us": 13155,
     "dead_events": 44,
-    "recover": null
+    "recover": null,
+    "lm_text": "these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~",
+    "lm_errors": 0
    },
    {
     "i": 41,
@@ -509,9 +591,11 @@
     "errors": 2,
     "steps": 2332,
     "late": 0,
-    "worst_us": 5120,
+    "worst_us": 14106,
     "dead_events": 35,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~",
+    "lm_errors": 0
    },
    {
     "i": 42,
@@ -521,9 +605,11 @@
     "errors": 0,
     "steps": 1698,
     "late": 0,
-    "worst_us": 4922,
+    "worst_us": 13471,
     "dead_events": 32,
-    "recover": null
+    "recover": null,
+    "lm_text": "pack>my>box>with>five>dozen>liquor>jugs~",
+    "lm_errors": 0
    },
    {
     "i": 43,
@@ -533,9 +619,11 @@
     "errors": 1,
     "steps": 2642,
     "late": 0,
-    "worst_us": 5098,
+    "worst_us": 13587,
     "dead_events": 67,
-    "recover": null
+    "recover": null,
+    "lm_text": "state>officials>are>always>under>threat,>always>being>kidnapped~",
+    "lm_errors": 0
    },
    {
     "i": 44,
@@ -545,9 +633,11 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 5286,
+    "worst_us": 8078,
     "dead_events": 88,
-    "recover": null
+    "recover": null,
+    "lm_text": "that's>when>i>threw>up>on>the>carpet~",
+    "lm_errors": 0
    },
    {
     "i": 45,
@@ -557,9 +647,11 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 9693,
+    "worst_us": 13357,
     "dead_events": 14,
-    "recover": null
+    "recover": null,
+    "lm_text": "they>breathe>air>and>they>cannot>swim~",
+    "lm_errors": 0
    },
    {
     "i": 46,
@@ -569,9 +661,11 @@
     "errors": 4,
     "steps": 3196,
     "late": 0,
-    "worst_us": 10112,
+    "worst_us": 9644,
     "dead_events": 31,
-    "recover": null
+    "recover": null,
+    "lm_text": "from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flower>beds~",
+    "lm_errors": 1
    },
    {
     "i": 47,
@@ -581,9 +675,11 @@
     "errors": 2,
     "steps": 1871,
     "late": 0,
-    "worst_us": 10070,
+    "worst_us": 7995,
     "dead_events": 41,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~",
+    "lm_errors": 0
    },
    {
     "i": 48,
@@ -593,9 +689,11 @@
     "errors": 1,
     "steps": 909,
     "late": 0,
-    "worst_us": 10149,
+    "worst_us": 8001,
     "dead_events": 43,
-    "recover": null
+    "recover": null,
+    "lm_text": "shame>on>us>for>not>caring~",
+    "lm_errors": 0
    },
    {
     "i": 49,
@@ -605,9 +703,11 @@
     "errors": 2,
     "steps": 2217,
     "late": 0,
-    "worst_us": 10267,
+    "worst_us": 13535,
     "dead_events": 413,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>other>battalions>were>infected>by>the>panic>and>also>fled~",
+    "lm_errors": 0
    },
    {
     "i": 50,
@@ -617,9 +717,11 @@
     "errors": 4,
     "steps": 2445,
     "late": 0,
-    "worst_us": 12254,
+    "worst_us": 13148,
     "dead_events": 35,
-    "recover": null
+    "recover": null,
+    "lm_text": "on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~",
+    "lm_errors": 0
    },
    {
     "i": 51,
@@ -629,9 +731,11 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 9422,
+    "worst_us": 13241,
     "dead_events": 9,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>small>coal>fire>burned>in>the>grate~",
+    "lm_errors": 0
    },
    {
     "i": 52,
@@ -641,9 +745,11 @@
     "errors": 3,
     "steps": 2684,
     "late": 0,
-    "worst_us": 11876,
+    "worst_us": 11567,
     "dead_events": 63,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~",
+    "lm_errors": 0
    },
    {
     "i": 53,
@@ -653,9 +759,11 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 9542,
+    "worst_us": 11328,
     "dead_events": 54,
-    "recover": null
+    "recover": null,
+    "lm_text": "perhaps>they>would>accept>his>old>currency~",
+    "lm_errors": 0
    },
    {
     "i": 54,
@@ -665,9 +773,11 @@
     "errors": 0,
     "steps": 1932,
     "late": 0,
-    "worst_us": 10936,
+    "worst_us": 13524,
     "dead_events": 76,
-    "recover": null
+    "recover": null,
+    "lm_text": "already>the>grass>was>becoming>crisp>with>frost~",
+    "lm_errors": 0
    },
    {
     "i": 55,
@@ -677,9 +787,11 @@
     "errors": 0,
     "steps": 2327,
     "late": 0,
-    "worst_us": 4958,
+    "worst_us": 13568,
     "dead_events": 90,
-    "recover": null
+    "recover": null,
+    "lm_text": "it>is>the>necessary>foundation>for>growth>of>small>businesses~",
+    "lm_errors": 0
    },
    {
     "i": 56,
@@ -689,9 +801,11 @@
     "errors": 3,
     "steps": 2108,
     "late": 0,
-    "worst_us": 4905,
+    "worst_us": 13273,
     "dead_events": 192,
-    "recover": null
+    "recover": null,
+    "lm_text": "celia>constantly>refer>to>her>mother>drowning>accident~",
+    "lm_errors": 3
    },
    {
     "i": 57,
@@ -701,9 +815,11 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 4859,
+    "worst_us": 12771,
     "dead_events": 9,
-    "recover": null
+    "recover": null,
+    "lm_text": "crazy>frederick>brought>many>very>exquisite>opal>jewels~",
+    "lm_errors": 1
    },
    {
     "i": 58,
@@ -713,9 +829,11 @@
     "errors": 3,
     "steps": 1557,
     "late": 0,
-    "worst_us": 10980,
+    "worst_us": 11047,
     "dead_events": 5,
-    "recover": null
+    "recover": null,
+    "lm_text": "sphinx>of>black>quartz,>,judge>my>vow~",
+    "lm_errors": 1
    },
    {
     "i": 59,
@@ -725,9 +843,11 @@
     "errors": 1,
     "steps": 2197,
     "late": 0,
-    "worst_us": 10109,
+    "worst_us": 7065,
     "dead_events": 49,
-    "recover": null
+    "recover": null,
+    "lm_text": "residents>were>warned>to>prepare>flood>defences~",
+    "lm_errors": 0
    },
    {
     "i": 60,
@@ -737,9 +857,11 @@
     "errors": 1,
     "steps": 2357,
     "late": 0,
-    "worst_us": 11145,
+    "worst_us": 10014,
     "dead_events": 18,
-    "recover": null
+    "recover": null,
+    "lm_text": "imagine>a>star>with>a>mass>ten>times>that>of>the>son~",
+    "lm_errors": 1
    },
    {
     "i": 61,
@@ -749,9 +871,11 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 10256,
+    "worst_us": 13581,
     "dead_events": 24,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>elder>boys>an>not>deterred,>however~",
+    "lm_errors": 2
    },
    {
     "i": 62,
@@ -761,165 +885,173 @@
     "errors": 1,
     "steps": 1517,
     "late": 0,
-    "worst_us": 10656,
+    "worst_us": 10024,
     "dead_events": 46,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>never>used>to>swear,>you>know~",
+    "lm_errors": 0
    }
-  ]
+  ],
+  "lm": {
+   "sentences": 63,
+   "errors": 35,
+   "chars": 3484,
+   "cer": 0.01,
+   "raw_errors": 117,
+   "letters": 3491,
+   "worst_us": 185918,
+   "mean_us": 8913
+  }
  },
  "B": {
-  "sentences": 58,
-  "steps": 137142,
-  "late": 136836,
-  "worst_us": 5067099,
-  "errors": 703,
-  "chars": 3183,
-  "cer": 0.2209,
-  "dead_events": 3803,
+  "sentences": 48,
+  "steps": 123545,
+  "late": 123298,
+  "worst_us": 5080160,
+  "errors": 1419,
+  "chars": 2626,
+  "cer": 0.5404,
+  "dead_events": 3626,
   "per": [
    {
     "i": 0,
     "name": "t5.2019.05.08_2",
-    "text": "you>want>me>to>ssng?",
+    "text": "you>want>me>g",
     "truth": "you>want>me>to>sing?",
-    "errors": 1,
-    "steps": 1117,
-    "late": 1117,
-    "worst_us": 4175236,
-    "dead_events": 15,
-    "recover": null
+    "errors": 7,
+    "steps": 865,
+    "late": 864,
+    "worst_us": 5045355,
+    "dead_events": 12,
+    "recover": null,
+    "lm_text": "you>want>me>g",
+    "lm_errors": 7
    },
    {
     "i": 1,
     "name": "t5.2019.05.08_5",
-    "text": "have>you>seen>a>largefold>itself>ina>tiny>shoe>box?",
+    "text": "have>you>ever>seenlarge>cat>fold>itselfo>a>tiny>shoe>boxye>jeep>was>thirsty>sfopped>for>gas>e>edge>of>toon~",
     "truth": "have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?",
-    "errors": 13,
-    "steps": 2880,
-    "late": 2880,
-    "worst_us": 5053991,
-    "dead_events": 73,
-    "recover": null
-   },
-   {
-    "i": 2,
-    "name": "t5.2019.05.08_21",
-    "text": "the>>eep>wassty>so>i>sfopped>for>gas>on>the>edge>of>toon~",
-    "truth": "the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~",
-    "errors": 8,
-    "steps": 3269,
-    "late": 3259,
-    "worst_us": 5051443,
-    "dead_events": 28,
-    "recover": null
-   },
-   {
-    "i": 3,
-    "name": "t5.2019.05.08_33",
-    "text": "n>less>than>a>quarter>mile>fwhere>i'm>standng>right>now>is>where>allaas>booas>dumped~",
-    "truth": "because>less>than>a>quarter>mile>from>where>i'm>standing>right>now>is>where>alla's>body>was>dumped~",
-    "errors": 17,
-    "steps": 4293,
-    "late": 4287,
-    "worst_us": 5054475,
-    "dead_events": 67,
-    "recover": null
+    "errors": 55,
+    "steps": 5913,
+    "late": 5905,
+    "worst_us": 5057080,
+    "dead_events": 223,
+    "recover": null,
+    "lm_text": "have>you>ever>seen>large>cat>fold>itself>a>tiny>shoe>box>e>jeep>was>thirsty>stopped>for>gas>e>edge>of>toon~",
+    "lm_errors": 53
    },
    {
     "i": 4,
     "name": "t5.2019.05.08_34",
-    "text": "there>areets>when>gentle>>background>singinig>bringe>song>closeto>gospel~",
+    "text": "there>are>moments>when>gentlkground>singinig>>>the>song>closeto>gospel~",
     "truth": "there>are>moments>when>gentle>background>singing>brings>the>song>close>to>gospel~",
-    "errors": 12,
+    "errors": 13,
     "steps": 3320,
-    "late": 3313,
-    "worst_us": 5051605,
-    "dead_events": 46,
-    "recover": null
+    "late": 3310,
+    "worst_us": 5059013,
+    "dead_events": 42,
+    "recover": null,
+    "lm_text": "there>are>moments>when>gentlkground>singing>h>the>song>close>to>gospel~",
+    "lm_errors": 11
    },
    {
     "i": 5,
     "name": "t5.2019.05.08_39",
-    "text": "so>you>coud>litsee>here's>what>eevery>single>person>in>the>ny>gets>paid~",
+    "text": "so>you>coucrally>see>here's>whatery>single>person>in>omppny>gets>paid~",
     "truth": "so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~",
-    "errors": 14,
-    "steps": 3444,
-    "late": 3432,
-    "worst_us": 5056869,
-    "dead_events": 93,
-    "recover": null
+    "errors": 16,
+    "steps": 3192,
+    "late": 3190,
+    "worst_us": 5058478,
+    "dead_events": 86,
+    "recover": null,
+    "lm_text": "so>you>could>rally>see>here's>watery>single>person>in>company>gets>paid~",
+    "lm_errors": 12
    },
    {
     "i": 6,
     "name": "t5.2019.05.08_54",
-    "text": "i>told>you>we>were>going>to>bring>this>sucker>home,>and>went>it>home~",
+    "text": "iyou>we>were>going>to>his>sucker>home,>and>we>brough>home~",
     "truth": "i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~",
-    "errors": 7,
-    "steps": 3179,
-    "late": 3167,
-    "worst_us": 5052225,
-    "dead_events": 91,
-    "recover": null
+    "errors": 17,
+    "steps": 2675,
+    "late": 2669,
+    "worst_us": 5065717,
+    "dead_events": 81,
+    "recover": null,
+    "lm_text": "you>we>were>going>to>his>sucker>home,>and>we>brough>home~",
+    "lm_errors": 18
    },
    {
     "i": 7,
     "name": "t5.2019.05.08_90",
-    "text": "what>rent>do>you>pay>for>your>housing?",
+    "text": "what>rent>do>ay>for>your>housing?t>i>f>t>trapped>by>my>ego>and>refusal>to>fail~",
     "truth": "what>rent>do>you>pay>for>your>housing?",
-    "errors": 0,
-    "steps": 1807,
-    "late": 1807,
-    "worst_us": 3832551,
-    "dead_events": 18,
-    "recover": null
+    "errors": 51,
+    "steps": 7616,
+    "late": 7609,
+    "worst_us": 5061366,
+    "dead_events": 101,
+    "recover": null,
+    "lm_text": "what>rent>do>ay>for>your>housing?t>i>f>t>trapped>by>my>ego>and>refusal>to>fail~",
+    "lm_errors": 51
    },
    {
-    "i": 8,
-    "name": "t5.2019.05.08_91",
-    "text": "phainlyy>there>is>a>andpresent>heed>to>secure>information>in>the>pullic>and>private>secto>ihousht>i>could>ffr>it>but>got>trapped>byQUILL trial=10 name=t5.2019.11.25_5 steps=2936 late=2933 worst_us=5050798 guard=1 cut=0 dead_events=25 text=then>obbled>under>her>weiight>and>tilted>forwards~",
-    "truth": "plainly,>there>is>a>clear>and>present>need>to>secure>information>in>the>public>and>private>sectors~",
-    "errors": 208,
-    "steps": 6801,
-    "late": 6788,
-    "worst_us": 5054634,
-    "dead_events": 92,
-    "recover": null
+    "i": 10,
+    "name": "t5.2019.11.25_5",
+    "text": "then>it>wok>under>her>weiight>and>tilted>forwards~",
+    "truth": "then>it>wobbled>under>her>weight>and>tilted>forwards~",
+    "errors": 6,
+    "steps": 2936,
+    "late": 2933,
+    "worst_us": 5053775,
+    "dead_events": 27,
+    "recover": null,
+    "lm_text": "then>it>won>under>her>weight>and>tilted>forwards~",
+    "lm_errors": 5
    },
    {
     "i": 11,
     "name": "t5.2019.11.25_21",
-    "text": "nd>hyhyrother'song>kong>all>that>week~",
+    "text": "nd>hyhyrotherhong>kong>all>that>week~",
     "truth": "and>my>brother's>in>hong>kong>all>that>week~",
-    "errors": 9,
+    "errors": 10,
     "steps": 1920,
-    "late": 1895,
-    "worst_us": 5053191,
-    "dead_events": 11,
-    "recover": null
+    "late": 1917,
+    "worst_us": 5051034,
+    "dead_events": 12,
+    "recover": null,
+    "lm_text": "nd>hyhyrotherhong>kong>all>that>week~",
+    "lm_errors": 10
    },
    {
     "i": 12,
     "name": "t5.2019.11.25_31",
-    "text": "then>we>slipped>into>the>kitchen>,>got>up>on>th,>and>hacled>ourselves>into>the>lttle>attic~",
+    "text": "then>we>slipped>into>the>kitchen>,>got>>the>sink,>and>hacled>ourselves>into>the>lttle>attic~",
     "truth": "then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~",
-    "errors": 8,
+    "errors": 7,
     "steps": 3989,
     "late": 3984,
-    "worst_us": 5051205,
-    "dead_events": 46,
-    "recover": null
+    "worst_us": 5056503,
+    "dead_events": 43,
+    "recover": null,
+    "lm_text": "then>we>slipped>into>the>kitchen>,>got>,the>sink,>and>hacked>ourselves>into>the>little>attic~",
+    "lm_errors": 8
    },
    {
     "i": 13,
     "name": "t5.2019.11.25_33",
-    "text": "he>didn't>like>being>tied>>the>women~",
+    "text": "he>didn't>likg>tiedd>up>to>the>women~",
     "truth": "he>didn't>like>being>tied>up>to>the>women~",
-    "errors": 5,
+    "errors": 7,
     "steps": 1909,
-    "late": 1899,
-    "worst_us": 5053200,
-    "dead_events": 19,
-    "recover": null
+    "late": 1907,
+    "worst_us": 5053196,
+    "dead_events": 22,
+    "recover": null,
+    "lm_text": "he>didn't>like>tied>up>to>the>women~",
+    "lm_errors": 6
    },
    {
     "i": 14,
@@ -929,165 +1061,165 @@
     "errors": 1,
     "steps": 930,
     "late": 930,
-    "worst_us": 2273831,
+    "worst_us": 3542382,
     "dead_events": 6,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>can>rent>money~",
+    "lm_errors": 0
    },
    {
     "i": 15,
     "name": "t5.2019.11.25_39",
-    "text": "the>only>peace>that>you'll>ffnd>hes>in>a>kind>off>solltude~",
+    "text": "the>only>peace>that>you'>here>lies>in>a>kind>of>pagan>solltude~",
     "truth": "the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~",
-    "errors": 14,
-    "steps": 2731,
-    "late": 2730,
-    "worst_us": 5059550,
-    "dead_events": 23,
-    "recover": null
+    "errors": 8,
+    "steps": 2983,
+    "late": 2979,
+    "worst_us": 5053335,
+    "dead_events": 25,
+    "recover": null,
+    "lm_text": "the>only>peace>that>you>here>lies>in>a>kind>of>pagan>solitude~",
+    "lm_errors": 8
    },
    {
     "i": 16,
     "name": "t5.2019.11.25_61",
-    "text": "his>pot>was>in>hhs>hand>stilll>iffroecedeeim>like>the>torch>of>justice~",
+    "text": "his>pot>was>in>hhs>htill,>iifroeceded>lm>like>the>torch>of>justicaa,>e>get>ur>horses>to>swim>across~",
     "truth": "his>pot>was>in>his>hand>still,>it>preceded>him>like>the>torch>of>justice~",
-    "errors": 9,
-    "steps": 4244,
-    "late": 4241,
-    "worst_us": 5055347,
-    "dead_events": 81,
-    "recover": null
-   },
-   {
-    "i": 17,
-    "name": "t5.2019.12.09_5",
-    "text": "mai,be>get>your>horses>to>swiross~",
-    "truth": "maybe>get>your>horses>to>swim>across~",
-    "errors": 6,
-    "steps": 1579,
-    "late": 1572,
-    "worst_us": 5047538,
-    "dead_events": 13,
-    "recover": null
+    "errors": 45,
+    "steps": 5839,
+    "late": 5827,
+    "worst_us": 5054402,
+    "dead_events": 124,
+    "recover": null,
+    "lm_text": "his>pot>was>in>his>hill,>if>receded>lm>like>the>torch>of>justice,>e>get>ur>horses>to>swim>across~",
+    "lm_errors": 42
    },
    {
     "i": 18,
     "name": "t5.2019.12.09_21",
-    "text": "i>thought>they>were>stayye>nightw",
+    "text": "i>thought>they>were>staying>ttw",
     "truth": "i>thought>they>were>staying>the>night~",
-    "errors": 7,
+    "errors": 8,
     "steps": 1526,
-    "late": 1525,
-    "worst_us": 5049080,
-    "dead_events": 5,
-    "recover": null
+    "late": 1523,
+    "worst_us": 5052755,
+    "dead_events": 7,
+    "recover": null,
+    "lm_text": "i>thought>they>were>staying>tt~",
+    "lm_errors": 7
    },
    {
     "i": 19,
     "name": "t5.2019.12.09_31",
-    "text": "tt>seemed>a>poor>thing>to>descended>to~",
+    "text": "tt>seemed>a>poor>thing>to>have>descended>to~",
     "truth": "it>seemed>a>poor>thing>to>have>descended>to~",
-    "errors": 6,
-    "steps": 1936,
-    "late": 1931,
-    "worst_us": 5053503,
-    "dead_events": 21,
-    "recover": null
+    "errors": 1,
+    "steps": 2188,
+    "late": 2188,
+    "worst_us": 3862301,
+    "dead_events": 23,
+    "recover": null,
+    "lm_text": "it>seemed>a>poor>thing>to>have>descended>to~",
+    "lm_errors": 0
    },
    {
     "i": 20,
     "name": "t5.2019.12.09_33",
-    "text": "lhis>sudden>tolk>of>alipis>>the>whoole>thing>sound>>~",
+    "text": "lhis>sudden>tolk>ipis>made>the>whoole>thing>sound>serious~",
     "truth": "his>sudden>talk>of>alibis>made>the>whole>thing>sound>serious~",
-    "errors": 15,
-    "steps": 2361,
-    "late": 2357,
-    "worst_us": 5053592,
-    "dead_events": 21,
-    "recover": null
+    "errors": 9,
+    "steps": 2613,
+    "late": 2608,
+    "worst_us": 5052356,
+    "dead_events": 28,
+    "recover": null,
+    "lm_text": "this>sudden>talk>ibis>made>the>whole>thing>sound>serious~",
+    "lm_errors": 6
    },
    {
     "i": 21,
     "name": "t5.2019.12.09_34",
-    "text": "is>the>policy>stiill>to>sit>it>out>and>wait>rather>thand>force>your>way>into>the>prison?",
+    "text": "is>the>policy>su>sit>it>out>ann>rather>than>try>and>force>y>into>the>prison?",
     "truth": "is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?",
-    "errors": 8,
-    "steps": 4014,
-    "late": 4011,
-    "worst_us": 5055715,
-    "dead_events": 47,
-    "recover": null
+    "errors": 20,
+    "steps": 3510,
+    "late": 3504,
+    "worst_us": 5057408,
+    "dead_events": 36,
+    "recover": null,
+    "lm_text": "is>the>policy>su>sit>it>out>ann>rather>than>try>and>force>y>into>the>prison?",
+    "lm_errors": 20
    },
    {
     "i": 22,
     "name": "t5.2019.12.09_39",
-    "text": "i>accept>that>it>pres>class>a>development~",
+    "text": "i>accept>it>preeludes>class>a>development~",
     "truth": "i>accept>that>it>precludes>class>a>development~",
-    "errors": 5,
+    "errors": 6,
     "steps": 2280,
     "late": 2279,
-    "worst_us": 5067099,
-    "dead_events": 41,
-    "recover": null
+    "worst_us": 5058338,
+    "dead_events": 44,
+    "recover": null,
+    "lm_text": "i>accept>it>precludes>class>a>development~",
+    "lm_errors": 5
    },
    {
     "i": 23,
     "name": "t5.2019.12.09_68",
-    "text": "at>that>moment>card>rapid>footsteps~",
+    "text": "at>toment>she>heard>rapid>footsteps~",
     "truth": "at>that>moment>she>heard>rapid>footsteps~",
-    "errors": 6,
+    "errors": 5,
     "steps": 2220,
-    "late": 2210,
-    "worst_us": 5050199,
-    "dead_events": 264,
-    "recover": null
-   },
-   {
-    "i": 24,
-    "name": "t5.2019.12.11_5",
-    "text": "pot>i>have>to>hear>the>tale~",
-    "truth": "but>i>have>to>hear>the>whole>tale~",
-    "errors": 8,
-    "steps": 1296,
-    "late": 1292,
-    "worst_us": 5053158,
-    "dead_events": 11,
-    "recover": null
+    "late": 2215,
+    "worst_us": 5053209,
+    "dead_events": 260,
+    "recover": null,
+    "lm_text": "at>torment>she>heard>rapid>footsteps~",
+    "lm_errors": 6
    },
    {
     "i": 25,
     "name": "t5.2019.12.11_21",
-    "text": "this>fuzzy,>probabiiistic>approach>is>a>sensil~",
+    "text": "this>fuzzy,>probabiiistic>approach>is>a>sensible>one~",
     "truth": "this>fuzzy,>probabilistic>approach>is>a>sensible>one~",
-    "errors": 7,
-    "steps": 2223,
-    "late": 2219,
-    "worst_us": 5051547,
-    "dead_events": 13,
-    "recover": null
+    "errors": 1,
+    "steps": 2475,
+    "late": 2465,
+    "worst_us": 4003989,
+    "dead_events": 14,
+    "recover": null,
+    "lm_text": "this>fuzzy,>probabilistic>approach>is>a>sensible>one~",
+    "lm_errors": 0
    },
    {
     "i": 26,
     "name": "t5.2019.12.11_31",
-    "text": "he>needed>to>develop>his>mind~",
+    "text": "he>needed>to>op>his>mind~",
     "truth": "he>needed>to>develop>his>mind~",
-    "errors": 0,
-    "steps": 1631,
-    "late": 1620,
-    "worst_us": 2584188,
-    "dead_events": 33,
-    "recover": null
+    "errors": 5,
+    "steps": 1379,
+    "late": 1373,
+    "worst_us": 5048580,
+    "dead_events": 26,
+    "recover": null,
+    "lm_text": "he>needed>to>op>his>mind~",
+    "lm_errors": 5
    },
    {
     "i": 27,
     "name": "t5.2019.12.11_33",
-    "text": "people>here>are>also>aag>a>healthier>~",
+    "text": "people>here>are>also>adopting>a>healthier>diet~",
     "truth": "people>here>are>also>adopting>a>healthier>diet~",
-    "errors": 10,
-    "steps": 1890,
-    "late": 1886,
-    "worst_us": 5056239,
-    "dead_events": 32,
-    "recover": null
+    "errors": 0,
+    "steps": 2394,
+    "late": 2385,
+    "worst_us": 5048916,
+    "dead_events": 38,
+    "recover": null,
+    "lm_text": "people>here>are>also>adopting>a>healthier>diet~",
+    "lm_errors": 0
    },
    {
     "i": 29,
@@ -1096,390 +1228,380 @@
     "truth": "a>long>shower>relaxed>her>still>further~",
     "errors": 3,
     "steps": 1886,
-    "late": 1877,
-    "worst_us": 3127136,
+    "late": 1871,
+    "worst_us": 3348762,
     "dead_events": 41,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>long>shower>relayed>her>still>further~",
+    "lm_errors": 1
    },
    {
     "i": 30,
     "name": "t5.2019.12.11_61",
-    "text": "thhown>in>nuts>and>s>and>blend~",
+    "text": "thhown>in>nuts>enots>and>blend~",
     "truth": "thrown>in>nuts>and>carrots>and>blend~",
-    "errors": 7,
+    "errors": 8,
     "steps": 2098,
-    "late": 2095,
-    "worst_us": 5053116,
-    "dead_events": 235,
-    "recover": null
+    "late": 2084,
+    "worst_us": 5052342,
+    "dead_events": 232,
+    "recover": null,
+    "lm_text": "thrown>in>nuts>nots>and>blend~",
+    "lm_errors": 7
    },
    {
     "i": 31,
     "name": "t5.2019.12.18_5",
-    "text": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
+    "text": "he>lifted>his>hand>out>of>the>water>to>smooth>hh",
     "truth": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
-    "errors": 0,
-    "steps": 2263,
-    "late": 2263,
-    "worst_us": 5003898,
+    "errors": 7,
+    "steps": 2011,
+    "late": 2000,
+    "worst_us": 5052250,
     "dead_events": 22,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>lifted>his>hand>out>of>the>water>to>smooth>hh",
+    "lm_errors": 7
    },
    {
     "i": 32,
     "name": "t5.2019.12.18_21",
-    "text": "thes>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
+    "text": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
     "truth": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
-    "errors": 8,
-    "steps": 2549,
-    "late": 2539,
-    "worst_us": 5048350,
-    "dead_events": 37,
-    "recover": null
+    "errors": 0,
+    "steps": 2801,
+    "late": 2793,
+    "worst_us": 4593279,
+    "dead_events": 39,
+    "recover": null,
+    "lm_text": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
+    "lm_errors": 0
    },
    {
     "i": 33,
     "name": "t5.2019.12.18_31",
-    "text": "why>ar>you>prepardy>such>adeaperate>gamee>to>put>your>whole>futur>in>jeopandy>liie>this?",
+    "text": "why>areepared>to>play>such>adeaperate>gamee>to>put>your>whole>futur>in>jeopandy>lis?",
     "truth": "why>are>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?",
-    "errors": 15,
-    "steps": 3684,
-    "late": 3675,
-    "worst_us": 5051917,
-    "dead_events": 93,
-    "recover": null
+    "errors": 18,
+    "steps": 3432,
+    "late": 3423,
+    "worst_us": 5055430,
+    "dead_events": 91,
+    "recover": null,
+    "lm_text": "why>are>pared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>lis?",
+    "lm_errors": 13
    },
    {
     "i": 34,
     "name": "t5.2019.12.18_33",
-    "text": "you>ha>red>cheeks,>just>like>a>wooden>doll~",
+    "text": "you>had>round>red>cheeks,>just>like>a>wooden>doll~",
     "truth": "you>had>round>red>cheeks,>just>like>a>wooden>doll~",
-    "errors": 7,
-    "steps": 1899,
-    "late": 1895,
-    "worst_us": 5047560,
-    "dead_events": 59,
-    "recover": null
+    "errors": 0,
+    "steps": 2151,
+    "late": 2151,
+    "worst_us": 3328766,
+    "dead_events": 66,
+    "recover": null,
+    "lm_text": "you>had>round>red>cheeks,>just>like>a>wooden>doll~",
+    "lm_errors": 0
    },
    {
     "i": 35,
     "name": "t5.2019.12.18_34",
-    "text": "i>have>sever>apples,>seven>oranges>and>seven>banararumpy>wizards>make>a>toxic>brew>for>the>jovicl>queen~",
+    "text": "i>have>sever>apples,>seven>ord>seven>banaras~",
     "truth": "i>have>seven>apples,>seven>oranges>and>seven>bananas~",
-    "errors": 53,
-    "steps": 4084,
-    "late": 4067,
-    "worst_us": 5051648,
-    "dead_events": 157,
-    "recover": null
+    "errors": 10,
+    "steps": 1681,
+    "late": 1677,
+    "worst_us": 5050795,
+    "dead_events": 61,
+    "recover": null,
+    "lm_text": "i>have>sever>apples,>seven>ord>seven>bananas~",
+    "lm_errors": 9
+   },
+   {
+    "i": 36,
+    "name": "t5.2019.12.18_39",
+    "text": "grumpy>wizards>make>a>toxic>brew>for>the>jovial>qqeen~",
+    "truth": "grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~",
+    "errors": 1,
+    "steps": 2387,
+    "late": 2387,
+    "worst_us": 4627273,
+    "dead_events": 95,
+    "recover": null,
+    "lm_text": "grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~",
+    "lm_errors": 0
    },
    {
     "i": 37,
     "name": "t5.2019.12.18_61",
-    "text": "he>reckons>his>success>>fielddepends>on>learning>the>lingo~",
+    "text": "he>reclis>success>on>the>fielddepends>on>learning>the>lingo~",
     "truth": "he>reckons>his>success>on>the>field>depends>on>learning>the>lingo~",
     "errors": 7,
     "steps": 3387,
-    "late": 3385,
-    "worst_us": 5055312,
-    "dead_events": 478,
-    "recover": null
+    "late": 3384,
+    "worst_us": 5050747,
+    "dead_events": 481,
+    "recover": null,
+    "lm_text": "he>realism>success>on>the>field>depends>on>learning>the>ling~",
+    "lm_errors": 9
    },
    {
     "i": 38,
     "name": "t5.2019.12.20_5",
-    "text": "i'm>not>toough>enoughh>the>line~",
+    "text": "itoough>enough>to>toe>the>line~",
     "truth": "i'm>not>tough>enough>to>toe>the>line~",
-    "errors": 8,
+    "errors": 7,
     "steps": 1214,
-    "late": 1213,
-    "worst_us": 5047925,
-    "dead_events": 23,
-    "recover": null
+    "late": 1208,
+    "worst_us": 5052873,
+    "dead_events": 25,
+    "recover": null,
+    "lm_text": "tough>enough>to>toe>the>line~",
+    "lm_errors": 8
    },
    {
     "i": 39,
     "name": "t5.2019.12.20_21",
-    "text": "q>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
+    "text": "q>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>outese>agents>are>now>being>tested>in>clinical>trials>with>people>at>risQUILLSAY trial=39 letters=132 mean_us=9518 worst_us=174403 text=a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>routes>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~",
     "truth": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
-    "errors": 1,
-    "steps": 2212,
-    "late": 2212,
-    "worst_us": 3834119,
-    "dead_events": 15,
-    "recover": null
-   },
-   {
-    "i": 40,
-    "name": "t5.2019.12.20_31",
-    "text": "these>agents>are>now>beid>in>clinical>trials>with>peopl>at>risk~",
-    "truth": "these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~",
-    "errors": 9,
-    "steps": 2398,
-    "late": 2395,
-    "worst_us": 5053549,
-    "dead_events": 42,
-    "recover": null
+    "errors": 264,
+    "steps": 4626,
+    "late": 4618,
+    "worst_us": 5052162,
+    "dead_events": 57,
+    "recover": null,
+    "lm_text": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>routes>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~",
+    "lm_errors": 70
    },
    {
     "i": 41,
     "name": "t5.2019.12.20_33",
-    "text": "the>way>he>said>it>made>the>name>sound>like>orchidheny~",
+    "text": "the>way>he>made>the>name>sound>like>orchids>and>hery~",
     "truth": "the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~",
-    "errors": 8,
+    "errors": 11,
     "steps": 2080,
     "late": 2076,
-    "worst_us": 5052821,
-    "dead_events": 31,
-    "recover": null
+    "worst_us": 5051449,
+    "dead_events": 30,
+    "recover": null,
+    "lm_text": "the>way>he>made>the>name>sound>like>orchids>and>her~",
+    "lm_errors": 11
    },
    {
     "i": 42,
     "name": "t5.2019.12.20_34",
-    "text": "pack>my>box>with>five>dozen>liquor>jugs~",
+    "text": "pack>my>box>with>five>dozen>liquor>justate>officials>are>always>under>>,>always>being>lidnappert's>whenn>i>threw>up>on>the>carpetQUILLSAY trial=42 letters=130 mean_us=9622 worst_us=174403 text=pack>my>box>with>five>dozen>liquor>ju>state>officials>are>always>under>t,>always>being>lidnappert's>when>i>threw>up>on>the>carpet~",
     "truth": "pack>my>box>with>five>dozen>liquor>jugs~",
-    "errors": 0,
-    "steps": 1698,
-    "late": 1698,
-    "worst_us": 2787115,
-    "dead_events": 32,
-    "recover": null
+    "errors": 283,
+    "steps": 5023,
+    "late": 5018,
+    "worst_us": 5060577,
+    "dead_events": 176,
+    "recover": null,
+    "lm_text": "pack>my>box>with>five>dozen>liquor>ju>state>officials>are>always>under>t,>always>being>lidnappert's>when>i>threw>up>on>the>carpet~",
+    "lm_errors": 90
    },
    {
-    "i": 43,
-    "name": "t5.2019.12.20_39",
-    "text": "state>officials>are>always>under>threats>being>lidnapped~",
-    "truth": "state>officials>are>always>under>threat,>always>being>kidnapped~",
-    "errors": 8,
-    "steps": 2390,
-    "late": 2387,
-    "worst_us": 5051007,
-    "dead_events": 55,
-    "recover": null
-   },
-   {
-    "i": 44,
-    "name": "t5.2019.12.20_61",
-    "text": "that's>whenn>i>threw>up>on>the>carpet~",
-    "truth": "that's>when>i>threw>up>on>the>carpet~",
-    "errors": 1,
-    "steps": 1407,
-    "late": 1407,
-    "worst_us": 3427144,
-    "dead_events": 88,
-    "recover": null
-   },
-   {
-    "i": 45,
-    "name": "t5.2020.01.06_5",
-    "text": "they>breathe>air>and>they>canrof>sfrom>the>terroce,>a>proad>flight>of>eentral>steps>led>dowwn>to>lawns>and>forerbeds~",
-    "truth": "they>breathe>air>and>they>cannot>swim~",
-    "errors": 82,
-    "steps": 4094,
-    "late": 4073,
-    "worst_us": 5054208,
-    "dead_events": 114,
-    "recover": null
+    "i": 46,
+    "name": "t5.2020.01.06_21",
+    "text": "from>the>terroce,>a>light>of>eentral>steps>lun>to>lawns>and>formalds~",
+    "truth": "from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flowerbeds~",
+    "errors": 24,
+    "steps": 2440,
+    "late": 2428,
+    "worst_us": 5056464,
+    "dead_events": 17,
+    "recover": null,
+    "lm_text": "from>the>terrace,>a>light>of>central>steps>lun>to>lawns>and>formal>ds~",
+    "lm_errors": 21
    },
    {
     "i": 47,
     "name": "t5.2020.01.06_31",
-    "text": "the>corpses>lay>uncovered>in>the>oper>on>plastic>sheeets~",
+    "text": "the>corpses>lay>unin>the>open>on>plastic>~",
     "truth": "the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~",
-    "errors": 2,
-    "steps": 1871,
-    "late": 1871,
-    "worst_us": 3384713,
-    "dead_events": 41,
-    "recover": null
+    "errors": 14,
+    "steps": 1367,
+    "late": 1365,
+    "worst_us": 5053432,
+    "dead_events": 26,
+    "recover": null,
+    "lm_text": "the>corpses>lay>un>in>the>open>on>plastic>w",
+    "lm_errors": 14
    },
    {
     "i": 48,
     "name": "t5.2020.01.06_39",
-    "text": "hame>on>us>for>not>caring~",
+    "text": "hame>on>us>for>g~",
     "truth": "shame>on>us>for>not>caring~",
-    "errors": 1,
-    "steps": 909,
-    "late": 909,
-    "worst_us": 4705213,
-    "dead_events": 43,
-    "recover": null
+    "errors": 10,
+    "steps": 657,
+    "late": 657,
+    "worst_us": 5053626,
+    "dead_events": 31,
+    "recover": null,
+    "lm_text": "shame>on>us>for>g~",
+    "lm_errors": 9
    },
    {
     "i": 49,
     "name": "t5.2020.01.06_61",
-    "text": "the>otalions>were>infected>bythe>panic>aand>also>fled~",
+    "text": "the>other>batttere>infected>bytheaand>also>fled~",
     "truth": "the>other>battalions>were>infected>by>the>panic>and>also>fled~",
-    "errors": 10,
-    "steps": 1965,
-    "late": 1961,
-    "worst_us": 5049552,
-    "dead_events": 360,
-    "recover": null
+    "errors": 15,
+    "steps": 1713,
+    "late": 1709,
+    "worst_us": 5066184,
+    "dead_events": 323,
+    "recover": null,
+    "lm_text": "the>other>batt>were>infected>by>the>and>also>fled~",
+    "lm_errors": 12
    },
    {
     "i": 50,
     "name": "t5.2020.01.08_5",
-    "text": "on>the>eee>of>>the>council>the>worsorrons>was>revealed~",
+    "text": "on>the>>the>council>the>worsorrons>was>revealeesmall>coal>fir>burned>grate~",
     "truth": "on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~",
-    "errors": 9,
-    "steps": 2193,
-    "late": 2189,
-    "worst_us": 5046716,
-    "dead_events": 29,
-    "recover": null
-   },
-   {
-    "i": 51,
-    "name": "t5.2020.01.08_21",
-    "text": "a>small>coal>fire>burned>in>the>grate~",
-    "truth": "a>small>coal>fire>burned>in>the>grate~",
-    "errors": 0,
-    "steps": 1494,
-    "late": 1494,
-    "worst_us": 3455219,
-    "dead_events": 9,
-    "recover": null
+    "errors": 40,
+    "steps": 2946,
+    "late": 2937,
+    "worst_us": 5061417,
+    "dead_events": 66,
+    "recover": null,
+    "lm_text": "on>the>the>council>the>worsorrons>was>revealed>small>coal>fir>burned>grate~",
+    "lm_errors": 42
    },
    {
     "i": 52,
     "name": "t5.2020.01.08_31",
-    "text": "the>result>is>a>lighter>weightt>but>one>whichh>still>shows>off>the>yarn~",
+    "text": "the>resullighter>weight>fact>one>whichh>stilllf>the>yarn~",
     "truth": "the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~",
-    "errors": 9,
-    "steps": 2432,
-    "late": 2424,
-    "worst_us": 5051985,
-    "dead_events": 58,
-    "recover": null
+    "errors": 24,
+    "steps": 1928,
+    "late": 1926,
+    "worst_us": 5061757,
+    "dead_events": 45,
+    "recover": null,
+    "lm_text": "the>result>lighter>weight>fact>one>which>still>lf>the>yarn~",
+    "lm_errors": 20
    },
    {
     "i": 53,
     "name": "t5.2020.01.08_33",
-    "text": "perhaps>they>would>accept>his>olld>cunreney~",
+    "text": "pery>would>accept>hishreney~",
     "truth": "perhaps>they>would>accept>his>old>currency~",
-    "errors": 3,
-    "steps": 1603,
-    "late": 1603,
-    "worst_us": 4691831,
-    "dead_events": 54,
-    "recover": null
+    "errors": 17,
+    "steps": 1099,
+    "late": 1099,
+    "worst_us": 5057179,
+    "dead_events": 37,
+    "recover": null,
+    "lm_text": "perry>would>accept>his>rene~",
+    "lm_errors": 17
    },
    {
     "i": 54,
     "name": "t5.2020.01.08_34",
-    "text": "alread>rass>was>becoming>crisp>with>frost~",
+    "text": "already>ts>was>becoming>crisp>with>frostis>the>necessary>foundatighowth>of>small>businescelia>constantly>refere>to>her>mothhowninQUILLSAY trial=54 letters=140 mean_us=12261 worst_us=221283 text=already>ts>was>becoming>crisp>with>frost>is>the>necessary>foundatighowth>of>small>business>elia>constantly>refer>to>her>mothhowning>accident~",
     "truth": "already>the>grass>was>becoming>crisp>with>frost~",
-    "errors": 6,
-    "steps": 1680,
-    "late": 1673,
-    "worst_us": 5053978,
-    "dead_events": 67,
-    "recover": null
-   },
-   {
-    "i": 55,
-    "name": "t5.2020.01.08_39",
-    "text": "it>is>the>necessary>foundation>for>growth>of>small>bee~",
-    "truth": "it>is>the>necessary>foundation>for>growth>of>small>businesses~",
-    "errors": 7,
-    "steps": 2075,
-    "late": 2065,
-    "worst_us": 5048307,
-    "dead_events": 79,
-    "recover": null
-   },
-   {
-    "i": 56,
-    "name": "t5.2020.01.08_61",
-    "text": "celia>constantly>refere>to>her>mothes>drowning>accident~",
-    "truth": "celia>constantly>refers>to>her>mother's>drowning>accident~",
-    "errors": 3,
-    "steps": 2108,
-    "late": 2108,
-    "worst_us": 3302416,
-    "dead_events": 192,
-    "recover": null
+    "errors": 287,
+    "steps": 5139,
+    "late": 5131,
+    "worst_us": 5061155,
+    "dead_events": 290,
+    "recover": null,
+    "lm_text": "already>ts>was>becoming>crisp>with>frost>is>the>necessary>foundatighowth>of>small>business>elia>constantly>refer>to>her>mothhowning>accident~",
+    "lm_errors": 107
    },
    {
     "i": 57,
     "name": "t5.2020.01.13_22",
-    "text": "crany>frederick>brousht>many>veryyite>opal>jewwels~",
+    "text": "cranyick>brousht>many>very>exopal>jewwels~",
     "truth": "crazy>frederick>bought>many>very>exquisite>opal>jewels~",
-    "errors": 11,
-    "steps": 1871,
-    "late": 1856,
-    "worst_us": 5055547,
-    "dead_events": 8,
-    "recover": null
+    "errors": 19,
+    "steps": 1619,
+    "late": 1617,
+    "worst_us": 5056611,
+    "dead_events": 9,
+    "recover": null,
+    "lm_text": "cranyick>brought>many>very>expel>jewels~",
+    "lm_errors": 19
    },
    {
     "i": 58,
     "name": "t5.2020.01.13_25",
-    "text": "sphinx>of>black>quartt,,>udge>my>vow~",
+    "text": "sphinx>of>black>quartt,,>g>vow~",
     "truth": "sphinx>of>black>quartz,>judge>my>vow~",
-    "errors": 3,
-    "steps": 1557,
-    "late": 1557,
-    "worst_us": 3386458,
-    "dead_events": 5,
-    "recover": null
+    "errors": 9,
+    "steps": 1305,
+    "late": 1303,
+    "worst_us": 5053032,
+    "dead_events": 4,
+    "recover": null,
+    "lm_text": "sphinx>of>black>quartz,>,g>vow~",
+    "lm_errors": 7
    },
    {
     "i": 59,
     "name": "t5.2020.01.13_121",
-    "text": "residents>were>warned>toare>flod>defences~",
+    "text": "residents>were>uto>rreparedefences~",
     "truth": "residents>were>warned>to>prepare>flood>defences~",
-    "errors": 6,
-    "steps": 1945,
-    "late": 1936,
-    "worst_us": 5046299,
-    "dead_events": 41,
-    "recover": null
-   },
-   {
-    "i": 60,
-    "name": "t5.2020.01.15_22",
-    "text": "imagine>a>star>with>a>mass>ten>times>that>of>the>son~",
-    "truth": "imagine>a>star>with>a>mass>ten>times>that>of>the>sun~",
-    "errors": 1,
-    "steps": 2357,
-    "late": 2357,
-    "worst_us": 4861616,
-    "dead_events": 18,
-    "recover": null
+    "errors": 15,
+    "steps": 1692,
+    "late": 1691,
+    "worst_us": 5077092,
+    "dead_events": 34,
+    "recover": null,
+    "lm_text": "residents>were>to>prepare>defences~",
+    "lm_errors": 13
    },
    {
     "i": 61,
     "name": "t5.2020.01.15_25",
-    "text": "the>boys>ane>hot>deterrd,,>however~",
+    "text": "the>alder>bouet>deterrd,er~",
     "truth": "the>elder>boys>are>not>deterred,>however~",
-    "errors": 10,
-    "steps": 1433,
-    "late": 1428,
-    "worst_us": 5056547,
-    "dead_events": 21,
-    "recover": null
+    "errors": 16,
+    "steps": 1180,
+    "late": 1171,
+    "worst_us": 5069196,
+    "dead_events": 16,
+    "recover": null,
+    "lm_text": "the>elder>bout>deterred,er~",
+    "lm_errors": 15
    },
    {
     "i": 62,
     "name": "t5.2020.01.15_121",
-    "text": "you>hever>used>to>swear,>you>know~",
+    "text": "you>heve>to>swearr>yoow~",
     "truth": "you>never>used>to>swear,>you>know~",
-    "errors": 1,
-    "steps": 1517,
-    "late": 1517,
-    "worst_us": 4040558,
-    "dead_events": 46,
-    "recover": null
+    "errors": 12,
+    "steps": 1011,
+    "late": 1010,
+    "worst_us": 5080160,
+    "dead_events": 32,
+    "recover": null,
+    "lm_text": "you>have>to>swear,>yoo~",
+    "lm_errors": 13
    }
-  ]
+  ],
+  "lm": {
+   "sentences": 48,
+   "errors": 814,
+   "chars": 2626,
+   "cer": 0.31,
+   "raw_errors": 1419,
+   "letters": 2677,
+   "worst_us": 236113,
+   "mean_us": 10526
+  }
  },
  "C": {
   "sentences": 63,
   "steps": 155171,
   "late": 0,
-  "worst_us": 15037,
+  "worst_us": 17737,
   "errors": 117,
   "chars": 3484,
   "cer": 0.0336,
@@ -1493,9 +1615,11 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 12070,
+    "worst_us": 12264,
     "dead_events": 15,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>want>me>to>sing?",
+    "lm_errors": 0
    },
    {
     "i": 1,
@@ -1505,9 +1629,11 @@
     "errors": 0,
     "steps": 3636,
     "late": 0,
-    "worst_us": 10793,
+    "worst_us": 13719,
     "dead_events": 87,
-    "recover": null
+    "recover": null,
+    "lm_text": "have>you>ever>seen>a>large>cat>food>itself>into>a>tiny>shoe>box?",
+    "lm_errors": 1
    },
    {
     "i": 2,
@@ -1517,9 +1643,11 @@
     "errors": 3,
     "steps": 3521,
     "late": 0,
-    "worst_us": 10491,
+    "worst_us": 11635,
     "dead_events": 28,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~",
+    "lm_errors": 0
    },
    {
     "i": 3,
@@ -1529,9 +1657,11 @@
     "errors": 6,
     "steps": 5049,
     "late": 0,
-    "worst_us": 12699,
+    "worst_us": 16789,
     "dead_events": 77,
-    "recover": null
+    "recover": null,
+    "lm_text": "because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>where>all>a's>body>was>dumped~",
+    "lm_errors": 2
    },
    {
     "i": 4,
@@ -1541,9 +1671,11 @@
     "errors": 3,
     "steps": 3824,
     "late": 0,
-    "worst_us": 11282,
+    "worst_us": 12260,
     "dead_events": 53,
-    "recover": null
+    "recover": null,
+    "lm_text": "there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~",
+    "lm_errors": 1
    },
    {
     "i": 5,
@@ -1553,9 +1685,11 @@
     "errors": 3,
     "steps": 3948,
     "late": 0,
-    "worst_us": 11066,
+    "worst_us": 11610,
     "dead_events": 109,
-    "recover": null
+    "recover": null,
+    "lm_text": "so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~",
+    "lm_errors": 0
    },
    {
     "i": 6,
@@ -1565,9 +1699,11 @@
     "errors": 0,
     "steps": 3431,
     "late": 0,
-    "worst_us": 11106,
+    "worst_us": 11021,
     "dead_events": 96,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~",
+    "lm_errors": 0
    },
    {
     "i": 7,
@@ -1577,9 +1713,11 @@
     "errors": 0,
     "steps": 1807,
     "late": 0,
-    "worst_us": 11594,
+    "worst_us": 14070,
     "dead_events": 18,
-    "recover": null
+    "recover": null,
+    "lm_text": "what>rent>do>you>pay>for>your>housing?",
+    "lm_errors": 0
    },
    {
     "i": 8,
@@ -1589,9 +1727,11 @@
     "errors": 7,
     "steps": 4281,
     "late": 0,
-    "worst_us": 10363,
+    "worst_us": 12666,
     "dead_events": 48,
-    "recover": null
+    "recover": null,
+    "lm_text": "plainly,>there>is>a>clear>and>present>need>to>secure>formation>in>the>public>and>private>sectors~",
+    "lm_errors": 2
    },
    {
     "i": 9,
@@ -1601,9 +1741,11 @@
     "errors": 4,
     "steps": 3008,
     "late": 0,
-    "worst_us": 10388,
+    "worst_us": 11138,
     "dead_events": 52,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>thought>i>could>far>it>but>got>trapped>by>my>ego>and>refusal>to>fail~",
+    "lm_errors": 2
    },
    {
     "i": 10,
@@ -1613,9 +1755,11 @@
     "errors": 1,
     "steps": 3188,
     "late": 0,
-    "worst_us": 10719,
+    "worst_us": 8453,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "then>it>wobble>under>her>weight>and>tilted>forwards~",
+    "lm_errors": 1
    },
    {
     "i": 11,
@@ -1625,9 +1769,11 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 6133,
+    "worst_us": 7633,
     "dead_events": 15,
-    "recover": null
+    "recover": null,
+    "lm_text": "nd>hyhyrother's>in>hong>kong>all>that>week~",
+    "lm_errors": 4
    },
    {
     "i": 12,
@@ -1637,9 +1783,11 @@
     "errors": 1,
     "steps": 4241,
     "late": 0,
-    "worst_us": 13597,
+    "worst_us": 11543,
     "dead_events": 46,
-    "recover": null
+    "recover": null,
+    "lm_text": "then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~",
+    "lm_errors": 0
    },
    {
     "i": 13,
@@ -1649,9 +1797,11 @@
     "errors": 1,
     "steps": 2161,
     "late": 0,
-    "worst_us": 8338,
+    "worst_us": 13281,
     "dead_events": 23,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>didn't>like>being>tied>up>to>the>women~",
+    "lm_errors": 0
    },
    {
     "i": 14,
@@ -1661,9 +1811,11 @@
     "errors": 1,
     "steps": 930,
     "late": 0,
-    "worst_us": 8804,
+    "worst_us": 7352,
     "dead_events": 6,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>can>rent>money~",
+    "lm_errors": 0
    },
    {
     "i": 15,
@@ -1673,9 +1825,11 @@
     "errors": 2,
     "steps": 3235,
     "late": 0,
-    "worst_us": 7094,
+    "worst_us": 9255,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~",
+    "lm_errors": 0
    },
    {
     "i": 16,
@@ -1685,9 +1839,11 @@
     "errors": 9,
     "steps": 4496,
     "late": 0,
-    "worst_us": 10419,
+    "worst_us": 13721,
     "dead_events": 90,
-    "recover": null
+    "recover": null,
+    "lm_text": "his>pot>was>in>his>hand>still,>if>receded>lm>like>the>torch>of>justice~",
+    "lm_errors": 4
    },
    {
     "i": 17,
@@ -1697,9 +1853,11 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 12654,
+    "worst_us": 14615,
     "dead_events": 17,
-    "recover": null
+    "recover": null,
+    "lm_text": "mai,be>get>your>horses>to>swim>across~",
+    "lm_errors": 2
    },
    {
     "i": 18,
@@ -1709,9 +1867,11 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 10821,
+    "worst_us": 12804,
     "dead_events": 7,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>thought>they>were>staying>the>night~",
+    "lm_errors": 0
    },
    {
     "i": 19,
@@ -1721,9 +1881,11 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 10887,
+    "worst_us": 12511,
     "dead_events": 23,
-    "recover": null
+    "recover": null,
+    "lm_text": "it>seemed>a>poor>thing>to>have>descended>to~",
+    "lm_errors": 0
    },
    {
     "i": 20,
@@ -1733,9 +1895,11 @@
     "errors": 4,
     "steps": 2865,
     "late": 0,
-    "worst_us": 11441,
+    "worst_us": 14360,
     "dead_events": 29,
-    "recover": null
+    "recover": null,
+    "lm_text": "this>sudden>talk>of>alibi>made>the>whole>thing>sound>serious~",
+    "lm_errors": 2
    },
    {
     "i": 21,
@@ -1745,9 +1909,11 @@
     "errors": 1,
     "steps": 4266,
     "late": 0,
-    "worst_us": 11244,
+    "worst_us": 11775,
     "dead_events": 48,
-    "recover": null
+    "recover": null,
+    "lm_text": "is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?",
+    "lm_errors": 0
    },
    {
     "i": 22,
@@ -1757,9 +1923,11 @@
     "errors": 1,
     "steps": 2532,
     "late": 0,
-    "worst_us": 6266,
+    "worst_us": 11372,
     "dead_events": 47,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>accept>that>it>precludes>class>a>development~",
+    "lm_errors": 0
    },
    {
     "i": 23,
@@ -1769,9 +1937,11 @@
     "errors": 0,
     "steps": 2472,
     "late": 0,
-    "worst_us": 5979,
+    "worst_us": 13021,
     "dead_events": 298,
-    "recover": null
+    "recover": null,
+    "lm_text": "at>that>moment>she>heard>rapid>footsteps~",
+    "lm_errors": 0
    },
    {
     "i": 24,
@@ -1781,9 +1951,11 @@
     "errors": 2,
     "steps": 1548,
     "late": 0,
-    "worst_us": 5950,
+    "worst_us": 12381,
     "dead_events": 14,
-    "recover": null
+    "recover": null,
+    "lm_text": "but>i>have>to>hear>the>whole>tale~",
+    "lm_errors": 0
    },
    {
     "i": 25,
@@ -1793,9 +1965,11 @@
     "errors": 1,
     "steps": 2475,
     "late": 0,
-    "worst_us": 5932,
+    "worst_us": 15805,
     "dead_events": 14,
-    "recover": null
+    "recover": null,
+    "lm_text": "this>fuzzy,>probabilistic>approach>is>a>sensible>one~",
+    "lm_errors": 0
    },
    {
     "i": 26,
@@ -1805,9 +1979,11 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 6196,
+    "worst_us": 13702,
     "dead_events": 33,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>needed>to>develop>his>mind~",
+    "lm_errors": 0
    },
    {
     "i": 27,
@@ -1817,9 +1993,11 @@
     "errors": 0,
     "steps": 2394,
     "late": 0,
-    "worst_us": 5948,
+    "worst_us": 15797,
     "dead_events": 38,
-    "recover": null
+    "recover": null,
+    "lm_text": "people>here>are>also>adopting>a>healthier>diet~",
+    "lm_errors": 0
    },
    {
     "i": 28,
@@ -1829,9 +2007,11 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 6034,
+    "worst_us": 11395,
     "dead_events": 37,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>royal>navy>had>left>its>mark~",
+    "lm_errors": 0
    },
    {
     "i": 29,
@@ -1841,9 +2021,11 @@
     "errors": 3,
     "steps": 1886,
     "late": 0,
-    "worst_us": 6241,
+    "worst_us": 13697,
     "dead_events": 41,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>long>shower>relayed>her>still>further~",
+    "lm_errors": 1
    },
    {
     "i": 30,
@@ -1853,9 +2035,11 @@
     "errors": 1,
     "steps": 2350,
     "late": 0,
-    "worst_us": 6052,
+    "worst_us": 10551,
     "dead_events": 263,
-    "recover": null
+    "recover": null,
+    "lm_text": "thrown>in>nuts>and>carrots>and>blend~",
+    "lm_errors": 0
    },
    {
     "i": 31,
@@ -1865,9 +2049,11 @@
     "errors": 0,
     "steps": 2263,
     "late": 0,
-    "worst_us": 11624,
+    "worst_us": 10984,
     "dead_events": 22,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
+    "lm_errors": 0
    },
    {
     "i": 32,
@@ -1877,9 +2063,11 @@
     "errors": 0,
     "steps": 2801,
     "late": 0,
-    "worst_us": 11805,
+    "worst_us": 10065,
     "dead_events": 39,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
+    "lm_errors": 0
    },
    {
     "i": 33,
@@ -1889,9 +2077,11 @@
     "errors": 5,
     "steps": 3936,
     "late": 0,
-    "worst_us": 11972,
+    "worst_us": 7629,
     "dead_events": 102,
-    "recover": null
+    "recover": null,
+    "lm_text": "why>ar>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?",
+    "lm_errors": 1
    },
    {
     "i": 34,
@@ -1901,9 +2091,11 @@
     "errors": 0,
     "steps": 2151,
     "late": 0,
-    "worst_us": 12715,
+    "worst_us": 12661,
     "dead_events": 66,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>had>round>red>cheeks,>just>like>a>wooden>doll~",
+    "lm_errors": 0
    },
    {
     "i": 35,
@@ -1913,9 +2105,11 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 14397,
+    "worst_us": 12252,
     "dead_events": 70,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>have>sever>apples,>seven>oranges>and>seven>bananas~",
+    "lm_errors": 1
    },
    {
     "i": 36,
@@ -1925,9 +2119,11 @@
     "errors": 1,
     "steps": 2387,
     "late": 0,
-    "worst_us": 13029,
+    "worst_us": 10601,
     "dead_events": 95,
-    "recover": null
+    "recover": null,
+    "lm_text": "grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~",
+    "lm_errors": 0
    },
    {
     "i": 37,
@@ -1937,9 +2133,11 @@
     "errors": 1,
     "steps": 3639,
     "late": 0,
-    "worst_us": 11461,
+    "worst_us": 11696,
     "dead_events": 506,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>reckon>his>success>on>the>field>depends>on>learning>the>ling~",
+    "lm_errors": 2
    },
    {
     "i": 38,
@@ -1949,9 +2147,11 @@
     "errors": 1,
     "steps": 1466,
     "late": 0,
-    "worst_us": 6034,
+    "worst_us": 12936,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "i'm>not>tough>enough>to>toe>the>line~",
+    "lm_errors": 0
    },
    {
     "i": 39,
@@ -1961,9 +2161,11 @@
     "errors": 1,
     "steps": 2212,
     "late": 0,
-    "worst_us": 6546,
+    "worst_us": 11991,
     "dead_events": 15,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
+    "lm_errors": 0
    },
    {
     "i": 40,
@@ -1973,9 +2175,11 @@
     "errors": 0,
     "steps": 2650,
     "late": 0,
-    "worst_us": 6294,
+    "worst_us": 12248,
     "dead_events": 44,
-    "recover": null
+    "recover": null,
+    "lm_text": "these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~",
+    "lm_errors": 0
    },
    {
     "i": 41,
@@ -1985,9 +2189,11 @@
     "errors": 2,
     "steps": 2332,
     "late": 0,
-    "worst_us": 6249,
+    "worst_us": 12305,
     "dead_events": 35,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~",
+    "lm_errors": 0
    },
    {
     "i": 42,
@@ -1997,9 +2203,11 @@
     "errors": 0,
     "steps": 1698,
     "late": 0,
-    "worst_us": 6049,
+    "worst_us": 11572,
     "dead_events": 32,
-    "recover": null
+    "recover": null,
+    "lm_text": "pack>my>box>with>five>dozen>liquor>jugs~",
+    "lm_errors": 0
    },
    {
     "i": 43,
@@ -2009,9 +2217,11 @@
     "errors": 1,
     "steps": 2642,
     "late": 0,
-    "worst_us": 6130,
+    "worst_us": 12540,
     "dead_events": 67,
-    "recover": null
+    "recover": null,
+    "lm_text": "state>officials>are>always>under>threat,>always>being>kidnapped~",
+    "lm_errors": 0
    },
    {
     "i": 44,
@@ -2021,9 +2231,11 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 8290,
+    "worst_us": 8951,
     "dead_events": 88,
-    "recover": null
+    "recover": null,
+    "lm_text": "that's>when>i>threw>up>on>the>carpet~",
+    "lm_errors": 0
    },
    {
     "i": 45,
@@ -2033,9 +2245,11 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 11722,
+    "worst_us": 12069,
     "dead_events": 14,
-    "recover": null
+    "recover": null,
+    "lm_text": "they>breathe>air>and>they>cannot>swim~",
+    "lm_errors": 0
    },
    {
     "i": 46,
@@ -2045,9 +2259,11 @@
     "errors": 4,
     "steps": 3196,
     "late": 0,
-    "worst_us": 13537,
+    "worst_us": 8426,
     "dead_events": 31,
-    "recover": null
+    "recover": null,
+    "lm_text": "from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flower>beds~",
+    "lm_errors": 1
    },
    {
     "i": 47,
@@ -2057,9 +2273,11 @@
     "errors": 2,
     "steps": 1871,
     "late": 0,
-    "worst_us": 14314,
+    "worst_us": 6976,
     "dead_events": 41,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~",
+    "lm_errors": 0
    },
    {
     "i": 48,
@@ -2069,9 +2287,11 @@
     "errors": 1,
     "steps": 909,
     "late": 0,
-    "worst_us": 10694,
+    "worst_us": 6715,
     "dead_events": 43,
-    "recover": null
+    "recover": null,
+    "lm_text": "shame>on>us>for>not>caring~",
+    "lm_errors": 0
    },
    {
     "i": 49,
@@ -2081,9 +2301,11 @@
     "errors": 2,
     "steps": 2217,
     "late": 0,
-    "worst_us": 11975,
+    "worst_us": 11770,
     "dead_events": 413,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>other>battalions>were>infected>by>the>panic>and>also>fled~",
+    "lm_errors": 0
    },
    {
     "i": 50,
@@ -2093,9 +2315,11 @@
     "errors": 4,
     "steps": 2445,
     "late": 0,
-    "worst_us": 15037,
+    "worst_us": 17737,
     "dead_events": 35,
-    "recover": null
+    "recover": null,
+    "lm_text": "on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~",
+    "lm_errors": 0
    },
    {
     "i": 51,
@@ -2105,9 +2329,11 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 10008,
+    "worst_us": 11649,
     "dead_events": 9,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>small>coal>fire>burned>in>the>grate~",
+    "lm_errors": 0
    },
    {
     "i": 52,
@@ -2117,9 +2343,11 @@
     "errors": 3,
     "steps": 2684,
     "late": 0,
-    "worst_us": 11960,
+    "worst_us": 11752,
     "dead_events": 63,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~",
+    "lm_errors": 0
    },
    {
     "i": 53,
@@ -2129,9 +2357,11 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 11208,
+    "worst_us": 11267,
     "dead_events": 54,
-    "recover": null
+    "recover": null,
+    "lm_text": "perhaps>they>would>accept>his>old>currency~",
+    "lm_errors": 0
    },
    {
     "i": 54,
@@ -2141,9 +2371,11 @@
     "errors": 0,
     "steps": 1932,
     "late": 0,
-    "worst_us": 12682,
+    "worst_us": 12253,
     "dead_events": 76,
-    "recover": null
+    "recover": null,
+    "lm_text": "already>the>grass>was>becoming>crisp>with>frost~",
+    "lm_errors": 0
    },
    {
     "i": 55,
@@ -2153,9 +2385,11 @@
     "errors": 0,
     "steps": 2327,
     "late": 0,
-    "worst_us": 6301,
+    "worst_us": 11158,
     "dead_events": 90,
-    "recover": null
+    "recover": null,
+    "lm_text": "it>is>the>necessary>foundation>for>growth>of>small>businesses~",
+    "lm_errors": 0
    },
    {
     "i": 56,
@@ -2165,9 +2399,11 @@
     "errors": 3,
     "steps": 2108,
     "late": 0,
-    "worst_us": 6332,
+    "worst_us": 14061,
     "dead_events": 192,
-    "recover": null
+    "recover": null,
+    "lm_text": "celia>constantly>refer>to>her>mother>drowning>accident~",
+    "lm_errors": 3
    },
    {
     "i": 57,
@@ -2177,9 +2413,11 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 6002,
+    "worst_us": 12494,
     "dead_events": 9,
-    "recover": null
+    "recover": null,
+    "lm_text": "crazy>frederick>brought>many>very>exquisite>opal>jewels~",
+    "lm_errors": 1
    },
    {
     "i": 58,
@@ -2189,9 +2427,11 @@
     "errors": 3,
     "steps": 1557,
     "late": 0,
-    "worst_us": 14275,
+    "worst_us": 10616,
     "dead_events": 5,
-    "recover": null
+    "recover": null,
+    "lm_text": "sphinx>of>black>quartz,>,judge>my>vow~",
+    "lm_errors": 1
    },
    {
     "i": 59,
@@ -2201,9 +2441,11 @@
     "errors": 1,
     "steps": 2197,
     "late": 0,
-    "worst_us": 11986,
+    "worst_us": 6729,
     "dead_events": 49,
-    "recover": null
+    "recover": null,
+    "lm_text": "residents>were>warned>to>prepare>flood>defences~",
+    "lm_errors": 0
    },
    {
     "i": 60,
@@ -2213,9 +2455,11 @@
     "errors": 1,
     "steps": 2357,
     "late": 0,
-    "worst_us": 15020,
+    "worst_us": 10066,
     "dead_events": 18,
-    "recover": null
+    "recover": null,
+    "lm_text": "imagine>a>star>with>a>mass>ten>times>that>of>the>son~",
+    "lm_errors": 1
    },
    {
     "i": 61,
@@ -2225,9 +2469,11 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 12889,
+    "worst_us": 12304,
     "dead_events": 24,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>elder>boys>an>not>deterred,>however~",
+    "lm_errors": 2
    },
    {
     "i": 62,
@@ -2237,17 +2483,29 @@
     "errors": 1,
     "steps": 1517,
     "late": 0,
-    "worst_us": 12807,
+    "worst_us": 11938,
     "dead_events": 46,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>never>used>to>swear,>you>know~",
+    "lm_errors": 0
    }
-  ]
+  ],
+  "lm": {
+   "sentences": 63,
+   "errors": 35,
+   "chars": 3484,
+   "cer": 0.01,
+   "raw_errors": 117,
+   "letters": 3491,
+   "worst_us": 75331,
+   "mean_us": 3562
+  }
  },
  "D": {
   "sentences": 63,
   "steps": 155171,
   "late": 0,
-  "worst_us": 13371,
+  "worst_us": 16338,
   "errors": 225,
   "chars": 3484,
   "cer": 0.0646,
@@ -2261,9 +2519,11 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 4884,
+    "worst_us": 9352,
     "dead_events": 27,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>want>me>to>sing>",
+    "lm_errors": 1
    },
    {
     "i": 1,
@@ -2273,9 +2533,11 @@
     "errors": 1,
     "steps": 3636,
     "late": 0,
-    "worst_us": 11925,
+    "worst_us": 9233,
     "dead_events": 99,
-    "recover": null
+    "recover": null,
+    "lm_text": "have>you>ever>seen>a>large>cat>food>itself>into>a>tiny>shoe>box?",
+    "lm_errors": 1
    },
    {
     "i": 2,
@@ -2285,9 +2547,11 @@
     "errors": 4,
     "steps": 3521,
     "late": 0,
-    "worst_us": 5191,
+    "worst_us": 8664,
     "dead_events": 40,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>toon~",
+    "lm_errors": 1
    },
    {
     "i": 3,
@@ -2297,9 +2561,11 @@
     "errors": 8,
     "steps": 5049,
     "late": 0,
-    "worst_us": 13371,
+    "worst_us": 12154,
     "dead_events": 89,
-    "recover": null
+    "recover": null,
+    "lm_text": "because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>here>all>a's>body>was>dumped~",
+    "lm_errors": 3
    },
    {
     "i": 4,
@@ -2309,9 +2575,11 @@
     "errors": 3,
     "steps": 3824,
     "late": 0,
-    "worst_us": 12326,
+    "worst_us": 11217,
     "dead_events": 65,
-    "recover": null
+    "recover": null,
+    "lm_text": "there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~",
+    "lm_errors": 1
    },
    {
     "i": 5,
@@ -2321,9 +2589,11 @@
     "errors": 4,
     "steps": 3948,
     "late": 0,
-    "worst_us": 10255,
+    "worst_us": 9344,
     "dead_events": 121,
-    "recover": null
+    "recover": null,
+    "lm_text": "so>you>could>literally>see>here's>what>every>single>person>i>the>company>gets>paid~",
+    "lm_errors": 1
    },
    {
     "i": 6,
@@ -2333,9 +2603,11 @@
     "errors": 1,
     "steps": 3431,
     "late": 0,
-    "worst_us": 5027,
+    "worst_us": 11297,
     "dead_events": 108,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~",
+    "lm_errors": 0
    },
    {
     "i": 7,
@@ -2345,9 +2617,11 @@
     "errors": 5,
     "steps": 1807,
     "late": 0,
-    "worst_us": 5148,
+    "worst_us": 8707,
     "dead_events": 30,
-    "recover": null
+    "recover": null,
+    "lm_text": "what>rent>do>you>pay>fo>yr>housing",
+    "lm_errors": 4
    },
    {
     "i": 8,
@@ -2357,9 +2631,11 @@
     "errors": 37,
     "steps": 4281,
     "late": 0,
-    "worst_us": 5147,
+    "worst_us": 11198,
     "dead_events": 60,
-    "recover": null
+    "recover": null,
+    "lm_text": "plainly,>there>is>a>clear>and>present>need>to>secure>ati>th>p>to>eats",
+    "lm_errors": 32
    },
    {
     "i": 9,
@@ -2369,9 +2645,11 @@
     "errors": 33,
     "steps": 3008,
     "late": 0,
-    "worst_us": 4951,
+    "worst_us": 12007,
     "dead_events": 64,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>thought>i>could>far>it>but>got>trapped>g",
+    "lm_errors": 31
    },
    {
     "i": 10,
@@ -2381,9 +2659,11 @@
     "errors": 1,
     "steps": 3188,
     "late": 0,
-    "worst_us": 5400,
+    "worst_us": 5816,
     "dead_events": 38,
-    "recover": null
+    "recover": null,
+    "lm_text": "then>it>wobble>under>her>weight>and>tilted>forwards~",
+    "lm_errors": 1
    },
    {
     "i": 11,
@@ -2393,9 +2673,11 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 4998,
+    "worst_us": 5774,
     "dead_events": 27,
-    "recover": null
+    "recover": null,
+    "lm_text": "nd>hyhyrother's>in>hong>kong>all>that>week~",
+    "lm_errors": 4
    },
    {
     "i": 12,
@@ -2405,9 +2687,11 @@
     "errors": 5,
     "steps": 4241,
     "late": 0,
-    "worst_us": 5396,
+    "worst_us": 5994,
     "dead_events": 56,
-    "recover": null
+    "recover": null,
+    "lm_text": "then>we>slipped>into>the>kitchen>,>got>up>on>the>sinks>and>hauled>ourselves>into>the>little>attic~",
+    "lm_errors": 1
    },
    {
     "i": 13,
@@ -2417,9 +2701,11 @@
     "errors": 0,
     "steps": 2161,
     "late": 0,
-    "worst_us": 5262,
+    "worst_us": 5851,
     "dead_events": 35,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>didn't>like>being>tied>up>to>the>women~",
+    "lm_errors": 0
    },
    {
     "i": 14,
@@ -2429,9 +2715,11 @@
     "errors": 1,
     "steps": 930,
     "late": 0,
-    "worst_us": 4920,
+    "worst_us": 5754,
     "dead_events": 18,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>can>rent>money~",
+    "lm_errors": 0
    },
    {
     "i": 15,
@@ -2441,9 +2729,11 @@
     "errors": 3,
     "steps": 3235,
     "late": 0,
-    "worst_us": 10258,
+    "worst_us": 5993,
     "dead_events": 36,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>only>peace>that>you'll>find>here>lies>in>,kind>of>pagan>solitude~",
+    "lm_errors": 2
    },
    {
     "i": 16,
@@ -2453,9 +2743,11 @@
     "errors": 12,
     "steps": 4496,
     "late": 0,
-    "worst_us": 5368,
+    "worst_us": 6670,
     "dead_events": 102,
-    "recover": null
+    "recover": null,
+    "lm_text": "his>pot>was>in>his>hand>still,>if>receded>like>the>torch>of>justice~",
+    "lm_errors": 6
    },
    {
     "i": 17,
@@ -2465,9 +2757,11 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 5076,
+    "worst_us": 5867,
     "dead_events": 29,
-    "recover": null
+    "recover": null,
+    "lm_text": "mai,be>get>your>horses>to>swim>across~",
+    "lm_errors": 2
    },
    {
     "i": 18,
@@ -2477,9 +2771,11 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 8103,
+    "worst_us": 5941,
     "dead_events": 19,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>thought>they>were>staying>the>night~",
+    "lm_errors": 0
    },
    {
     "i": 19,
@@ -2489,9 +2785,11 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 7156,
+    "worst_us": 5968,
     "dead_events": 35,
-    "recover": null
+    "recover": null,
+    "lm_text": "it>seemed>a>poor>thing>to>have>descended>to~",
+    "lm_errors": 0
    },
    {
     "i": 20,
@@ -2501,9 +2799,11 @@
     "errors": 4,
     "steps": 2865,
     "late": 0,
-    "worst_us": 8281,
+    "worst_us": 5836,
     "dead_events": 41,
-    "recover": null
+    "recover": null,
+    "lm_text": "this>sudden>talk>of>alibi>made>the>hole>thing>sound>serious~",
+    "lm_errors": 3
    },
    {
     "i": 21,
@@ -2513,9 +2813,11 @@
     "errors": 3,
     "steps": 4266,
     "late": 0,
-    "worst_us": 8778,
+    "worst_us": 12878,
     "dead_events": 60,
-    "recover": null
+    "recover": null,
+    "lm_text": "is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?",
+    "lm_errors": 0
    },
    {
     "i": 22,
@@ -2525,9 +2827,11 @@
     "errors": 2,
     "steps": 2532,
     "late": 0,
-    "worst_us": 10708,
+    "worst_us": 11448,
     "dead_events": 59,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>accept>that>it>precludes>class>a>development~",
+    "lm_errors": 0
    },
    {
     "i": 23,
@@ -2537,9 +2841,11 @@
     "errors": 0,
     "steps": 2472,
     "late": 0,
-    "worst_us": 7377,
+    "worst_us": 5694,
     "dead_events": 302,
-    "recover": null
+    "recover": null,
+    "lm_text": "at>that>moment>she>heard>rapid>footsteps~",
+    "lm_errors": 0
    },
    {
     "i": 24,
@@ -2549,9 +2855,11 @@
     "errors": 2,
     "steps": 1548,
     "late": 0,
-    "worst_us": 10323,
+    "worst_us": 5916,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "but>i>have>to>hear>the>whole>tale~",
+    "lm_errors": 0
    },
    {
     "i": 25,
@@ -2561,9 +2869,11 @@
     "errors": 1,
     "steps": 2475,
     "late": 0,
-    "worst_us": 10805,
+    "worst_us": 5763,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "this>fuzzy,>probabilistic>approach>is>a>sensible>one~",
+    "lm_errors": 0
    },
    {
     "i": 26,
@@ -2573,9 +2883,11 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 5742,
+    "worst_us": 5986,
     "dead_events": 44,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>needed>to>develop>his>mind~",
+    "lm_errors": 0
    },
    {
     "i": 27,
@@ -2585,9 +2897,11 @@
     "errors": 0,
     "steps": 2394,
     "late": 0,
-    "worst_us": 12240,
+    "worst_us": 5602,
     "dead_events": 50,
-    "recover": null
+    "recover": null,
+    "lm_text": "people>here>are>also>adopting>a>healthier>diet~",
+    "lm_errors": 0
    },
    {
     "i": 28,
@@ -2597,9 +2911,11 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 12707,
+    "worst_us": 5787,
     "dead_events": 49,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>royal>navy>had>left>its>mark~",
+    "lm_errors": 0
    },
    {
     "i": 29,
@@ -2609,9 +2925,11 @@
     "errors": 2,
     "steps": 1886,
     "late": 0,
-    "worst_us": 8405,
+    "worst_us": 5645,
     "dead_events": 52,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>long>shower>relayed>her>still>further~",
+    "lm_errors": 1
    },
    {
     "i": 30,
@@ -2621,9 +2939,11 @@
     "errors": 1,
     "steps": 2350,
     "late": 0,
-    "worst_us": 6002,
+    "worst_us": 5886,
     "dead_events": 263,
-    "recover": null
+    "recover": null,
+    "lm_text": "thrown>in>nuts>and>carrots>and>blend~",
+    "lm_errors": 0
    },
    {
     "i": 31,
@@ -2633,9 +2953,11 @@
     "errors": 0,
     "steps": 2263,
     "late": 0,
-    "worst_us": 5866,
+    "worst_us": 5782,
     "dead_events": 34,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
+    "lm_errors": 0
    },
    {
     "i": 32,
@@ -2645,9 +2967,11 @@
     "errors": 1,
     "steps": 2801,
     "late": 0,
-    "worst_us": 6218,
+    "worst_us": 5984,
     "dead_events": 51,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
+    "lm_errors": 0
    },
    {
     "i": 33,
@@ -2657,9 +2981,11 @@
     "errors": 7,
     "steps": 3936,
     "late": 0,
-    "worst_us": 6258,
+    "worst_us": 6306,
     "dead_events": 114,
-    "recover": null
+    "recover": null,
+    "lm_text": "why>ar>you>prepared>to>play>such>a>desperate>game>to>put>your>whole>future>in>jeopardy>like>this?",
+    "lm_errors": 2
    },
    {
     "i": 34,
@@ -2669,9 +2995,11 @@
     "errors": 2,
     "steps": 2151,
     "late": 0,
-    "worst_us": 6177,
+    "worst_us": 6872,
     "dead_events": 78,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>had>round>red>cheeks,>est>like>a>wooden>doll~",
+    "lm_errors": 2
    },
    {
     "i": 35,
@@ -2681,9 +3009,11 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 6608,
+    "worst_us": 5683,
     "dead_events": 82,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>have>sever>apples,>seven>oranges>and>seven>bananas~",
+    "lm_errors": 1
    },
    {
     "i": 36,
@@ -2693,9 +3023,11 @@
     "errors": 2,
     "steps": 2387,
     "late": 0,
-    "worst_us": 6208,
+    "worst_us": 5534,
     "dead_events": 107,
-    "recover": null
+    "recover": null,
+    "lm_text": "grumpy>wizards>make>a>tonic>brew>for>the>jovial>queen~",
+    "lm_errors": 1
    },
    {
     "i": 37,
@@ -2705,9 +3037,11 @@
     "errors": 5,
     "steps": 3639,
     "late": 0,
-    "worst_us": 5854,
+    "worst_us": 5907,
     "dead_events": 517,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>reckon>his>success>on>the>field>depends>on>learning>the>linga",
+    "lm_errors": 3
    },
    {
     "i": 38,
@@ -2717,9 +3051,11 @@
     "errors": 1,
     "steps": 1466,
     "late": 0,
-    "worst_us": 6057,
+    "worst_us": 5566,
     "dead_events": 38,
-    "recover": null
+    "recover": null,
+    "lm_text": "i'm>not>tough>enough>to>toe>the>line~",
+    "lm_errors": 0
    },
    {
     "i": 39,
@@ -2729,9 +3065,11 @@
     "errors": 1,
     "steps": 2212,
     "late": 0,
-    "worst_us": 5951,
+    "worst_us": 5721,
     "dead_events": 27,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
+    "lm_errors": 0
    },
    {
     "i": 40,
@@ -2741,9 +3079,11 @@
     "errors": 2,
     "steps": 2650,
     "late": 0,
-    "worst_us": 6019,
+    "worst_us": 5607,
     "dead_events": 56,
-    "recover": null
+    "recover": null,
+    "lm_text": "these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk",
+    "lm_errors": 1
    },
    {
     "i": 41,
@@ -2753,9 +3093,11 @@
     "errors": 2,
     "steps": 2332,
     "late": 0,
-    "worst_us": 6184,
+    "worst_us": 7406,
     "dead_events": 47,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~",
+    "lm_errors": 0
    },
    {
     "i": 42,
@@ -2765,9 +3107,11 @@
     "errors": 0,
     "steps": 1698,
     "late": 0,
-    "worst_us": 5808,
+    "worst_us": 5599,
     "dead_events": 44,
-    "recover": null
+    "recover": null,
+    "lm_text": "pack>my>box>with>five>dozen>liquor>jugs~",
+    "lm_errors": 0
    },
    {
     "i": 43,
@@ -2777,9 +3121,11 @@
     "errors": 1,
     "steps": 2642,
     "late": 0,
-    "worst_us": 5996,
+    "worst_us": 11380,
     "dead_events": 79,
-    "recover": null
+    "recover": null,
+    "lm_text": "state>officials>are>always>under>threat,>always>being>kidnapped~",
+    "lm_errors": 0
    },
    {
     "i": 44,
@@ -2789,9 +3135,11 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 6215,
+    "worst_us": 12359,
     "dead_events": 100,
-    "recover": null
+    "recover": null,
+    "lm_text": "that's>when>i>threw>up>on>the>carpet~",
+    "lm_errors": 0
    },
    {
     "i": 45,
@@ -2801,9 +3149,11 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 5853,
+    "worst_us": 12148,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "they>breathe>air>and>they>cannot>swim~",
+    "lm_errors": 0
    },
    {
     "i": 46,
@@ -2813,9 +3163,11 @@
     "errors": 5,
     "steps": 3196,
     "late": 0,
-    "worst_us": 7673,
+    "worst_us": 10815,
     "dead_events": 43,
-    "recover": null
+    "recover": null,
+    "lm_text": "from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flower>beds~",
+    "lm_errors": 1
    },
    {
     "i": 47,
@@ -2825,9 +3177,11 @@
     "errors": 3,
     "steps": 1871,
     "late": 0,
-    "worst_us": 6194,
+    "worst_us": 11224,
     "dead_events": 53,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~",
+    "lm_errors": 0
    },
    {
     "i": 48,
@@ -2837,9 +3191,11 @@
     "errors": 3,
     "steps": 909,
     "late": 0,
-    "worst_us": 5959,
+    "worst_us": 12344,
     "dead_events": 55,
-    "recover": null
+    "recover": null,
+    "lm_text": "shame>on>us>for>not>wing~",
+    "lm_errors": 3
    },
    {
     "i": 49,
@@ -2849,9 +3205,11 @@
     "errors": 1,
     "steps": 2217,
     "late": 0,
-    "worst_us": 6058,
+    "worst_us": 12443,
     "dead_events": 385,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>other>battalions>were>infected>by>he>panic>and>also>fled~",
+    "lm_errors": 1
    },
    {
     "i": 50,
@@ -2861,9 +3219,11 @@
     "errors": 5,
     "steps": 2445,
     "late": 0,
-    "worst_us": 6100,
+    "worst_us": 10495,
     "dead_events": 47,
-    "recover": null
+    "recover": null,
+    "lm_text": "on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~",
+    "lm_errors": 0
    },
    {
     "i": 51,
@@ -2873,9 +3233,11 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 5873,
+    "worst_us": 9617,
     "dead_events": 21,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>small>coal>fire>burned>in>the>grate~",
+    "lm_errors": 0
    },
    {
     "i": 52,
@@ -2885,9 +3247,11 @@
     "errors": 5,
     "steps": 2684,
     "late": 0,
-    "worst_us": 5907,
+    "worst_us": 12332,
     "dead_events": 75,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yar~",
+    "lm_errors": 1
    },
    {
     "i": 53,
@@ -2897,9 +3261,11 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 6175,
+    "worst_us": 12497,
     "dead_events": 66,
-    "recover": null
+    "recover": null,
+    "lm_text": "perhaps>they>would>accept>his>old>currency~",
+    "lm_errors": 0
    },
    {
     "i": 54,
@@ -2909,9 +3275,11 @@
     "errors": 1,
     "steps": 1932,
     "late": 0,
-    "worst_us": 5968,
+    "worst_us": 11318,
     "dead_events": 88,
-    "recover": null
+    "recover": null,
+    "lm_text": "already>the>grass>was>becoming>crisp>with>frost",
+    "lm_errors": 1
    },
    {
     "i": 55,
@@ -2921,9 +3289,11 @@
     "errors": 3,
     "steps": 2327,
     "late": 0,
-    "worst_us": 5960,
+    "worst_us": 9360,
     "dead_events": 102,
-    "recover": null
+    "recover": null,
+    "lm_text": "it>is>the>necessary>foundation>for>growth>of>small>businesses~",
+    "lm_errors": 0
    },
    {
     "i": 56,
@@ -2933,9 +3303,11 @@
     "errors": 3,
     "steps": 2108,
     "late": 0,
-    "worst_us": 6430,
+    "worst_us": 9061,
     "dead_events": 198,
-    "recover": null
+    "recover": null,
+    "lm_text": "celia>constantly>refer>to>her>mother>drowning>accident~",
+    "lm_errors": 3
    },
    {
     "i": 57,
@@ -2945,9 +3317,11 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 6058,
+    "worst_us": 9566,
     "dead_events": 21,
-    "recover": null
+    "recover": null,
+    "lm_text": "crazy>frederick>brought>many>very>exquisite>opal>jewels~",
+    "lm_errors": 1
    },
    {
     "i": 58,
@@ -2957,9 +3331,11 @@
     "errors": 4,
     "steps": 1557,
     "late": 0,
-    "worst_us": 6178,
+    "worst_us": 10180,
     "dead_events": 17,
-    "recover": null
+    "recover": null,
+    "lm_text": "sphinx>of>black>quarter,>judge>my>vow~",
+    "lm_errors": 2
    },
    {
     "i": 59,
@@ -2969,9 +3345,11 @@
     "errors": 4,
     "steps": 2197,
     "late": 0,
-    "worst_us": 6016,
+    "worst_us": 15131,
     "dead_events": 61,
-    "recover": null
+    "recover": null,
+    "lm_text": "residents>were>warned>to>prepare>flood>defences~",
+    "lm_errors": 0
    },
    {
     "i": 60,
@@ -2981,9 +3359,11 @@
     "errors": 0,
     "steps": 2357,
     "late": 0,
-    "worst_us": 5779,
+    "worst_us": 16338,
     "dead_events": 30,
-    "recover": null
+    "recover": null,
+    "lm_text": "imagine>a>star>with>a>mass>ten>times>that>of>the>sun~",
+    "lm_errors": 0
    },
    {
     "i": 61,
@@ -2993,9 +3373,11 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 6091,
+    "worst_us": 16110,
     "dead_events": 36,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>elder>boys>an>not>deterred,>however~",
+    "lm_errors": 2
    },
    {
     "i": 62,
@@ -3005,17 +3387,29 @@
     "errors": 5,
     "steps": 1517,
     "late": 0,
-    "worst_us": 5872,
+    "worst_us": 15837,
     "dead_events": 57,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>never>used>to>swear>you>ow~",
+    "lm_errors": 3
    }
-  ]
+  ],
+  "lm": {
+   "sentences": 63,
+   "errors": 123,
+   "chars": 3484,
+   "cer": 0.0353,
+   "raw_errors": 225,
+   "letters": 3410,
+   "worst_us": 201725,
+   "mean_us": 8901
+  }
  },
  "E": {
   "sentences": 63,
   "steps": 155171,
   "late": 0,
-  "worst_us": 13700,
+  "worst_us": 16593,
   "errors": 294,
   "chars": 3484,
   "cer": 0.0844,
@@ -3029,9 +3423,11 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 6146,
+    "worst_us": 10732,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>want>me>to>sing?",
+    "lm_errors": 0
    },
    {
     "i": 1,
@@ -3041,9 +3437,11 @@
     "errors": 1,
     "steps": 3636,
     "late": 0,
-    "worst_us": 11060,
+    "worst_us": 8415,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "have>you>ever>seen>a>large>cat>food>itself>into>a>tiny>shoe>box?",
+    "lm_errors": 1
    },
    {
     "i": 2,
@@ -3053,9 +3451,11 @@
     "errors": 5,
     "steps": 3521,
     "late": 0,
-    "worst_us": 5799,
+    "worst_us": 8827,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>toon~",
+    "lm_errors": 1
    },
    {
     "i": 3,
@@ -3065,9 +3465,11 @@
     "errors": 8,
     "steps": 5049,
     "late": 0,
-    "worst_us": 12174,
+    "worst_us": 9533,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>here>all>a's>body>was>dumped~",
+    "lm_errors": 3
    },
    {
     "i": 4,
@@ -3077,9 +3479,11 @@
     "errors": 4,
     "steps": 3824,
     "late": 0,
-    "worst_us": 11406,
+    "worst_us": 9354,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "there>are>moments>when>gentle>,background>singing>,brings>the>song>close>to>gospel~",
+    "lm_errors": 2
    },
    {
     "i": 5,
@@ -3089,9 +3493,11 @@
     "errors": 4,
     "steps": 3948,
     "late": 0,
-    "worst_us": 12468,
+    "worst_us": 9150,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "so>you>could>literally>see>here's>what>every>single>person>i>the>company>gets>paid~",
+    "lm_errors": 1
    },
    {
     "i": 6,
@@ -3101,9 +3507,11 @@
     "errors": 5,
     "steps": 3431,
     "late": 0,
-    "worst_us": 7251,
+    "worst_us": 8285,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>told>you>we>were>going>to>bring>this>cke>home,>and>we>brought>it>home~",
+    "lm_errors": 3
    },
    {
     "i": 7,
@@ -3113,9 +3521,11 @@
     "errors": 15,
     "steps": 1807,
     "late": 0,
-    "worst_us": 6052,
+    "worst_us": 7981,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "what>rent>do>you>pay>f>",
+    "lm_errors": 15
    },
    {
     "i": 8,
@@ -3125,9 +3535,11 @@
     "errors": 53,
     "steps": 4281,
     "late": 0,
-    "worst_us": 6014,
+    "worst_us": 10311,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "plainly,>there>is>a>clear>and>present>need>to>sec",
+    "lm_errors": 50
    },
    {
     "i": 9,
@@ -3137,9 +3549,11 @@
     "errors": 37,
     "steps": 3008,
     "late": 0,
-    "worst_us": 6371,
+    "worst_us": 10949,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>thought>i>could>far>it>but>got>trapp",
+    "lm_errors": 35
    },
    {
     "i": 10,
@@ -3149,9 +3563,11 @@
     "errors": 2,
     "steps": 3188,
     "late": 0,
-    "worst_us": 5961,
+    "worst_us": 5307,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "then>it>wobble>under>her>weight>and>tilted>forwards~",
+    "lm_errors": 1
    },
    {
     "i": 11,
@@ -3161,9 +3577,11 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 6065,
+    "worst_us": 5181,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "nd>hyhyrother's>in>hong>kong>all>that>week~",
+    "lm_errors": 4
    },
    {
     "i": 12,
@@ -3173,9 +3591,11 @@
     "errors": 7,
     "steps": 4241,
     "late": 0,
-    "worst_us": 6167,
+    "worst_us": 5272,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "then>we>slipped>into>the>kitchen>,>got>up>on>the>sinks>and>natalee>ourselves>into>the>little>attic~",
+    "lm_errors": 5
    },
    {
     "i": 13,
@@ -3185,9 +3605,11 @@
     "errors": 0,
     "steps": 2161,
     "late": 0,
-    "worst_us": 5960,
+    "worst_us": 5224,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>didn't>like>being>tied>up>to>the>women~",
+    "lm_errors": 0
    },
    {
     "i": 14,
@@ -3197,9 +3619,11 @@
     "errors": 2,
     "steps": 930,
     "late": 0,
-    "worst_us": 5856,
+    "worst_us": 4953,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>can>rent>money~",
+    "lm_errors": 0
    },
    {
     "i": 15,
@@ -3209,9 +3633,11 @@
     "errors": 4,
     "steps": 3235,
     "late": 0,
-    "worst_us": 10647,
+    "worst_us": 5346,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>only>peace>that>you'll>find>here>lies>in>,kind>of>pagan>solitude~",
+    "lm_errors": 2
    },
    {
     "i": 16,
@@ -3221,9 +3647,11 @@
     "errors": 11,
     "steps": 4496,
     "late": 0,
-    "worst_us": 6310,
+    "worst_us": 5852,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "his>pot>was>in>his>hand>still,>if>receded>mike>the>torah>of>justice~",
+    "lm_errors": 7
    },
    {
     "i": 17,
@@ -3233,9 +3661,11 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 5891,
+    "worst_us": 6426,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "mai,be>get>your>horses>to>swim>across~",
+    "lm_errors": 2
    },
    {
     "i": 18,
@@ -3245,9 +3675,11 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 9012,
+    "worst_us": 6067,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>thought>they>were>staying>the>night",
+    "lm_errors": 1
    },
    {
     "i": 19,
@@ -3257,9 +3689,11 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 8123,
+    "worst_us": 5908,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "it>seemed>a>poor>thing>to>have>descended>to~",
+    "lm_errors": 0
    },
    {
     "i": 20,
@@ -3269,9 +3703,11 @@
     "errors": 3,
     "steps": 2865,
     "late": 0,
-    "worst_us": 9234,
+    "worst_us": 6030,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "this>sudden>talk>of>alibi>made>the>whole>thing>sound>serious~",
+    "lm_errors": 2
    },
    {
     "i": 21,
@@ -3281,9 +3717,11 @@
     "errors": 3,
     "steps": 4266,
     "late": 0,
-    "worst_us": 11245,
+    "worst_us": 12481,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison",
+    "lm_errors": 1
    },
    {
     "i": 22,
@@ -3293,9 +3731,11 @@
     "errors": 2,
     "steps": 2532,
     "late": 0,
-    "worst_us": 11866,
+    "worst_us": 10812,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>accept>that>it>precludes>class>a>development~",
+    "lm_errors": 0
    },
    {
     "i": 23,
@@ -3305,9 +3745,11 @@
     "errors": 1,
     "steps": 2472,
     "late": 0,
-    "worst_us": 6246,
+    "worst_us": 6043,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "at>that>moment>she>heard>rapid>footsteps~",
+    "lm_errors": 0
    },
    {
     "i": 24,
@@ -3317,9 +3759,11 @@
     "errors": 3,
     "steps": 1548,
     "late": 0,
-    "worst_us": 9734,
+    "worst_us": 5907,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "but>i>have>to>hear>the>whole>tale~",
+    "lm_errors": 0
    },
    {
     "i": 25,
@@ -3329,9 +3773,11 @@
     "errors": 3,
     "steps": 2475,
     "late": 0,
-    "worst_us": 11541,
+    "worst_us": 5961,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "this>fuzzy,>probabilistic>approach>is>a>sensible>one~",
+    "lm_errors": 0
    },
    {
     "i": 26,
@@ -3341,9 +3787,11 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 5924,
+    "worst_us": 6265,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>needed>to>develop>his>mind~",
+    "lm_errors": 0
    },
    {
     "i": 27,
@@ -3353,9 +3801,11 @@
     "errors": 3,
     "steps": 2394,
     "late": 0,
-    "worst_us": 13700,
+    "worst_us": 5852,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "people>here>are>also>adopting>healthier>diet~",
+    "lm_errors": 2
    },
    {
     "i": 28,
@@ -3365,9 +3815,11 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 13627,
+    "worst_us": 5856,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>royal>navy>had>left>its>mark~",
+    "lm_errors": 0
    },
    {
     "i": 29,
@@ -3377,9 +3829,11 @@
     "errors": 3,
     "steps": 1886,
     "late": 0,
-    "worst_us": 9931,
+    "worst_us": 5723,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>long>shower>relayed>her>still>further~",
+    "lm_errors": 1
    },
    {
     "i": 30,
@@ -3389,9 +3843,11 @@
     "errors": 3,
     "steps": 2350,
     "late": 0,
-    "worst_us": 6183,
+    "worst_us": 5759,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "thrown>in>nuts>and>carts>and>blend~",
+    "lm_errors": 2
    },
    {
     "i": 31,
@@ -3401,9 +3857,11 @@
     "errors": 1,
     "steps": 2263,
     "late": 0,
-    "worst_us": 6104,
+    "worst_us": 6261,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>lifted>his>hand>out>of>the>water>to>smooth>hs>hair~",
+    "lm_errors": 1
    },
    {
     "i": 32,
@@ -3413,9 +3871,11 @@
     "errors": 0,
     "steps": 2801,
     "late": 0,
-    "worst_us": 5959,
+    "worst_us": 6019,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
+    "lm_errors": 0
    },
    {
     "i": 33,
@@ -3425,9 +3885,11 @@
     "errors": 6,
     "steps": 3936,
     "late": 0,
-    "worst_us": 6259,
+    "worst_us": 6190,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "why>ar>you>prepared>to>play>such>a>desperate>game>to>put>your>whole>future>in>jeopardy>like>this?",
+    "lm_errors": 2
    },
    {
     "i": 34,
@@ -3437,9 +3899,11 @@
     "errors": 5,
     "steps": 2151,
     "late": 0,
-    "worst_us": 6473,
+    "worst_us": 5852,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>had>round>red>cheeks,>at>ke>a>wooden>doll~",
+    "lm_errors": 5
    },
    {
     "i": 35,
@@ -3449,9 +3913,11 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 5935,
+    "worst_us": 5904,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>have>sever>apples,>seven>oranges>and>seven>bananas~",
+    "lm_errors": 1
    },
    {
     "i": 36,
@@ -3461,9 +3927,11 @@
     "errors": 4,
     "steps": 2387,
     "late": 0,
-    "worst_us": 6195,
+    "worst_us": 5992,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "grumpy>wizards>make>a>tome>brew>for>the>jovial>queen~",
+    "lm_errors": 3
    },
    {
     "i": 37,
@@ -3473,9 +3941,11 @@
     "errors": 6,
     "steps": 3639,
     "late": 0,
-    "worst_us": 5996,
+    "worst_us": 6083,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>reckon>his>success>on>the>field>depends>an>learn>the>linga~",
+    "lm_errors": 6
    },
    {
     "i": 38,
@@ -3485,9 +3955,11 @@
     "errors": 2,
     "steps": 1466,
     "late": 0,
-    "worst_us": 6184,
+    "worst_us": 6047,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "i'm>not>tough>enough>to>toe>the>line~",
+    "lm_errors": 0
    },
    {
     "i": 39,
@@ -3497,9 +3969,11 @@
     "errors": 3,
     "steps": 2212,
     "late": 0,
-    "worst_us": 6352,
+    "worst_us": 5778,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
+    "lm_errors": 0
    },
    {
     "i": 40,
@@ -3509,9 +3983,11 @@
     "errors": 3,
     "steps": 2650,
     "late": 0,
-    "worst_us": 6294,
+    "worst_us": 6117,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk",
+    "lm_errors": 1
    },
    {
     "i": 41,
@@ -3521,9 +3997,11 @@
     "errors": 3,
     "steps": 2332,
     "late": 0,
-    "worst_us": 6035,
+    "worst_us": 7532,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~",
+    "lm_errors": 0
    },
    {
     "i": 42,
@@ -3533,9 +4011,11 @@
     "errors": 1,
     "steps": 1698,
     "late": 0,
-    "worst_us": 6230,
+    "worst_us": 5660,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "pack>my>box>with>five>dozen>liquor>jugs~",
+    "lm_errors": 0
    },
    {
     "i": 43,
@@ -3545,9 +4025,11 @@
     "errors": 4,
     "steps": 2642,
     "late": 0,
-    "worst_us": 6129,
+    "worst_us": 15096,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "state>officials>are>always>under>that,>always>being>kidnapped~",
+    "lm_errors": 2
    },
    {
     "i": 44,
@@ -3557,9 +4039,11 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 6006,
+    "worst_us": 10680,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "that's>when>i>threw>up>on>the>carpet~",
+    "lm_errors": 0
    },
    {
     "i": 45,
@@ -3569,9 +4053,11 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 6363,
+    "worst_us": 10486,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "they>breathe>air>and>they>cannot>swim~",
+    "lm_errors": 0
    },
    {
     "i": 46,
@@ -3581,9 +4067,11 @@
     "errors": 6,
     "steps": 3196,
     "late": 0,
-    "worst_us": 6902,
+    "worst_us": 13118,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>oral>flower>beds~",
+    "lm_errors": 3
    },
    {
     "i": 47,
@@ -3593,9 +4081,11 @@
     "errors": 1,
     "steps": 1871,
     "late": 0,
-    "worst_us": 6110,
+    "worst_us": 13840,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~",
+    "lm_errors": 0
    },
    {
     "i": 48,
@@ -3605,9 +4095,11 @@
     "errors": 5,
     "steps": 909,
     "late": 0,
-    "worst_us": 5914,
+    "worst_us": 11554,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "shame>on>us>for>not>sing~",
+    "lm_errors": 3
    },
    {
     "i": 49,
@@ -3617,9 +4109,11 @@
     "errors": 4,
     "steps": 2217,
     "late": 0,
-    "worst_us": 6109,
+    "worst_us": 14757,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>other>battalions>were>infected>by>the>panic>and>also>fled~",
+    "lm_errors": 0
    },
    {
     "i": 50,
@@ -3629,9 +4123,11 @@
     "errors": 7,
     "steps": 2445,
     "late": 0,
-    "worst_us": 6557,
+    "worst_us": 10478,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~",
+    "lm_errors": 0
    },
    {
     "i": 51,
@@ -3641,9 +4137,11 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 6380,
+    "worst_us": 10113,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>small>coal>fire>burned>in>the>grate~",
+    "lm_errors": 0
    },
    {
     "i": 52,
@@ -3653,9 +4151,11 @@
     "errors": 3,
     "steps": 2684,
     "late": 0,
-    "worst_us": 6505,
+    "worst_us": 12333,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yar~",
+    "lm_errors": 1
    },
    {
     "i": 53,
@@ -3665,9 +4165,11 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 6339,
+    "worst_us": 12698,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "perhaps>they>would>accept>his>ol>a>currency~",
+    "lm_errors": 2
    },
    {
     "i": 54,
@@ -3677,9 +4179,11 @@
     "errors": 2,
     "steps": 1932,
     "late": 0,
-    "worst_us": 6097,
+    "worst_us": 11090,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "already>the>grass>was>becoming>crisp>with>frost",
+    "lm_errors": 1
    },
    {
     "i": 55,
@@ -3689,9 +4193,11 @@
     "errors": 3,
     "steps": 2327,
     "late": 0,
-    "worst_us": 6406,
+    "worst_us": 10549,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "it>is>the>necessary>foundation>for>growth>of>small>businesses~",
+    "lm_errors": 0
    },
    {
     "i": 56,
@@ -3701,9 +4207,11 @@
     "errors": 4,
     "steps": 2108,
     "late": 0,
-    "worst_us": 6296,
+    "worst_us": 10675,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "celia>constantly>refer>to>her>mother>drowning>accident~",
+    "lm_errors": 3
    },
    {
     "i": 57,
@@ -3713,9 +4221,11 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 6261,
+    "worst_us": 9788,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "crazy>frederick>brought>many>very>exquisite>opel>jewels~",
+    "lm_errors": 2
    },
    {
     "i": 58,
@@ -3725,9 +4235,11 @@
     "errors": 4,
     "steps": 1557,
     "late": 0,
-    "worst_us": 6542,
+    "worst_us": 9179,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "sphinx>of>black>quartet,>judge>my>vow~",
+    "lm_errors": 2
    },
    {
     "i": 59,
@@ -3737,9 +4249,11 @@
     "errors": 3,
     "steps": 2197,
     "late": 0,
-    "worst_us": 6212,
+    "worst_us": 16593,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "residents>were>warned>to>prepare>flood>defences~",
+    "lm_errors": 0
    },
    {
     "i": 60,
@@ -3749,9 +4263,11 @@
     "errors": 0,
     "steps": 2357,
     "late": 0,
-    "worst_us": 5386,
+    "worst_us": 15283,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "imagine>a>star>with>a>mass>ten>times>that>of>the>sun~",
+    "lm_errors": 0
    },
    {
     "i": 61,
@@ -3761,9 +4277,11 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 4848,
+    "worst_us": 15448,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>elder>boys>an>not>deferred,>however~",
+    "lm_errors": 3
    },
    {
     "i": 62,
@@ -3773,17 +4291,29 @@
     "errors": 6,
     "steps": 1517,
     "late": 0,
-    "worst_us": 5093,
+    "worst_us": 15044,
     "dead_events": 0,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>never>used>to>swear>you>ow",
+    "lm_errors": 4
    }
-  ]
+  ],
+  "lm": {
+   "sentences": 63,
+   "errors": 186,
+   "chars": 3484,
+   "cer": 0.0534,
+   "raw_errors": 294,
+   "letters": 3358,
+   "worst_us": 234892,
+   "mean_us": 9900
+  }
  },
  "F": {
   "sentences": 63,
   "steps": 155171,
   "late": 0,
-  "worst_us": 12846,
+  "worst_us": 12552,
   "errors": 117,
   "chars": 3484,
   "cer": 0.0336,
@@ -3797,14 +4327,16 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 10528,
+    "worst_us": 9176,
     "dead_events": 15,
     "recover": {
      "mode": 1,
-     "restart_us": 2061,
-     "ontime_us": 11688,
+     "restart_us": 1299,
+     "ontime_us": 15362,
      "late": 0
-    }
+    },
+    "lm_text": "you>want>me>to>sing?",
+    "lm_errors": 0
    },
    {
     "i": 1,
@@ -3814,14 +4346,16 @@
     "errors": 0,
     "steps": 3636,
     "late": 0,
-    "worst_us": 9301,
+    "worst_us": 11925,
     "dead_events": 87,
     "recover": {
      "mode": 1,
-     "restart_us": 531,
-     "ontime_us": 5482,
+     "restart_us": 674,
+     "ontime_us": 6709,
      "late": 0
-    }
+    },
+    "lm_text": "have>you>ever>seen>a>large>cat>food>itself>into>a>tiny>shoe>box?",
+    "lm_errors": 1
    },
    {
     "i": 2,
@@ -3831,14 +4365,16 @@
     "errors": 3,
     "steps": 3521,
     "late": 0,
-    "worst_us": 9254,
+    "worst_us": 8474,
     "dead_events": 28,
     "recover": {
      "mode": 1,
-     "restart_us": 807,
-     "ontime_us": 11878,
+     "restart_us": 1023,
+     "ontime_us": 11308,
      "late": 0
-    }
+    },
+    "lm_text": "the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~",
+    "lm_errors": 0
    },
    {
     "i": 3,
@@ -3848,14 +4384,16 @@
     "errors": 6,
     "steps": 5049,
     "late": 0,
-    "worst_us": 9776,
+    "worst_us": 12552,
     "dead_events": 77,
     "recover": {
      "mode": 1,
-     "restart_us": 904,
-     "ontime_us": 13031,
+     "restart_us": 1808,
+     "ontime_us": 12150,
      "late": 0
-    }
+    },
+    "lm_text": "because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>where>all>a's>body>was>dumped~",
+    "lm_errors": 2
    },
    {
     "i": 4,
@@ -3865,14 +4403,16 @@
     "errors": 3,
     "steps": 3824,
     "late": 0,
-    "worst_us": 9471,
+    "worst_us": 10329,
     "dead_events": 53,
     "recover": {
      "mode": 1,
-     "restart_us": 1122,
-     "ontime_us": 2491,
+     "restart_us": 775,
+     "ontime_us": 2548,
      "late": 0
-    }
+    },
+    "lm_text": "there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~",
+    "lm_errors": 1
    },
    {
     "i": 5,
@@ -3882,14 +4422,16 @@
     "errors": 3,
     "steps": 3948,
     "late": 0,
-    "worst_us": 10425,
+    "worst_us": 11042,
     "dead_events": 109,
     "recover": {
      "mode": 1,
-     "restart_us": 1876,
-     "ontime_us": 5836,
+     "restart_us": 1272,
+     "ontime_us": 4629,
      "late": 0
-    }
+    },
+    "lm_text": "so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~",
+    "lm_errors": 0
    },
    {
     "i": 6,
@@ -3899,14 +4441,16 @@
     "errors": 0,
     "steps": 3431,
     "late": 0,
-    "worst_us": 9618,
+    "worst_us": 7631,
     "dead_events": 96,
     "recover": {
      "mode": 1,
-     "restart_us": 735,
-     "ontime_us": 14020,
+     "restart_us": 683,
+     "ontime_us": 12085,
      "late": 0
-    }
+    },
+    "lm_text": "i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~",
+    "lm_errors": 0
    },
    {
     "i": 7,
@@ -3916,14 +4460,16 @@
     "errors": 0,
     "steps": 1807,
     "late": 0,
-    "worst_us": 12846,
+    "worst_us": 11939,
     "dead_events": 18,
     "recover": {
      "mode": 1,
-     "restart_us": 1629,
-     "ontime_us": 12030,
+     "restart_us": 1104,
+     "ontime_us": 11874,
      "late": 0
-    }
+    },
+    "lm_text": "what>rent>do>you>pay>for>your>housing?",
+    "lm_errors": 0
    },
    {
     "i": 8,
@@ -3933,14 +4479,16 @@
     "errors": 7,
     "steps": 4281,
     "late": 0,
-    "worst_us": 9143,
+    "worst_us": 9115,
     "dead_events": 48,
     "recover": {
      "mode": 1,
-     "restart_us": 787,
-     "ontime_us": 10871,
+     "restart_us": 836,
+     "ontime_us": 10844,
      "late": 0
-    }
+    },
+    "lm_text": "plainly,>there>is>a>clear>and>present>need>to>secure>formation>in>the>public>and>private>sectors~",
+    "lm_errors": 2
    },
    {
     "i": 9,
@@ -3950,14 +4498,16 @@
     "errors": 4,
     "steps": 3008,
     "late": 0,
-    "worst_us": 9573,
+    "worst_us": 11572,
     "dead_events": 52,
     "recover": {
      "mode": 1,
-     "restart_us": 1005,
-     "ontime_us": 5852,
+     "restart_us": 779,
+     "ontime_us": 1603,
      "late": 0
-    }
+    },
+    "lm_text": "i>thought>i>could>far>it>but>got>trapped>by>my>ego>and>refusal>to>fail~",
+    "lm_errors": 2
    },
    {
     "i": 10,
@@ -3967,14 +4517,16 @@
     "errors": 1,
     "steps": 3188,
     "late": 0,
-    "worst_us": 7923,
+    "worst_us": 4969,
     "dead_events": 26,
     "recover": {
      "mode": 1,
-     "restart_us": 1042,
-     "ontime_us": 3513,
+     "restart_us": 705,
+     "ontime_us": 2305,
      "late": 0
-    }
+    },
+    "lm_text": "then>it>wobble>under>her>weight>and>tilted>forwards~",
+    "lm_errors": 1
    },
    {
     "i": 11,
@@ -3984,14 +4536,16 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 5071,
+    "worst_us": 4508,
     "dead_events": 15,
     "recover": {
      "mode": 1,
-     "restart_us": 465,
-     "ontime_us": 1154,
+     "restart_us": 420,
+     "ontime_us": 1254,
      "late": 0
-    }
+    },
+    "lm_text": "nd>hyhyrother's>in>hong>kong>all>that>week~",
+    "lm_errors": 4
    },
    {
     "i": 12,
@@ -4001,14 +4555,16 @@
     "errors": 1,
     "steps": 4241,
     "late": 0,
-    "worst_us": 10840,
+    "worst_us": 9679,
     "dead_events": 46,
     "recover": {
      "mode": 1,
-     "restart_us": 775,
-     "ontime_us": 11269,
+     "restart_us": 514,
+     "ontime_us": 11802,
      "late": 0
-    }
+    },
+    "lm_text": "then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~",
+    "lm_errors": 0
    },
    {
     "i": 13,
@@ -4018,14 +4574,16 @@
     "errors": 1,
     "steps": 2161,
     "late": 0,
-    "worst_us": 5825,
+    "worst_us": 9479,
     "dead_events": 23,
     "recover": {
      "mode": 1,
-     "restart_us": 841,
-     "ontime_us": 12243,
+     "restart_us": 1706,
+     "ontime_us": 11509,
      "late": 0
-    }
+    },
+    "lm_text": "he>didn't>like>being>tied>up>to>the>women~",
+    "lm_errors": 0
    },
    {
     "i": 14,
@@ -4035,14 +4593,16 @@
     "errors": 1,
     "steps": 930,
     "late": 0,
-    "worst_us": 5786,
+    "worst_us": 4268,
     "dead_events": 6,
     "recover": {
      "mode": 1,
-     "restart_us": 675,
-     "ontime_us": 2465,
+     "restart_us": 1123,
+     "ontime_us": 3134,
      "late": 0
-    }
+    },
+    "lm_text": "you>can>rent>money~",
+    "lm_errors": 0
    },
    {
     "i": 15,
@@ -4052,14 +4612,16 @@
     "errors": 2,
     "steps": 3235,
     "late": 0,
-    "worst_us": 5633,
+    "worst_us": 4503,
     "dead_events": 26,
     "recover": {
      "mode": 1,
-     "restart_us": 1221,
-     "ontime_us": 13133,
+     "restart_us": 893,
+     "ontime_us": 11544,
      "late": 0
-    }
+    },
+    "lm_text": "the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~",
+    "lm_errors": 0
    },
    {
     "i": 16,
@@ -4069,14 +4631,16 @@
     "errors": 9,
     "steps": 4496,
     "late": 0,
-    "worst_us": 7896,
+    "worst_us": 9762,
     "dead_events": 90,
     "recover": {
      "mode": 1,
-     "restart_us": 651,
-     "ontime_us": 2840,
+     "restart_us": 1377,
+     "ontime_us": 6307,
      "late": 0
-    }
+    },
+    "lm_text": "his>pot>was>in>his>hand>still,>if>receded>lm>like>the>torch>of>justice~",
+    "lm_errors": 4
    },
    {
     "i": 17,
@@ -4086,14 +4650,16 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 10083,
+    "worst_us": 9490,
     "dead_events": 17,
     "recover": {
      "mode": 1,
-     "restart_us": 600,
-     "ontime_us": 11487,
+     "restart_us": 2007,
+     "ontime_us": 11818,
      "late": 0
-    }
+    },
+    "lm_text": "mai,be>get>your>horses>to>swim>across~",
+    "lm_errors": 2
    },
    {
     "i": 18,
@@ -4103,14 +4669,16 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 9727,
+    "worst_us": 12404,
     "dead_events": 7,
     "recover": {
      "mode": 1,
-     "restart_us": 1154,
-     "ontime_us": 2673,
+     "restart_us": 1009,
+     "ontime_us": 5121,
      "late": 0
-    }
+    },
+    "lm_text": "i>thought>they>were>staying>the>night~",
+    "lm_errors": 0
    },
    {
     "i": 19,
@@ -4120,14 +4688,16 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 9542,
+    "worst_us": 9124,
     "dead_events": 23,
     "recover": {
      "mode": 1,
-     "restart_us": 2663,
-     "ontime_us": 4086,
+     "restart_us": 1373,
+     "ontime_us": 3340,
      "late": 0
-    }
+    },
+    "lm_text": "it>seemed>a>poor>thing>to>have>descended>to~",
+    "lm_errors": 0
    },
    {
     "i": 20,
@@ -4137,14 +4707,16 @@
     "errors": 4,
     "steps": 2865,
     "late": 0,
-    "worst_us": 10076,
+    "worst_us": 9696,
     "dead_events": 29,
     "recover": {
      "mode": 1,
-     "restart_us": 1059,
-     "ontime_us": 12074,
+     "restart_us": 1512,
+     "ontime_us": 13669,
      "late": 0
-    }
+    },
+    "lm_text": "this>sudden>talk>of>alibi>made>the>whole>thing>sound>serious~",
+    "lm_errors": 2
    },
    {
     "i": 21,
@@ -4154,14 +4726,16 @@
     "errors": 1,
     "steps": 4266,
     "late": 0,
-    "worst_us": 8721,
+    "worst_us": 11093,
     "dead_events": 48,
     "recover": {
      "mode": 1,
-     "restart_us": 1160,
-     "ontime_us": 7334,
+     "restart_us": 1447,
+     "ontime_us": 6728,
      "late": 0
-    }
+    },
+    "lm_text": "is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?",
+    "lm_errors": 0
    },
    {
     "i": 22,
@@ -4171,14 +4745,16 @@
     "errors": 1,
     "steps": 2532,
     "late": 0,
-    "worst_us": 5000,
+    "worst_us": 10564,
     "dead_events": 47,
     "recover": {
      "mode": 1,
-     "restart_us": 1025,
-     "ontime_us": 2596,
+     "restart_us": 609,
+     "ontime_us": 2360,
      "late": 0
-    }
+    },
+    "lm_text": "i>accept>that>it>precludes>class>a>development~",
+    "lm_errors": 0
    },
    {
     "i": 23,
@@ -4188,14 +4764,16 @@
     "errors": 0,
     "steps": 2472,
     "late": 0,
-    "worst_us": 4826,
+    "worst_us": 9084,
     "dead_events": 298,
     "recover": {
      "mode": 1,
-     "restart_us": 689,
-     "ontime_us": 1635,
+     "restart_us": 430,
+     "ontime_us": 1133,
      "late": 0
-    }
+    },
+    "lm_text": "at>that>moment>she>heard>rapid>footsteps~",
+    "lm_errors": 0
    },
    {
     "i": 24,
@@ -4205,14 +4783,16 @@
     "errors": 2,
     "steps": 1548,
     "late": 0,
-    "worst_us": 4608,
+    "worst_us": 10743,
     "dead_events": 14,
     "recover": {
      "mode": 1,
-     "restart_us": 740,
-     "ontime_us": 2622,
+     "restart_us": 952,
+     "ontime_us": 2570,
      "late": 0
-    }
+    },
+    "lm_text": "but>i>have>to>hear>the>whole>tale~",
+    "lm_errors": 0
    },
    {
     "i": 25,
@@ -4222,14 +4802,16 @@
     "errors": 1,
     "steps": 2475,
     "late": 0,
-    "worst_us": 4720,
+    "worst_us": 9626,
     "dead_events": 14,
     "recover": {
      "mode": 1,
-     "restart_us": 716,
-     "ontime_us": 13311,
+     "restart_us": 875,
+     "ontime_us": 14731,
      "late": 0
-    }
+    },
+    "lm_text": "this>fuzzy,>probabilistic>approach>is>a>sensible>one~",
+    "lm_errors": 0
    },
    {
     "i": 26,
@@ -4239,14 +4821,16 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 4664,
+    "worst_us": 7843,
     "dead_events": 33,
     "recover": {
      "mode": 1,
-     "restart_us": 686,
-     "ontime_us": 11581,
+     "restart_us": 564,
+     "ontime_us": 13830,
      "late": 0
-    }
+    },
+    "lm_text": "he>needed>to>develop>his>mind~",
+    "lm_errors": 0
    },
    {
     "i": 27,
@@ -4256,14 +4840,16 @@
     "errors": 0,
     "steps": 2394,
     "late": 0,
-    "worst_us": 4643,
+    "worst_us": 12192,
     "dead_events": 38,
     "recover": {
      "mode": 1,
-     "restart_us": 755,
-     "ontime_us": 2930,
+     "restart_us": 1106,
+     "ontime_us": 2432,
      "late": 0
-    }
+    },
+    "lm_text": "people>here>are>also>adopting>a>healthier>diet~",
+    "lm_errors": 0
    },
    {
     "i": 28,
@@ -4273,14 +4859,16 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 4684,
+    "worst_us": 12033,
     "dead_events": 37,
     "recover": {
      "mode": 1,
-     "restart_us": 832,
-     "ontime_us": 13078,
+     "restart_us": 1087,
+     "ontime_us": 13688,
      "late": 0
-    }
+    },
+    "lm_text": "the>royal>navy>had>left>its>mark~",
+    "lm_errors": 0
    },
    {
     "i": 29,
@@ -4290,14 +4878,16 @@
     "errors": 3,
     "steps": 1886,
     "late": 0,
-    "worst_us": 5093,
+    "worst_us": 10080,
     "dead_events": 41,
     "recover": {
      "mode": 1,
-     "restart_us": 437,
-     "ontime_us": 4710,
+     "restart_us": 699,
+     "ontime_us": 4273,
      "late": 0
-    }
+    },
+    "lm_text": "a>long>shower>relayed>her>still>further~",
+    "lm_errors": 1
    },
    {
     "i": 30,
@@ -4307,14 +4897,16 @@
     "errors": 1,
     "steps": 2350,
     "late": 0,
-    "worst_us": 4697,
+    "worst_us": 7365,
     "dead_events": 263,
     "recover": {
      "mode": 1,
-     "restart_us": 913,
-     "ontime_us": 2640,
+     "restart_us": 1004,
+     "ontime_us": 2885,
      "late": 0
-    }
+    },
+    "lm_text": "thrown>in>nuts>and>carrots>and>blend~",
+    "lm_errors": 0
    },
    {
     "i": 31,
@@ -4324,14 +4916,16 @@
     "errors": 0,
     "steps": 2263,
     "late": 0,
-    "worst_us": 9828,
+    "worst_us": 8153,
     "dead_events": 22,
     "recover": {
      "mode": 1,
-     "restart_us": 685,
-     "ontime_us": 11331,
+     "restart_us": 2577,
+     "ontime_us": 11238,
      "late": 0
-    }
+    },
+    "lm_text": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
+    "lm_errors": 0
    },
    {
     "i": 32,
@@ -4341,14 +4935,16 @@
     "errors": 0,
     "steps": 2801,
     "late": 0,
-    "worst_us": 9306,
+    "worst_us": 7397,
     "dead_events": 39,
     "recover": {
      "mode": 1,
-     "restart_us": 2597,
-     "ontime_us": 11670,
+     "restart_us": 734,
+     "ontime_us": 11152,
      "late": 0
-    }
+    },
+    "lm_text": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
+    "lm_errors": 0
    },
    {
     "i": 33,
@@ -4358,14 +4954,16 @@
     "errors": 5,
     "steps": 3936,
     "late": 0,
-    "worst_us": 9710,
+    "worst_us": 5735,
     "dead_events": 102,
     "recover": {
      "mode": 1,
-     "restart_us": 1319,
-     "ontime_us": 7203,
+     "restart_us": 777,
+     "ontime_us": 4641,
      "late": 0
-    }
+    },
+    "lm_text": "why>ar>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?",
+    "lm_errors": 1
    },
    {
     "i": 34,
@@ -4375,14 +4973,16 @@
     "errors": 0,
     "steps": 2151,
     "late": 0,
-    "worst_us": 9271,
+    "worst_us": 7678,
     "dead_events": 66,
     "recover": {
      "mode": 1,
-     "restart_us": 1734,
-     "ontime_us": 12155,
+     "restart_us": 892,
+     "ontime_us": 12228,
      "late": 0
-    }
+    },
+    "lm_text": "you>had>round>red>cheeks,>just>like>a>wooden>doll~",
+    "lm_errors": 0
    },
    {
     "i": 35,
@@ -4392,14 +4992,16 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 9477,
+    "worst_us": 8321,
     "dead_events": 70,
     "recover": {
      "mode": 1,
-     "restart_us": 1500,
-     "ontime_us": 14218,
+     "restart_us": 902,
+     "ontime_us": 12096,
      "late": 0
-    }
+    },
+    "lm_text": "i>have>sever>apples,>seven>oranges>and>seven>bananas~",
+    "lm_errors": 1
    },
    {
     "i": 36,
@@ -4409,14 +5011,16 @@
     "errors": 1,
     "steps": 2387,
     "late": 0,
-    "worst_us": 10010,
+    "worst_us": 7535,
     "dead_events": 95,
     "recover": {
      "mode": 1,
-     "restart_us": 988,
-     "ontime_us": 14146,
+     "restart_us": 883,
+     "ontime_us": 11438,
      "late": 0
-    }
+    },
+    "lm_text": "grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~",
+    "lm_errors": 0
    },
    {
     "i": 37,
@@ -4426,14 +5030,16 @@
     "errors": 1,
     "steps": 3639,
     "late": 0,
-    "worst_us": 9069,
+    "worst_us": 9211,
     "dead_events": 506,
     "recover": {
      "mode": 1,
-     "restart_us": 744,
-     "ontime_us": 11432,
+     "restart_us": 1256,
+     "ontime_us": 11405,
      "late": 0
-    }
+    },
+    "lm_text": "he>reckon>his>success>on>the>field>depends>on>learning>the>ling~",
+    "lm_errors": 2
    },
    {
     "i": 38,
@@ -4443,14 +5049,16 @@
     "errors": 1,
     "steps": 1466,
     "late": 0,
-    "worst_us": 4728,
+    "worst_us": 7396,
     "dead_events": 26,
     "recover": {
      "mode": 1,
-     "restart_us": 734,
-     "ontime_us": 3891,
+     "restart_us": 1229,
+     "ontime_us": 4054,
      "late": 0
-    }
+    },
+    "lm_text": "i'm>not>tough>enough>to>toe>the>line~",
+    "lm_errors": 0
    },
    {
     "i": 39,
@@ -4460,14 +5068,16 @@
     "errors": 1,
     "steps": 2212,
     "late": 0,
-    "worst_us": 4542,
+    "worst_us": 11446,
     "dead_events": 15,
     "recover": {
      "mode": 1,
-     "restart_us": 846,
-     "ontime_us": 2778,
+     "restart_us": 1284,
+     "ontime_us": 3259,
      "late": 0
-    }
+    },
+    "lm_text": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
+    "lm_errors": 0
    },
    {
     "i": 40,
@@ -4477,14 +5087,16 @@
     "errors": 0,
     "steps": 2650,
     "late": 0,
-    "worst_us": 4828,
+    "worst_us": 10745,
     "dead_events": 44,
     "recover": {
      "mode": 1,
-     "restart_us": 1104,
-     "ontime_us": 2238,
+     "restart_us": 2187,
+     "ontime_us": 4806,
      "late": 0
-    }
+    },
+    "lm_text": "these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~",
+    "lm_errors": 0
    },
    {
     "i": 41,
@@ -4494,14 +5106,16 @@
     "errors": 2,
     "steps": 2332,
     "late": 0,
-    "worst_us": 4674,
+    "worst_us": 9088,
     "dead_events": 35,
     "recover": {
      "mode": 1,
-     "restart_us": 877,
-     "ontime_us": 1760,
+     "restart_us": 1083,
+     "ontime_us": 3496,
      "late": 0
-    }
+    },
+    "lm_text": "the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~",
+    "lm_errors": 0
    },
    {
     "i": 42,
@@ -4511,14 +5125,16 @@
     "errors": 0,
     "steps": 1698,
     "late": 0,
-    "worst_us": 4819,
+    "worst_us": 8773,
     "dead_events": 32,
     "recover": {
      "mode": 1,
-     "restart_us": 772,
-     "ontime_us": 1667,
+     "restart_us": 595,
+     "ontime_us": 2600,
      "late": 0
-    }
+    },
+    "lm_text": "pack>my>box>with>five>dozen>liquor>jugs~",
+    "lm_errors": 0
    },
    {
     "i": 43,
@@ -4528,14 +5144,16 @@
     "errors": 1,
     "steps": 2642,
     "late": 0,
-    "worst_us": 4746,
+    "worst_us": 10466,
     "dead_events": 67,
     "recover": {
      "mode": 1,
-     "restart_us": 886,
-     "ontime_us": 1943,
+     "restart_us": 681,
+     "ontime_us": 2454,
      "late": 0
-    }
+    },
+    "lm_text": "state>officials>are>always>under>threat,>always>being>kidnapped~",
+    "lm_errors": 0
    },
    {
     "i": 44,
@@ -4545,14 +5163,16 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 5908,
+    "worst_us": 8257,
     "dead_events": 88,
     "recover": {
      "mode": 1,
-     "restart_us": 436,
-     "ontime_us": 11618,
+     "restart_us": 453,
+     "ontime_us": 11609,
      "late": 0
-    }
+    },
+    "lm_text": "that's>when>i>threw>up>on>the>carpet~",
+    "lm_errors": 0
    },
    {
     "i": 45,
@@ -4562,14 +5182,16 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 9598,
+    "worst_us": 8458,
     "dead_events": 14,
     "recover": {
      "mode": 1,
-     "restart_us": 441,
-     "ontime_us": 3416,
+     "restart_us": 851,
+     "ontime_us": 5161,
      "late": 0
-    }
+    },
+    "lm_text": "they>breathe>air>and>they>cannot>swim~",
+    "lm_errors": 0
    },
    {
     "i": 46,
@@ -4579,14 +5201,16 @@
     "errors": 4,
     "steps": 3196,
     "late": 0,
-    "worst_us": 9805,
+    "worst_us": 5619,
     "dead_events": 31,
     "recover": {
      "mode": 1,
-     "restart_us": 1367,
-     "ontime_us": 5177,
+     "restart_us": 941,
+     "ontime_us": 3570,
      "late": 0
-    }
+    },
+    "lm_text": "from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flower>beds~",
+    "lm_errors": 1
    },
    {
     "i": 47,
@@ -4596,14 +5220,16 @@
     "errors": 2,
     "steps": 1871,
     "late": 0,
-    "worst_us": 11098,
+    "worst_us": 4961,
     "dead_events": 41,
     "recover": {
      "mode": 1,
-     "restart_us": 1090,
-     "ontime_us": 14751,
+     "restart_us": 746,
+     "ontime_us": 12194,
      "late": 0
-    }
+    },
+    "lm_text": "the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~",
+    "lm_errors": 0
    },
    {
     "i": 48,
@@ -4613,14 +5239,16 @@
     "errors": 1,
     "steps": 909,
     "late": 0,
-    "worst_us": 8794,
+    "worst_us": 5382,
     "dead_events": 43,
     "recover": {
      "mode": 1,
-     "restart_us": 1508,
-     "ontime_us": 12867,
+     "restart_us": 1102,
+     "ontime_us": 12208,
      "late": 0
-    }
+    },
+    "lm_text": "shame>on>us>for>not>caring~",
+    "lm_errors": 0
    },
    {
     "i": 49,
@@ -4630,14 +5258,16 @@
     "errors": 2,
     "steps": 2217,
     "late": 0,
-    "worst_us": 11390,
+    "worst_us": 10226,
     "dead_events": 413,
     "recover": {
      "mode": 1,
-     "restart_us": 692,
-     "ontime_us": 11423,
+     "restart_us": 1236,
+     "ontime_us": 12775,
      "late": 0
-    }
+    },
+    "lm_text": "the>other>battalions>were>infected>by>the>panic>and>also>fled~",
+    "lm_errors": 0
    },
    {
     "i": 50,
@@ -4647,14 +5277,16 @@
     "errors": 4,
     "steps": 2445,
     "late": 0,
-    "worst_us": 11340,
+    "worst_us": 9615,
     "dead_events": 35,
     "recover": {
      "mode": 1,
-     "restart_us": 963,
-     "ontime_us": 13088,
+     "restart_us": 1008,
+     "ontime_us": 16414,
      "late": 0
-    }
+    },
+    "lm_text": "on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~",
+    "lm_errors": 0
    },
    {
     "i": 51,
@@ -4664,14 +5296,16 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 10954,
+    "worst_us": 8985,
     "dead_events": 9,
     "recover": {
      "mode": 1,
-     "restart_us": 666,
-     "ontime_us": 1775,
+     "restart_us": 2052,
+     "ontime_us": 6118,
      "late": 0
-    }
+    },
+    "lm_text": "a>small>coal>fire>burned>in>the>grate~",
+    "lm_errors": 0
    },
    {
     "i": 52,
@@ -4681,14 +5315,16 @@
     "errors": 3,
     "steps": 2684,
     "late": 0,
-    "worst_us": 9963,
+    "worst_us": 9496,
     "dead_events": 63,
     "recover": {
      "mode": 1,
-     "restart_us": 752,
-     "ontime_us": 2740,
+     "restart_us": 721,
+     "ontime_us": 2710,
      "late": 0
-    }
+    },
+    "lm_text": "the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~",
+    "lm_errors": 0
    },
    {
     "i": 53,
@@ -4698,14 +5334,16 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 10168,
+    "worst_us": 8395,
     "dead_events": 54,
     "recover": {
      "mode": 1,
-     "restart_us": 716,
-     "ontime_us": 10964,
+     "restart_us": 467,
+     "ontime_us": 11741,
      "late": 0
-    }
+    },
+    "lm_text": "perhaps>they>would>accept>his>old>currency~",
+    "lm_errors": 0
    },
    {
     "i": 54,
@@ -4715,14 +5353,16 @@
     "errors": 0,
     "steps": 1932,
     "late": 0,
-    "worst_us": 9971,
+    "worst_us": 10057,
     "dead_events": 76,
     "recover": {
      "mode": 1,
-     "restart_us": 1226,
-     "ontime_us": 3020,
+     "restart_us": 711,
+     "ontime_us": 2120,
      "late": 0
-    }
+    },
+    "lm_text": "already>the>grass>was>becoming>crisp>with>frost~",
+    "lm_errors": 0
    },
    {
     "i": 55,
@@ -4732,14 +5372,16 @@
     "errors": 0,
     "steps": 2327,
     "late": 0,
-    "worst_us": 5198,
+    "worst_us": 8774,
     "dead_events": 90,
     "recover": {
      "mode": 1,
-     "restart_us": 854,
-     "ontime_us": 11458,
+     "restart_us": 806,
+     "ontime_us": 13243,
      "late": 0
-    }
+    },
+    "lm_text": "it>is>the>necessary>foundation>for>growth>of>small>businesses~",
+    "lm_errors": 0
    },
    {
     "i": 56,
@@ -4749,14 +5391,16 @@
     "errors": 3,
     "steps": 2108,
     "late": 0,
-    "worst_us": 4708,
+    "worst_us": 9238,
     "dead_events": 192,
     "recover": {
      "mode": 1,
-     "restart_us": 728,
-     "ontime_us": 2148,
+     "restart_us": 552,
+     "ontime_us": 2097,
      "late": 0
-    }
+    },
+    "lm_text": "celia>constantly>refer>to>her>mother>drowning>accident~",
+    "lm_errors": 3
    },
    {
     "i": 57,
@@ -4766,14 +5410,16 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 4803,
+    "worst_us": 8904,
     "dead_events": 9,
     "recover": {
      "mode": 1,
-     "restart_us": 566,
-     "ontime_us": 10589,
+     "restart_us": 1010,
+     "ontime_us": 13375,
      "late": 0
-    }
+    },
+    "lm_text": "crazy>frederick>brought>many>very>exquisite>opal>jewels~",
+    "lm_errors": 1
    },
    {
     "i": 58,
@@ -4783,14 +5429,16 @@
     "errors": 3,
     "steps": 1557,
     "late": 0,
-    "worst_us": 10544,
+    "worst_us": 8372,
     "dead_events": 5,
     "recover": {
      "mode": 1,
-     "restart_us": 1880,
-     "ontime_us": 11899,
+     "restart_us": 1889,
+     "ontime_us": 10905,
      "late": 0
-    }
+    },
+    "lm_text": "sphinx>of>black>quartz,>,judge>my>vow~",
+    "lm_errors": 1
    },
    {
     "i": 59,
@@ -4800,14 +5448,16 @@
     "errors": 1,
     "steps": 2197,
     "late": 0,
-    "worst_us": 10069,
+    "worst_us": 4590,
     "dead_events": 49,
     "recover": {
      "mode": 1,
-     "restart_us": 956,
-     "ontime_us": 12158,
+     "restart_us": 1129,
+     "ontime_us": 11383,
      "late": 0
-    }
+    },
+    "lm_text": "residents>were>warned>to>prepare>flood>defences~",
+    "lm_errors": 0
    },
    {
     "i": 60,
@@ -4817,14 +5467,16 @@
     "errors": 1,
     "steps": 2357,
     "late": 0,
-    "worst_us": 9823,
+    "worst_us": 7480,
     "dead_events": 18,
     "recover": {
      "mode": 1,
-     "restart_us": 447,
-     "ontime_us": 11614,
+     "restart_us": 914,
+     "ontime_us": 11860,
      "late": 0
-    }
+    },
+    "lm_text": "imagine>a>star>with>a>mass>ten>times>that>of>the>son~",
+    "lm_errors": 1
    },
    {
     "i": 61,
@@ -4834,14 +5486,16 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 10540,
+    "worst_us": 8502,
     "dead_events": 24,
     "recover": {
      "mode": 1,
-     "restart_us": 527,
-     "ontime_us": 14875,
+     "restart_us": 664,
+     "ontime_us": 15980,
      "late": 0
-    }
+    },
+    "lm_text": "the>elder>boys>an>not>deterred,>however~",
+    "lm_errors": 2
    },
    {
     "i": 62,
@@ -4851,27 +5505,39 @@
     "errors": 1,
     "steps": 1517,
     "late": 0,
-    "worst_us": 9365,
+    "worst_us": 8739,
     "dead_events": 46,
     "recover": {
      "mode": 1,
-     "restart_us": 871,
-     "ontime_us": 12540,
+     "restart_us": 589,
+     "ontime_us": 13513,
      "late": 0
-    }
+    },
+    "lm_text": "you>never>used>to>swear,>you>know~",
+    "lm_errors": 0
    }
   ],
+  "lm": {
+   "sentences": 63,
+   "errors": 35,
+   "chars": 3484,
+   "cer": 0.01,
+   "raw_errors": 117,
+   "letters": 3491,
+   "worst_us": 176421,
+   "mean_us": 8969
+  },
   "recovery": {
    "n": 63,
    "restart_us": {
-    "min": 436,
-    "median": 846,
-    "max": 2663
+    "min": 420,
+    "median": 914,
+    "max": 2577
    },
    "ontime_us": {
-    "min": 1154,
-    "median": 10871,
-    "max": 14875
+    "min": 1133,
+    "median": 10905,
+    "max": 16414
    },
    "late": 0,
    "late_max": 0
@@ -4881,7 +5547,7 @@
   "sentences": 63,
   "steps": 155171,
   "late": 0,
-  "worst_us": 13197,
+  "worst_us": 13723,
   "errors": 117,
   "chars": 3484,
   "cer": 0.0336,
@@ -4895,14 +5561,16 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 13197,
+    "worst_us": 9812,
     "dead_events": 15,
     "recover": {
      "mode": 2,
-     "restart_us": 4299,
-     "ontime_us": 12380,
+     "restart_us": 6134,
+     "ontime_us": 13052,
      "late": 0
-    }
+    },
+    "lm_text": "you>want>me>to>sing?",
+    "lm_errors": 0
    },
    {
     "i": 1,
@@ -4912,14 +5580,16 @@
     "errors": 0,
     "steps": 3636,
     "late": 0,
-    "worst_us": 10691,
+    "worst_us": 11450,
     "dead_events": 87,
     "recover": {
      "mode": 2,
-     "restart_us": 4349,
-     "ontime_us": 7323,
+     "restart_us": 5294,
+     "ontime_us": 8774,
      "late": 0
-    }
+    },
+    "lm_text": "have>you>ever>seen>a>large>cat>food>itself>into>a>tiny>shoe>box?",
+    "lm_errors": 1
    },
    {
     "i": 2,
@@ -4929,14 +5599,16 @@
     "errors": 3,
     "steps": 3521,
     "late": 0,
-    "worst_us": 11949,
+    "worst_us": 9451,
     "dead_events": 28,
     "recover": {
      "mode": 2,
-     "restart_us": 4751,
-     "ontime_us": 12975,
+     "restart_us": 3630,
+     "ontime_us": 11394,
      "late": 0
-    }
+    },
+    "lm_text": "the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~",
+    "lm_errors": 0
    },
    {
     "i": 3,
@@ -4946,14 +5618,16 @@
     "errors": 6,
     "steps": 5049,
     "late": 0,
-    "worst_us": 11975,
+    "worst_us": 13315,
     "dead_events": 77,
     "recover": {
      "mode": 2,
-     "restart_us": 5040,
-     "ontime_us": 13028,
+     "restart_us": 3806,
+     "ontime_us": 11466,
      "late": 0
-    }
+    },
+    "lm_text": "because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>where>all>a's>body>was>dumped~",
+    "lm_errors": 2
    },
    {
     "i": 4,
@@ -4963,14 +5637,16 @@
     "errors": 3,
     "steps": 3824,
     "late": 0,
-    "worst_us": 8869,
+    "worst_us": 9589,
     "dead_events": 53,
     "recover": {
      "mode": 2,
-     "restart_us": 4848,
-     "ontime_us": 7390,
+     "restart_us": 5225,
+     "ontime_us": 7454,
      "late": 0
-    }
+    },
+    "lm_text": "there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~",
+    "lm_errors": 1
    },
    {
     "i": 5,
@@ -4980,14 +5656,16 @@
     "errors": 3,
     "steps": 3948,
     "late": 0,
-    "worst_us": 10293,
+    "worst_us": 8999,
     "dead_events": 109,
     "recover": {
      "mode": 2,
-     "restart_us": 5204,
-     "ontime_us": 7727,
+     "restart_us": 4627,
+     "ontime_us": 5985,
      "late": 0
-    }
+    },
+    "lm_text": "so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~",
+    "lm_errors": 0
    },
    {
     "i": 6,
@@ -4997,14 +5675,16 @@
     "errors": 0,
     "steps": 3431,
     "late": 0,
-    "worst_us": 10527,
+    "worst_us": 8679,
     "dead_events": 96,
     "recover": {
      "mode": 2,
-     "restart_us": 5483,
-     "ontime_us": 14313,
+     "restart_us": 3751,
+     "ontime_us": 11642,
      "late": 0
-    }
+    },
+    "lm_text": "i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~",
+    "lm_errors": 0
    },
    {
     "i": 7,
@@ -5014,14 +5694,16 @@
     "errors": 0,
     "steps": 1807,
     "late": 0,
-    "worst_us": 9367,
+    "worst_us": 11496,
     "dead_events": 18,
     "recover": {
      "mode": 2,
-     "restart_us": 3763,
-     "ontime_us": 11363,
+     "restart_us": 4555,
+     "ontime_us": 11732,
      "late": 0
-    }
+    },
+    "lm_text": "what>rent>do>you>pay>for>your>housing?",
+    "lm_errors": 0
    },
    {
     "i": 8,
@@ -5031,14 +5713,16 @@
     "errors": 7,
     "steps": 4281,
     "late": 0,
-    "worst_us": 10514,
+    "worst_us": 13723,
     "dead_events": 48,
     "recover": {
      "mode": 2,
-     "restart_us": 4013,
-     "ontime_us": 11962,
+     "restart_us": 3584,
+     "ontime_us": 11509,
      "late": 0
-    }
+    },
+    "lm_text": "plainly,>there>is>a>clear>and>present>need>to>secure>formation>in>the>public>and>private>sectors~",
+    "lm_errors": 2
    },
    {
     "i": 9,
@@ -5048,14 +5732,16 @@
     "errors": 4,
     "steps": 3008,
     "late": 0,
-    "worst_us": 11268,
+    "worst_us": 8992,
     "dead_events": 52,
     "recover": {
      "mode": 2,
-     "restart_us": 4086,
-     "ontime_us": 5615,
+     "restart_us": 3826,
+     "ontime_us": 5919,
      "late": 0
-    }
+    },
+    "lm_text": "i>thought>i>could>far>it>but>got>trapped>by>my>ego>and>refusal>to>fail~",
+    "lm_errors": 2
    },
    {
     "i": 10,
@@ -5065,14 +5751,16 @@
     "errors": 1,
     "steps": 3188,
     "late": 0,
-    "worst_us": 9881,
+    "worst_us": 5551,
     "dead_events": 26,
     "recover": {
      "mode": 2,
-     "restart_us": 3786,
-     "ontime_us": 6230,
+     "restart_us": 3397,
+     "ontime_us": 4094,
      "late": 0
-    }
+    },
+    "lm_text": "then>it>wobble>under>her>weight>and>tilted>forwards~",
+    "lm_errors": 1
    },
    {
     "i": 11,
@@ -5082,14 +5770,16 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 6656,
+    "worst_us": 6081,
     "dead_events": 15,
     "recover": {
      "mode": 2,
-     "restart_us": 3654,
-     "ontime_us": 5182,
+     "restart_us": 4540,
+     "ontime_us": 6011,
      "late": 0
-    }
+    },
+    "lm_text": "nd>hyhyrother's>in>hong>kong>all>that>week~",
+    "lm_errors": 4
    },
    {
     "i": 12,
@@ -5099,14 +5789,16 @@
     "errors": 1,
     "steps": 4241,
     "late": 0,
-    "worst_us": 10741,
+    "worst_us": 8754,
     "dead_events": 46,
     "recover": {
      "mode": 2,
-     "restart_us": 5122,
-     "ontime_us": 13942,
+     "restart_us": 4903,
+     "ontime_us": 14744,
      "late": 0
-    }
+    },
+    "lm_text": "then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~",
+    "lm_errors": 0
    },
    {
     "i": 13,
@@ -5116,14 +5808,16 @@
     "errors": 1,
     "steps": 2161,
     "late": 0,
-    "worst_us": 7027,
+    "worst_us": 9018,
     "dead_events": 23,
     "recover": {
      "mode": 2,
-     "restart_us": 3536,
-     "ontime_us": 11724,
+     "restart_us": 5414,
+     "ontime_us": 11791,
      "late": 0
-    }
+    },
+    "lm_text": "he>didn't>like>being>tied>up>to>the>women~",
+    "lm_errors": 0
    },
    {
     "i": 14,
@@ -5133,14 +5827,16 @@
     "errors": 1,
     "steps": 930,
     "late": 0,
-    "worst_us": 6468,
+    "worst_us": 5285,
     "dead_events": 6,
     "recover": {
      "mode": 2,
-     "restart_us": 3901,
-     "ontime_us": 5433,
+     "restart_us": 4419,
+     "ontime_us": 5160,
      "late": 0
-    }
+    },
+    "lm_text": "you>can>rent>money~",
+    "lm_errors": 0
    },
    {
     "i": 15,
@@ -5150,14 +5846,16 @@
     "errors": 2,
     "steps": 3235,
     "late": 0,
-    "worst_us": 6263,
+    "worst_us": 4767,
     "dead_events": 26,
     "recover": {
      "mode": 2,
-     "restart_us": 3648,
-     "ontime_us": 13321,
+     "restart_us": 4316,
+     "ontime_us": 11557,
      "late": 0
-    }
+    },
+    "lm_text": "the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~",
+    "lm_errors": 0
    },
    {
     "i": 16,
@@ -5167,14 +5865,16 @@
     "errors": 9,
     "steps": 4496,
     "late": 0,
-    "worst_us": 9543,
+    "worst_us": 7677,
     "dead_events": 90,
     "recover": {
      "mode": 2,
-     "restart_us": 3698,
-     "ontime_us": 5584,
+     "restart_us": 4738,
+     "ontime_us": 6933,
      "late": 0
-    }
+    },
+    "lm_text": "his>pot>was>in>his>hand>still,>if>receded>lm>like>the>torch>of>justice~",
+    "lm_errors": 4
    },
    {
     "i": 17,
@@ -5184,14 +5884,16 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 10790,
+    "worst_us": 9362,
     "dead_events": 17,
     "recover": {
      "mode": 2,
-     "restart_us": 4971,
-     "ontime_us": 11433,
+     "restart_us": 4686,
+     "ontime_us": 12387,
      "late": 0
-    }
+    },
+    "lm_text": "mai,be>get>your>horses>to>swim>across~",
+    "lm_errors": 2
    },
    {
     "i": 18,
@@ -5201,14 +5903,16 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 9733,
+    "worst_us": 8595,
     "dead_events": 7,
     "recover": {
      "mode": 2,
-     "restart_us": 3942,
-     "ontime_us": 6364,
+     "restart_us": 6209,
+     "ontime_us": 7461,
      "late": 0
-    }
+    },
+    "lm_text": "i>thought>they>were>staying>the>night~",
+    "lm_errors": 0
    },
    {
     "i": 19,
@@ -5218,14 +5922,16 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 9282,
+    "worst_us": 9252,
     "dead_events": 23,
     "recover": {
      "mode": 2,
-     "restart_us": 3925,
-     "ontime_us": 6561,
+     "restart_us": 4879,
+     "ontime_us": 7254,
      "late": 0
-    }
+    },
+    "lm_text": "it>seemed>a>poor>thing>to>have>descended>to~",
+    "lm_errors": 0
    },
    {
     "i": 20,
@@ -5235,14 +5941,16 @@
     "errors": 4,
     "steps": 2865,
     "late": 0,
-    "worst_us": 9936,
+    "worst_us": 11082,
     "dead_events": 29,
     "recover": {
      "mode": 2,
-     "restart_us": 3746,
-     "ontime_us": 13071,
+     "restart_us": 4630,
+     "ontime_us": 14411,
      "late": 0
-    }
+    },
+    "lm_text": "this>sudden>talk>of>alibi>made>the>whole>thing>sound>serious~",
+    "lm_errors": 2
    },
    {
     "i": 21,
@@ -5252,14 +5960,16 @@
     "errors": 1,
     "steps": 4266,
     "late": 0,
-    "worst_us": 10519,
+    "worst_us": 12064,
     "dead_events": 48,
     "recover": {
      "mode": 2,
-     "restart_us": 5008,
-     "ontime_us": 9398,
+     "restart_us": 5235,
+     "ontime_us": 11869,
      "late": 0
-    }
+    },
+    "lm_text": "is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?",
+    "lm_errors": 0
    },
    {
     "i": 22,
@@ -5269,14 +5979,16 @@
     "errors": 1,
     "steps": 2532,
     "late": 0,
-    "worst_us": 6693,
+    "worst_us": 10029,
     "dead_events": 47,
     "recover": {
      "mode": 2,
-     "restart_us": 4749,
-     "ontime_us": 5598,
+     "restart_us": 4852,
+     "ontime_us": 9716,
      "late": 0
-    }
+    },
+    "lm_text": "i>accept>that>it>precludes>class>a>development~",
+    "lm_errors": 0
    },
    {
     "i": 23,
@@ -5286,14 +5998,16 @@
     "errors": 0,
     "steps": 2472,
     "late": 0,
-    "worst_us": 7035,
+    "worst_us": 9146,
     "dead_events": 298,
     "recover": {
      "mode": 2,
-     "restart_us": 4352,
-     "ontime_us": 5928,
+     "restart_us": 4753,
+     "ontime_us": 5587,
      "late": 0
-    }
+    },
+    "lm_text": "at>that>moment>she>heard>rapid>footsteps~",
+    "lm_errors": 0
    },
    {
     "i": 24,
@@ -5303,14 +6017,16 @@
     "errors": 2,
     "steps": 1548,
     "late": 0,
-    "worst_us": 7420,
+    "worst_us": 8989,
     "dead_events": 14,
     "recover": {
      "mode": 2,
-     "restart_us": 4710,
-     "ontime_us": 6343,
+     "restart_us": 4693,
+     "ontime_us": 5796,
      "late": 0
-    }
+    },
+    "lm_text": "but>i>have>to>hear>the>whole>tale~",
+    "lm_errors": 0
    },
    {
     "i": 25,
@@ -5320,14 +6036,16 @@
     "errors": 1,
     "steps": 2475,
     "late": 0,
-    "worst_us": 5423,
+    "worst_us": 9536,
     "dead_events": 14,
     "recover": {
      "mode": 2,
-     "restart_us": 4891,
-     "ontime_us": 13421,
+     "restart_us": 6155,
+     "ontime_us": 18448,
      "late": 0
-    }
+    },
+    "lm_text": "this>fuzzy,>probabilistic>approach>is>a>sensible>one~",
+    "lm_errors": 0
    },
    {
     "i": 26,
@@ -5337,14 +6055,16 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 5287,
+    "worst_us": 7697,
     "dead_events": 33,
     "recover": {
      "mode": 2,
-     "restart_us": 4834,
-     "ontime_us": 12134,
+     "restart_us": 4719,
+     "ontime_us": 11563,
      "late": 0
-    }
+    },
+    "lm_text": "he>needed>to>develop>his>mind~",
+    "lm_errors": 0
    },
    {
     "i": 27,
@@ -5354,14 +6074,16 @@
     "errors": 0,
     "steps": 2394,
     "late": 0,
-    "worst_us": 8230,
+    "worst_us": 11745,
     "dead_events": 38,
     "recover": {
      "mode": 2,
-     "restart_us": 5197,
-     "ontime_us": 7152,
+     "restart_us": 4600,
+     "ontime_us": 6532,
      "late": 0
-    }
+    },
+    "lm_text": "people>here>are>also>adopting>a>healthier>diet~",
+    "lm_errors": 0
    },
    {
     "i": 28,
@@ -5371,14 +6093,16 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 5400,
+    "worst_us": 8032,
     "dead_events": 37,
     "recover": {
      "mode": 2,
-     "restart_us": 4997,
-     "ontime_us": 13410,
+     "restart_us": 4456,
+     "ontime_us": 12029,
      "late": 0
-    }
+    },
+    "lm_text": "the>royal>navy>had>left>its>mark~",
+    "lm_errors": 0
    },
    {
     "i": 29,
@@ -5388,14 +6112,16 @@
     "errors": 3,
     "steps": 1886,
     "late": 0,
-    "worst_us": 9790,
+    "worst_us": 10915,
     "dead_events": 41,
     "recover": {
      "mode": 2,
-     "restart_us": 5105,
-     "ontime_us": 8731,
+     "restart_us": 4662,
+     "ontime_us": 8114,
      "late": 0
-    }
+    },
+    "lm_text": "a>long>shower>relayed>her>still>further~",
+    "lm_errors": 1
    },
    {
     "i": 30,
@@ -5405,14 +6131,16 @@
     "errors": 1,
     "steps": 2350,
     "late": 0,
-    "worst_us": 7219,
+    "worst_us": 8599,
     "dead_events": 263,
     "recover": {
      "mode": 2,
-     "restart_us": 4658,
-     "ontime_us": 6116,
+     "restart_us": 5058,
+     "ontime_us": 7555,
      "late": 0
-    }
+    },
+    "lm_text": "thrown>in>nuts>and>carrots>and>blend~",
+    "lm_errors": 0
    },
    {
     "i": 31,
@@ -5422,14 +6150,16 @@
     "errors": 0,
     "steps": 2263,
     "late": 0,
-    "worst_us": 9408,
+    "worst_us": 9544,
     "dead_events": 22,
     "recover": {
      "mode": 2,
-     "restart_us": 4386,
-     "ontime_us": 11459,
+     "restart_us": 5109,
+     "ontime_us": 11236,
      "late": 0
-    }
+    },
+    "lm_text": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
+    "lm_errors": 0
    },
    {
     "i": 32,
@@ -5439,14 +6169,16 @@
     "errors": 0,
     "steps": 2801,
     "late": 0,
-    "worst_us": 10664,
+    "worst_us": 7794,
     "dead_events": 39,
     "recover": {
      "mode": 2,
-     "restart_us": 4884,
-     "ontime_us": 12296,
+     "restart_us": 4570,
+     "ontime_us": 12562,
      "late": 0
-    }
+    },
+    "lm_text": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
+    "lm_errors": 0
    },
    {
     "i": 33,
@@ -5456,14 +6188,16 @@
     "errors": 5,
     "steps": 3936,
     "late": 0,
-    "worst_us": 10452,
+    "worst_us": 7996,
     "dead_events": 102,
     "recover": {
      "mode": 2,
-     "restart_us": 5044,
-     "ontime_us": 9143,
+     "restart_us": 4684,
+     "ontime_us": 7768,
      "late": 0
-    }
+    },
+    "lm_text": "why>ar>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?",
+    "lm_errors": 1
    },
    {
     "i": 34,
@@ -5473,14 +6207,16 @@
     "errors": 0,
     "steps": 2151,
     "late": 0,
-    "worst_us": 10438,
+    "worst_us": 7305,
     "dead_events": 66,
     "recover": {
      "mode": 2,
-     "restart_us": 6938,
-     "ontime_us": 11102,
+     "restart_us": 4471,
+     "ontime_us": 10800,
      "late": 0
-    }
+    },
+    "lm_text": "you>had>round>red>cheeks,>just>like>a>wooden>doll~",
+    "lm_errors": 0
    },
    {
     "i": 35,
@@ -5490,14 +6226,16 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 10195,
+    "worst_us": 7989,
     "dead_events": 70,
     "recover": {
      "mode": 2,
-     "restart_us": 5065,
-     "ontime_us": 13555,
+     "restart_us": 4808,
+     "ontime_us": 11961,
      "late": 0
-    }
+    },
+    "lm_text": "i>have>sever>apples,>seven>oranges>and>seven>bananas~",
+    "lm_errors": 1
    },
    {
     "i": 36,
@@ -5507,14 +6245,16 @@
     "errors": 1,
     "steps": 2387,
     "late": 0,
-    "worst_us": 10677,
+    "worst_us": 8548,
     "dead_events": 95,
     "recover": {
      "mode": 2,
-     "restart_us": 4648,
-     "ontime_us": 12968,
+     "restart_us": 3972,
+     "ontime_us": 11979,
      "late": 0
-    }
+    },
+    "lm_text": "grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~",
+    "lm_errors": 0
    },
    {
     "i": 37,
@@ -5524,14 +6264,16 @@
     "errors": 1,
     "steps": 3639,
     "late": 0,
-    "worst_us": 9370,
+    "worst_us": 9788,
     "dead_events": 506,
     "recover": {
      "mode": 2,
-     "restart_us": 4525,
-     "ontime_us": 12131,
+     "restart_us": 4079,
+     "ontime_us": 10747,
      "late": 0
-    }
+    },
+    "lm_text": "he>reckon>his>success>on>the>field>depends>on>learning>the>ling~",
+    "lm_errors": 2
    },
    {
     "i": 38,
@@ -5541,14 +6283,16 @@
     "errors": 1,
     "steps": 1466,
     "late": 0,
-    "worst_us": 7064,
+    "worst_us": 10524,
     "dead_events": 26,
     "recover": {
      "mode": 2,
-     "restart_us": 4386,
-     "ontime_us": 5939,
+     "restart_us": 5108,
+     "ontime_us": 10227,
      "late": 0
-    }
+    },
+    "lm_text": "i'm>not>tough>enough>to>toe>the>line~",
+    "lm_errors": 0
    },
    {
     "i": 39,
@@ -5558,14 +6302,16 @@
     "errors": 1,
     "steps": 2212,
     "late": 0,
-    "worst_us": 7267,
+    "worst_us": 10155,
     "dead_events": 15,
     "recover": {
      "mode": 2,
-     "restart_us": 4746,
-     "ontime_us": 6178,
+     "restart_us": 5311,
+     "ontime_us": 7665,
      "late": 0
-    }
+    },
+    "lm_text": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
+    "lm_errors": 0
    },
    {
     "i": 40,
@@ -5575,14 +6321,16 @@
     "errors": 0,
     "steps": 2650,
     "late": 0,
-    "worst_us": 7999,
+    "worst_us": 8772,
     "dead_events": 44,
     "recover": {
      "mode": 2,
-     "restart_us": 4715,
-     "ontime_us": 6909,
+     "restart_us": 3561,
+     "ontime_us": 4479,
      "late": 0
-    }
+    },
+    "lm_text": "these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~",
+    "lm_errors": 0
    },
    {
     "i": 41,
@@ -5592,14 +6340,16 @@
     "errors": 2,
     "steps": 2332,
     "late": 0,
-    "worst_us": 7132,
+    "worst_us": 9465,
     "dead_events": 35,
     "recover": {
      "mode": 2,
-     "restart_us": 4616,
-     "ontime_us": 6097,
+     "restart_us": 4127,
+     "ontime_us": 6116,
      "late": 0
-    }
+    },
+    "lm_text": "the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~",
+    "lm_errors": 0
    },
    {
     "i": 42,
@@ -5609,14 +6359,16 @@
     "errors": 0,
     "steps": 1698,
     "late": 0,
-    "worst_us": 6172,
+    "worst_us": 9418,
     "dead_events": 32,
     "recover": {
      "mode": 2,
-     "restart_us": 4373,
-     "ontime_us": 5067,
+     "restart_us": 4156,
+     "ontime_us": 7328,
      "late": 0
-    }
+    },
+    "lm_text": "pack>my>box>with>five>dozen>liquor>jugs~",
+    "lm_errors": 0
    },
    {
     "i": 43,
@@ -5626,14 +6378,16 @@
     "errors": 1,
     "steps": 2642,
     "late": 0,
-    "worst_us": 7573,
+    "worst_us": 11054,
     "dead_events": 67,
     "recover": {
      "mode": 2,
-     "restart_us": 5016,
-     "ontime_us": 6499,
+     "restart_us": 4316,
+     "ontime_us": 8026,
      "late": 0
-    }
+    },
+    "lm_text": "state>officials>are>always>under>threat,>always>being>kidnapped~",
+    "lm_errors": 0
    },
    {
     "i": 44,
@@ -5643,14 +6397,16 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 6320,
+    "worst_us": 7192,
     "dead_events": 88,
     "recover": {
      "mode": 2,
-     "restart_us": 4801,
-     "ontime_us": 11535,
+     "restart_us": 4658,
+     "ontime_us": 10604,
      "late": 0
-    }
+    },
+    "lm_text": "that's>when>i>threw>up>on>the>carpet~",
+    "lm_errors": 0
    },
    {
     "i": 45,
@@ -5660,14 +6416,16 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 10091,
+    "worst_us": 9370,
     "dead_events": 14,
     "recover": {
      "mode": 2,
-     "restart_us": 5284,
-     "ontime_us": 7673,
+     "restart_us": 5160,
+     "ontime_us": 9048,
      "late": 0
-    }
+    },
+    "lm_text": "they>breathe>air>and>they>cannot>swim~",
+    "lm_errors": 0
    },
    {
     "i": 46,
@@ -5677,14 +6435,16 @@
     "errors": 4,
     "steps": 3196,
     "late": 0,
-    "worst_us": 11347,
+    "worst_us": 9535,
     "dead_events": 31,
     "recover": {
      "mode": 2,
-     "restart_us": 4130,
-     "ontime_us": 7981,
+     "restart_us": 4505,
+     "ontime_us": 9122,
      "late": 0
-    }
+    },
+    "lm_text": "from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flower>beds~",
+    "lm_errors": 1
    },
    {
     "i": 47,
@@ -5694,14 +6454,16 @@
     "errors": 2,
     "steps": 1871,
     "late": 0,
-    "worst_us": 11696,
+    "worst_us": 4596,
     "dead_events": 41,
     "recover": {
      "mode": 2,
-     "restart_us": 3874,
-     "ontime_us": 12754,
+     "restart_us": 4826,
+     "ontime_us": 11364,
      "late": 0
-    }
+    },
+    "lm_text": "the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~",
+    "lm_errors": 0
    },
    {
     "i": 48,
@@ -5711,14 +6473,16 @@
     "errors": 1,
     "steps": 909,
     "late": 0,
-    "worst_us": 9906,
+    "worst_us": 4976,
     "dead_events": 43,
     "recover": {
      "mode": 2,
-     "restart_us": 3748,
-     "ontime_us": 12710,
+     "restart_us": 5084,
+     "ontime_us": 10655,
      "late": 0
-    }
+    },
+    "lm_text": "shame>on>us>for>not>caring~",
+    "lm_errors": 0
    },
    {
     "i": 49,
@@ -5728,14 +6492,16 @@
     "errors": 2,
     "steps": 2217,
     "late": 0,
-    "worst_us": 10973,
+    "worst_us": 9389,
     "dead_events": 413,
     "recover": {
      "mode": 2,
-     "restart_us": 3736,
-     "ontime_us": 11953,
+     "restart_us": 5013,
+     "ontime_us": 13433,
      "late": 0
-    }
+    },
+    "lm_text": "the>other>battalions>were>infected>by>the>panic>and>also>fled~",
+    "lm_errors": 0
    },
    {
     "i": 50,
@@ -5745,14 +6511,16 @@
     "errors": 4,
     "steps": 2445,
     "late": 0,
-    "worst_us": 9990,
+    "worst_us": 9122,
     "dead_events": 35,
     "recover": {
      "mode": 2,
-     "restart_us": 4093,
-     "ontime_us": 17079,
+     "restart_us": 4520,
+     "ontime_us": 13518,
      "late": 0
-    }
+    },
+    "lm_text": "on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~",
+    "lm_errors": 0
    },
    {
     "i": 51,
@@ -5762,14 +6530,16 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 10118,
+    "worst_us": 9567,
     "dead_events": 9,
     "recover": {
      "mode": 2,
-     "restart_us": 3609,
-     "ontime_us": 5650,
+     "restart_us": 5632,
+     "ontime_us": 7103,
      "late": 0
-    }
+    },
+    "lm_text": "a>small>coal>fire>burned>in>the>grate~",
+    "lm_errors": 0
    },
    {
     "i": 52,
@@ -5779,14 +6549,16 @@
     "errors": 3,
     "steps": 2684,
     "late": 0,
-    "worst_us": 10841,
+    "worst_us": 9627,
     "dead_events": 63,
     "recover": {
      "mode": 2,
-     "restart_us": 3722,
-     "ontime_us": 6061,
+     "restart_us": 3678,
+     "ontime_us": 5560,
      "late": 0
-    }
+    },
+    "lm_text": "the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~",
+    "lm_errors": 0
    },
    {
     "i": 53,
@@ -5796,14 +6568,16 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 10609,
+    "worst_us": 7314,
     "dead_events": 54,
     "recover": {
      "mode": 2,
-     "restart_us": 3735,
-     "ontime_us": 11366,
+     "restart_us": 3740,
+     "ontime_us": 12004,
      "late": 0
-    }
+    },
+    "lm_text": "perhaps>they>would>accept>his>old>currency~",
+    "lm_errors": 0
    },
    {
     "i": 54,
@@ -5813,14 +6587,16 @@
     "errors": 0,
     "steps": 1932,
     "late": 0,
-    "worst_us": 10663,
+    "worst_us": 12096,
     "dead_events": 76,
     "recover": {
      "mode": 2,
-     "restart_us": 3812,
-     "ontime_us": 4653,
+     "restart_us": 4034,
+     "ontime_us": 4778,
      "late": 0
-    }
+    },
+    "lm_text": "already>the>grass>was>becoming>crisp>with>frost~",
+    "lm_errors": 0
    },
    {
     "i": 55,
@@ -5830,14 +6606,16 @@
     "errors": 0,
     "steps": 2327,
     "late": 0,
-    "worst_us": 5453,
+    "worst_us": 8497,
     "dead_events": 90,
     "recover": {
      "mode": 2,
-     "restart_us": 3549,
-     "ontime_us": 11603,
+     "restart_us": 3714,
+     "ontime_us": 12223,
      "late": 0
-    }
+    },
+    "lm_text": "it>is>the>necessary>foundation>for>growth>of>small>businesses~",
+    "lm_errors": 0
    },
    {
     "i": 56,
@@ -5847,14 +6625,16 @@
     "errors": 3,
     "steps": 2108,
     "late": 0,
-    "worst_us": 6384,
+    "worst_us": 9718,
     "dead_events": 192,
     "recover": {
      "mode": 2,
-     "restart_us": 4046,
-     "ontime_us": 5235,
+     "restart_us": 4075,
+     "ontime_us": 5925,
      "late": 0
-    }
+    },
+    "lm_text": "celia>constantly>refer>to>her>mother>drowning>accident~",
+    "lm_errors": 3
    },
    {
     "i": 57,
@@ -5864,14 +6644,16 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 6004,
+    "worst_us": 8644,
     "dead_events": 9,
     "recover": {
      "mode": 2,
-     "restart_us": 3711,
-     "ontime_us": 11658,
+     "restart_us": 4356,
+     "ontime_us": 11968,
      "late": 0
-    }
+    },
+    "lm_text": "crazy>frederick>brought>many>very>exquisite>opal>jewels~",
+    "lm_errors": 1
    },
    {
     "i": 58,
@@ -5881,14 +6663,16 @@
     "errors": 3,
     "steps": 1557,
     "late": 0,
-    "worst_us": 10724,
+    "worst_us": 8910,
     "dead_events": 5,
     "recover": {
      "mode": 2,
-     "restart_us": 3597,
-     "ontime_us": 13634,
+     "restart_us": 4992,
+     "ontime_us": 12660,
      "late": 0
-    }
+    },
+    "lm_text": "sphinx>of>black>quartz,>,judge>my>vow~",
+    "lm_errors": 1
    },
    {
     "i": 59,
@@ -5898,14 +6682,16 @@
     "errors": 1,
     "steps": 2197,
     "late": 0,
-    "worst_us": 11128,
+    "worst_us": 4954,
     "dead_events": 49,
     "recover": {
      "mode": 2,
-     "restart_us": 5856,
-     "ontime_us": 12908,
+     "restart_us": 4840,
+     "ontime_us": 10573,
      "late": 0
-    }
+    },
+    "lm_text": "residents>were>warned>to>prepare>flood>defences~",
+    "lm_errors": 0
    },
    {
     "i": 60,
@@ -5915,14 +6701,16 @@
     "errors": 1,
     "steps": 2357,
     "late": 0,
-    "worst_us": 11451,
+    "worst_us": 8170,
     "dead_events": 18,
     "recover": {
      "mode": 2,
-     "restart_us": 3800,
-     "ontime_us": 11763,
+     "restart_us": 5900,
+     "ontime_us": 11375,
      "late": 0
-    }
+    },
+    "lm_text": "imagine>a>star>with>a>mass>ten>times>that>of>the>son~",
+    "lm_errors": 1
    },
    {
     "i": 61,
@@ -5932,14 +6720,16 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 10522,
+    "worst_us": 8013,
     "dead_events": 24,
     "recover": {
      "mode": 2,
-     "restart_us": 3644,
-     "ontime_us": 15852,
+     "restart_us": 3848,
+     "ontime_us": 16628,
      "late": 0
-    }
+    },
+    "lm_text": "the>elder>boys>an>not>deterred,>however~",
+    "lm_errors": 2
    },
    {
     "i": 62,
@@ -5949,27 +6739,39 @@
     "errors": 1,
     "steps": 1517,
     "late": 0,
-    "worst_us": 9744,
+    "worst_us": 7071,
     "dead_events": 46,
     "recover": {
      "mode": 2,
-     "restart_us": 4700,
-     "ontime_us": 12212,
+     "restart_us": 4636,
+     "ontime_us": 11418,
      "late": 0
-    }
+    },
+    "lm_text": "you>never>used>to>swear,>you>know~",
+    "lm_errors": 0
    }
   ],
+  "lm": {
+   "sentences": 63,
+   "errors": 35,
+   "chars": 3484,
+   "cer": 0.01,
+   "raw_errors": 117,
+   "letters": 3491,
+   "worst_us": 180835,
+   "mean_us": 8778
+  },
   "recovery": {
    "n": 63,
    "restart_us": {
-    "min": 3536,
-    "median": 4386,
-    "max": 6938
+    "min": 3397,
+    "median": 4636,
+    "max": 6209
    },
    "ontime_us": {
-    "min": 4653,
-    "median": 11363,
-    "max": 17079
+    "min": 4094,
+    "median": 10655,
+    "max": 18448
    },
    "late": 0,
    "late_max": 0
@@ -5978,8 +6780,8 @@
  "H": {
   "sentences": 63,
   "steps": 155171,
-  "late": 0,
-  "worst_us": 14585,
+  "late": 1,
+  "worst_us": 20951,
   "errors": 117,
   "chars": 3484,
   "cer": 0.0336,
@@ -5993,9 +6795,11 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 6834,
+    "worst_us": 9764,
     "dead_events": 15,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>want>me>to>sing?",
+    "lm_errors": 0
    },
    {
     "i": 1,
@@ -6005,9 +6809,11 @@
     "errors": 0,
     "steps": 3636,
     "late": 0,
-    "worst_us": 12834,
+    "worst_us": 10371,
     "dead_events": 87,
-    "recover": null
+    "recover": null,
+    "lm_text": "have>you>ever>seen>a>large>cat>food>itself>into>a>tiny>shoe>box?",
+    "lm_errors": 1
    },
    {
     "i": 2,
@@ -6017,9 +6823,11 @@
     "errors": 3,
     "steps": 3521,
     "late": 0,
-    "worst_us": 7432,
+    "worst_us": 11194,
     "dead_events": 28,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~",
+    "lm_errors": 0
    },
    {
     "i": 3,
@@ -6029,9 +6837,11 @@
     "errors": 6,
     "steps": 5049,
     "late": 0,
-    "worst_us": 14073,
+    "worst_us": 11792,
     "dead_events": 77,
-    "recover": null
+    "recover": null,
+    "lm_text": "because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>where>all>a's>body>was>dumped~",
+    "lm_errors": 2
    },
    {
     "i": 4,
@@ -6041,9 +6851,11 @@
     "errors": 3,
     "steps": 3824,
     "late": 0,
-    "worst_us": 13137,
+    "worst_us": 11362,
     "dead_events": 53,
-    "recover": null
+    "recover": null,
+    "lm_text": "there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~",
+    "lm_errors": 1
    },
    {
     "i": 5,
@@ -6053,9 +6865,11 @@
     "errors": 3,
     "steps": 3948,
     "late": 0,
-    "worst_us": 12756,
+    "worst_us": 11159,
     "dead_events": 109,
-    "recover": null
+    "recover": null,
+    "lm_text": "so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~",
+    "lm_errors": 0
    },
    {
     "i": 6,
@@ -6065,9 +6879,11 @@
     "errors": 0,
     "steps": 3431,
     "late": 0,
-    "worst_us": 7397,
+    "worst_us": 11750,
     "dead_events": 96,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~",
+    "lm_errors": 0
    },
    {
     "i": 7,
@@ -6077,9 +6893,11 @@
     "errors": 0,
     "steps": 1807,
     "late": 0,
-    "worst_us": 7278,
+    "worst_us": 9986,
     "dead_events": 18,
-    "recover": null
+    "recover": null,
+    "lm_text": "what>rent>do>you>pay>for>your>housing?",
+    "lm_errors": 0
    },
    {
     "i": 8,
@@ -6089,9 +6907,11 @@
     "errors": 7,
     "steps": 4281,
     "late": 0,
-    "worst_us": 7177,
+    "worst_us": 13072,
     "dead_events": 48,
-    "recover": null
+    "recover": null,
+    "lm_text": "plainly,>there>is>a>clear>and>present>need>to>secure>formation>in>the>public>and>private>sectors~",
+    "lm_errors": 2
    },
    {
     "i": 9,
@@ -6101,9 +6921,11 @@
     "errors": 4,
     "steps": 3008,
     "late": 0,
-    "worst_us": 7167,
+    "worst_us": 12187,
     "dead_events": 52,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>thought>i>could>far>it>but>got>trapped>by>my>ego>and>refusal>to>fail~",
+    "lm_errors": 2
    },
    {
     "i": 10,
@@ -6113,9 +6935,11 @@
     "errors": 1,
     "steps": 3188,
     "late": 0,
-    "worst_us": 7142,
+    "worst_us": 7410,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "then>it>wobble>under>her>weight>and>tilted>forwards~",
+    "lm_errors": 1
    },
    {
     "i": 11,
@@ -6125,9 +6949,11 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 6960,
+    "worst_us": 7312,
     "dead_events": 15,
-    "recover": null
+    "recover": null,
+    "lm_text": "nd>hyhyrother's>in>hong>kong>all>that>week~",
+    "lm_errors": 4
    },
    {
     "i": 12,
@@ -6137,9 +6963,11 @@
     "errors": 1,
     "steps": 4241,
     "late": 0,
-    "worst_us": 7129,
+    "worst_us": 7173,
     "dead_events": 46,
-    "recover": null
+    "recover": null,
+    "lm_text": "then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~",
+    "lm_errors": 0
    },
    {
     "i": 13,
@@ -6149,9 +6977,11 @@
     "errors": 1,
     "steps": 2161,
     "late": 0,
-    "worst_us": 7269,
+    "worst_us": 7190,
     "dead_events": 23,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>didn't>like>being>tied>up>to>the>women~",
+    "lm_errors": 0
    },
    {
     "i": 14,
@@ -6161,9 +6991,11 @@
     "errors": 1,
     "steps": 930,
     "late": 0,
-    "worst_us": 7257,
+    "worst_us": 7118,
     "dead_events": 6,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>can>rent>money~",
+    "lm_errors": 0
    },
    {
     "i": 15,
@@ -6173,9 +7005,11 @@
     "errors": 2,
     "steps": 3235,
     "late": 0,
-    "worst_us": 14585,
+    "worst_us": 7201,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~",
+    "lm_errors": 0
    },
    {
     "i": 16,
@@ -6185,9 +7019,11 @@
     "errors": 9,
     "steps": 4496,
     "late": 0,
-    "worst_us": 7318,
+    "worst_us": 7226,
     "dead_events": 90,
-    "recover": null
+    "recover": null,
+    "lm_text": "his>pot>was>in>his>hand>still,>if>receded>lm>like>the>torch>of>justice~",
+    "lm_errors": 4
    },
    {
     "i": 17,
@@ -6197,9 +7033,11 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 7334,
+    "worst_us": 6917,
     "dead_events": 17,
-    "recover": null
+    "recover": null,
+    "lm_text": "mai,be>get>your>horses>to>swim>across~",
+    "lm_errors": 2
    },
    {
     "i": 18,
@@ -6209,9 +7047,11 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 10889,
+    "worst_us": 7232,
     "dead_events": 7,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>thought>they>were>staying>the>night~",
+    "lm_errors": 0
    },
    {
     "i": 19,
@@ -6221,9 +7061,11 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 10075,
+    "worst_us": 7330,
     "dead_events": 23,
-    "recover": null
+    "recover": null,
+    "lm_text": "it>seemed>a>poor>thing>to>have>descended>to~",
+    "lm_errors": 0
    },
    {
     "i": 20,
@@ -6233,9 +7075,11 @@
     "errors": 4,
     "steps": 2865,
     "late": 0,
-    "worst_us": 9919,
+    "worst_us": 7635,
     "dead_events": 29,
-    "recover": null
+    "recover": null,
+    "lm_text": "this>sudden>talk>of>alibi>made>the>whole>thing>sound>serious~",
+    "lm_errors": 2
    },
    {
     "i": 21,
@@ -6245,9 +7089,11 @@
     "errors": 1,
     "steps": 4266,
     "late": 0,
-    "worst_us": 12554,
+    "worst_us": 15844,
     "dead_events": 48,
-    "recover": null
+    "recover": null,
+    "lm_text": "is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?",
+    "lm_errors": 0
    },
    {
     "i": 22,
@@ -6257,9 +7103,11 @@
     "errors": 1,
     "steps": 2532,
     "late": 0,
-    "worst_us": 12139,
+    "worst_us": 12482,
     "dead_events": 47,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>accept>that>it>precludes>class>a>development~",
+    "lm_errors": 0
    },
    {
     "i": 23,
@@ -6269,9 +7117,11 @@
     "errors": 0,
     "steps": 2472,
     "late": 0,
-    "worst_us": 7504,
+    "worst_us": 7145,
     "dead_events": 298,
-    "recover": null
+    "recover": null,
+    "lm_text": "at>that>moment>she>heard>rapid>footsteps~",
+    "lm_errors": 0
    },
    {
     "i": 24,
@@ -6281,9 +7131,11 @@
     "errors": 2,
     "steps": 1548,
     "late": 0,
-    "worst_us": 11113,
+    "worst_us": 7128,
     "dead_events": 14,
-    "recover": null
+    "recover": null,
+    "lm_text": "but>i>have>to>hear>the>whole>tale~",
+    "lm_errors": 0
    },
    {
     "i": 25,
@@ -6293,9 +7145,11 @@
     "errors": 1,
     "steps": 2475,
     "late": 0,
-    "worst_us": 11600,
+    "worst_us": 7384,
     "dead_events": 14,
-    "recover": null
+    "recover": null,
+    "lm_text": "this>fuzzy,>probabilistic>approach>is>a>sensible>one~",
+    "lm_errors": 0
    },
    {
     "i": 26,
@@ -6305,9 +7159,11 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 7163,
+    "worst_us": 6913,
     "dead_events": 33,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>needed>to>develop>his>mind~",
+    "lm_errors": 0
    },
    {
     "i": 27,
@@ -6317,9 +7173,11 @@
     "errors": 0,
     "steps": 2394,
     "late": 0,
-    "worst_us": 12633,
+    "worst_us": 7221,
     "dead_events": 38,
-    "recover": null
+    "recover": null,
+    "lm_text": "people>here>are>also>adopting>a>healthier>diet~",
+    "lm_errors": 0
    },
    {
     "i": 28,
@@ -6329,9 +7187,11 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 13442,
+    "worst_us": 6910,
     "dead_events": 37,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>royal>navy>had>left>its>mark~",
+    "lm_errors": 0
    },
    {
     "i": 29,
@@ -6341,9 +7201,11 @@
     "errors": 3,
     "steps": 1886,
     "late": 0,
-    "worst_us": 10685,
+    "worst_us": 6808,
     "dead_events": 41,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>long>shower>relayed>her>still>further~",
+    "lm_errors": 1
    },
    {
     "i": 30,
@@ -6353,9 +7215,11 @@
     "errors": 1,
     "steps": 2350,
     "late": 0,
-    "worst_us": 6929,
+    "worst_us": 7130,
     "dead_events": 263,
-    "recover": null
+    "recover": null,
+    "lm_text": "thrown>in>nuts>and>carrots>and>blend~",
+    "lm_errors": 0
    },
    {
     "i": 31,
@@ -6365,9 +7229,11 @@
     "errors": 0,
     "steps": 2263,
     "late": 0,
-    "worst_us": 7417,
+    "worst_us": 6973,
     "dead_events": 22,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
+    "lm_errors": 0
    },
    {
     "i": 32,
@@ -6377,9 +7243,11 @@
     "errors": 0,
     "steps": 2801,
     "late": 0,
-    "worst_us": 7675,
+    "worst_us": 7049,
     "dead_events": 39,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
+    "lm_errors": 0
    },
    {
     "i": 33,
@@ -6389,9 +7257,11 @@
     "errors": 5,
     "steps": 3936,
     "late": 0,
-    "worst_us": 6972,
+    "worst_us": 6942,
     "dead_events": 102,
-    "recover": null
+    "recover": null,
+    "lm_text": "why>ar>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?",
+    "lm_errors": 1
    },
    {
     "i": 34,
@@ -6401,9 +7271,11 @@
     "errors": 0,
     "steps": 2151,
     "late": 0,
-    "worst_us": 7537,
+    "worst_us": 6952,
     "dead_events": 66,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>had>round>red>cheeks,>just>like>a>wooden>doll~",
+    "lm_errors": 0
    },
    {
     "i": 35,
@@ -6413,9 +7285,11 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 6898,
+    "worst_us": 7156,
     "dead_events": 70,
-    "recover": null
+    "recover": null,
+    "lm_text": "i>have>sever>apples,>seven>oranges>and>seven>bananas~",
+    "lm_errors": 1
    },
    {
     "i": 36,
@@ -6425,9 +7299,11 @@
     "errors": 1,
     "steps": 2387,
     "late": 0,
-    "worst_us": 7202,
+    "worst_us": 7166,
     "dead_events": 95,
-    "recover": null
+    "recover": null,
+    "lm_text": "grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~",
+    "lm_errors": 0
    },
    {
     "i": 37,
@@ -6437,9 +7313,11 @@
     "errors": 1,
     "steps": 3639,
     "late": 0,
-    "worst_us": 7222,
+    "worst_us": 7139,
     "dead_events": 506,
-    "recover": null
+    "recover": null,
+    "lm_text": "he>reckon>his>success>on>the>field>depends>on>learning>the>ling~",
+    "lm_errors": 2
    },
    {
     "i": 38,
@@ -6449,9 +7327,11 @@
     "errors": 1,
     "steps": 1466,
     "late": 0,
-    "worst_us": 6966,
+    "worst_us": 7482,
     "dead_events": 26,
-    "recover": null
+    "recover": null,
+    "lm_text": "i'm>not>tough>enough>to>toe>the>line~",
+    "lm_errors": 0
    },
    {
     "i": 39,
@@ -6461,9 +7341,11 @@
     "errors": 1,
     "steps": 2212,
     "late": 0,
-    "worst_us": 7508,
+    "worst_us": 6766,
     "dead_events": 15,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
+    "lm_errors": 0
    },
    {
     "i": 40,
@@ -6473,9 +7355,11 @@
     "errors": 0,
     "steps": 2650,
     "late": 0,
-    "worst_us": 6911,
+    "worst_us": 6993,
     "dead_events": 44,
-    "recover": null
+    "recover": null,
+    "lm_text": "these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~",
+    "lm_errors": 0
    },
    {
     "i": 41,
@@ -6485,9 +7369,11 @@
     "errors": 2,
     "steps": 2332,
     "late": 0,
-    "worst_us": 6780,
+    "worst_us": 7493,
     "dead_events": 35,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~",
+    "lm_errors": 0
    },
    {
     "i": 42,
@@ -6497,9 +7383,11 @@
     "errors": 0,
     "steps": 1698,
     "late": 0,
-    "worst_us": 7064,
+    "worst_us": 7436,
     "dead_events": 32,
-    "recover": null
+    "recover": null,
+    "lm_text": "pack>my>box>with>five>dozen>liquor>jugs~",
+    "lm_errors": 0
    },
    {
     "i": 43,
@@ -6509,9 +7397,11 @@
     "errors": 1,
     "steps": 2642,
     "late": 0,
-    "worst_us": 6696,
+    "worst_us": 16898,
     "dead_events": 67,
-    "recover": null
+    "recover": null,
+    "lm_text": "state>officials>are>always>under>threat,>always>being>kidnapped~",
+    "lm_errors": 0
    },
    {
     "i": 44,
@@ -6521,9 +7411,11 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 7183,
+    "worst_us": 11850,
     "dead_events": 88,
-    "recover": null
+    "recover": null,
+    "lm_text": "that's>when>i>threw>up>on>the>carpet~",
+    "lm_errors": 0
    },
    {
     "i": 45,
@@ -6533,9 +7425,11 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 7018,
+    "worst_us": 13861,
     "dead_events": 14,
-    "recover": null
+    "recover": null,
+    "lm_text": "they>breathe>air>and>they>cannot>swim~",
+    "lm_errors": 0
    },
    {
     "i": 46,
@@ -6545,9 +7439,11 @@
     "errors": 4,
     "steps": 3196,
     "late": 0,
-    "worst_us": 8469,
+    "worst_us": 11963,
     "dead_events": 31,
-    "recover": null
+    "recover": null,
+    "lm_text": "from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flower>beds~",
+    "lm_errors": 1
    },
    {
     "i": 47,
@@ -6556,10 +7452,12 @@
     "truth": "the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~",
     "errors": 2,
     "steps": 1871,
-    "late": 0,
-    "worst_us": 7057,
+    "late": 1,
+    "worst_us": 20951,
     "dead_events": 41,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~",
+    "lm_errors": 0
    },
    {
     "i": 48,
@@ -6569,9 +7467,11 @@
     "errors": 1,
     "steps": 909,
     "late": 0,
-    "worst_us": 6605,
+    "worst_us": 12516,
     "dead_events": 43,
-    "recover": null
+    "recover": null,
+    "lm_text": "shame>on>us>for>not>caring~",
+    "lm_errors": 0
    },
    {
     "i": 49,
@@ -6581,9 +7481,11 @@
     "errors": 2,
     "steps": 2217,
     "late": 0,
-    "worst_us": 6782,
+    "worst_us": 14852,
     "dead_events": 413,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>other>battalions>were>infected>by>the>panic>and>also>fled~",
+    "lm_errors": 0
    },
    {
     "i": 50,
@@ -6593,9 +7495,11 @@
     "errors": 4,
     "steps": 2445,
     "late": 0,
-    "worst_us": 7023,
+    "worst_us": 12562,
     "dead_events": 35,
-    "recover": null
+    "recover": null,
+    "lm_text": "on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~",
+    "lm_errors": 0
    },
    {
     "i": 51,
@@ -6605,9 +7509,11 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 6695,
+    "worst_us": 11925,
     "dead_events": 9,
-    "recover": null
+    "recover": null,
+    "lm_text": "a>small>coal>fire>burned>in>the>grate~",
+    "lm_errors": 0
    },
    {
     "i": 52,
@@ -6617,9 +7523,11 @@
     "errors": 3,
     "steps": 2684,
     "late": 0,
-    "worst_us": 7380,
+    "worst_us": 14070,
     "dead_events": 63,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~",
+    "lm_errors": 0
    },
    {
     "i": 53,
@@ -6629,9 +7537,11 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 6990,
+    "worst_us": 13628,
     "dead_events": 54,
-    "recover": null
+    "recover": null,
+    "lm_text": "perhaps>they>would>accept>his>old>currency~",
+    "lm_errors": 0
    },
    {
     "i": 54,
@@ -6641,9 +7551,11 @@
     "errors": 0,
     "steps": 1932,
     "late": 0,
-    "worst_us": 7073,
+    "worst_us": 12956,
     "dead_events": 76,
-    "recover": null
+    "recover": null,
+    "lm_text": "already>the>grass>was>becoming>crisp>with>frost~",
+    "lm_errors": 0
    },
    {
     "i": 55,
@@ -6653,9 +7565,11 @@
     "errors": 0,
     "steps": 2327,
     "late": 0,
-    "worst_us": 7009,
+    "worst_us": 11342,
     "dead_events": 90,
-    "recover": null
+    "recover": null,
+    "lm_text": "it>is>the>necessary>foundation>for>growth>of>small>businesses~",
+    "lm_errors": 0
    },
    {
     "i": 56,
@@ -6665,9 +7579,11 @@
     "errors": 3,
     "steps": 2108,
     "late": 0,
-    "worst_us": 7014,
+    "worst_us": 11395,
     "dead_events": 192,
-    "recover": null
+    "recover": null,
+    "lm_text": "celia>constantly>refer>to>her>mother>drowning>accident~",
+    "lm_errors": 3
    },
    {
     "i": 57,
@@ -6677,9 +7593,11 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 6975,
+    "worst_us": 10812,
     "dead_events": 9,
-    "recover": null
+    "recover": null,
+    "lm_text": "crazy>frederick>brought>many>very>exquisite>opal>jewels~",
+    "lm_errors": 1
    },
    {
     "i": 58,
@@ -6689,9 +7607,11 @@
     "errors": 3,
     "steps": 1557,
     "late": 0,
-    "worst_us": 7327,
+    "worst_us": 11374,
     "dead_events": 5,
-    "recover": null
+    "recover": null,
+    "lm_text": "sphinx>of>black>quartz,>,judge>my>vow~",
+    "lm_errors": 1
    },
    {
     "i": 59,
@@ -6701,9 +7621,11 @@
     "errors": 1,
     "steps": 2197,
     "late": 0,
-    "worst_us": 7120,
+    "worst_us": 16929,
     "dead_events": 49,
-    "recover": null
+    "recover": null,
+    "lm_text": "residents>were>warned>to>prepare>flood>defences~",
+    "lm_errors": 0
    },
    {
     "i": 60,
@@ -6713,9 +7635,11 @@
     "errors": 1,
     "steps": 2357,
     "late": 0,
-    "worst_us": 7103,
+    "worst_us": 16300,
     "dead_events": 18,
-    "recover": null
+    "recover": null,
+    "lm_text": "imagine>a>star>with>a>mass>ten>times>that>of>the>son~",
+    "lm_errors": 1
    },
    {
     "i": 61,
@@ -6725,9 +7649,11 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 6833,
+    "worst_us": 16404,
     "dead_events": 24,
-    "recover": null
+    "recover": null,
+    "lm_text": "the>elder>boys>an>not>deterred,>however~",
+    "lm_errors": 2
    },
    {
     "i": 62,
@@ -6737,10 +7663,22 @@
     "errors": 1,
     "steps": 1517,
     "late": 0,
-    "worst_us": 6945,
+    "worst_us": 16945,
     "dead_events": 46,
-    "recover": null
+    "recover": null,
+    "lm_text": "you>never>used>to>swear,>you>know~",
+    "lm_errors": 0
    }
-  ]
+  ],
+  "lm": {
+   "sentences": 63,
+   "errors": 35,
+   "chars": 3484,
+   "cer": 0.01,
+   "raw_errors": 117,
+   "letters": 3491,
+   "worst_us": 267861,
+   "mean_us": 11004
+  }
  }
 }

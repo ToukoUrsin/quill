@@ -18,6 +18,7 @@ vm="$(realpath -m "${VM_DIR:-$vm}")"   # e.g. VM_DIR=image/vm-fly CORTEX_ARGS="-
 rm -rf "$vm/stage"; mkdir -p "$vm/local/snippets" "$vm/stage/bin" "$vm/stage/quill/sent" "$vm/stage/quill/days"
 cp "$here/../build/qnx/"* "$vm/stage/bin/"
 python3 "$here/stage_data.py" "$QUILL_DATA" "$vm/stage/quill"
+cp "${QUILL_LM:-$QUILL_DATA/lm.bin}" "$vm/stage/quill/lm.bin"   # the language model (tools/lm/lm_build.py)
 cp "$here/snippets/"* "$vm/local/snippets/"
 sed -i "s|__CORTEX_ARGS__|${CORTEX_ARGS:-}|; s|__QUILLD_ARGS__|${QUILLD_ARGS:-}|" "$vm/local/snippets/slm.custom"
 {

@@ -3,14 +3,14 @@
  "data": "63 held-out sentences of participant T5 (Willett et al. 2021, Dryad doi:10.5061/dryad.wh70rxwmv), 3484 characters",
  "deadline_ms": 20,
  "late_means": "a decoding step that ends more than 20 ms after the tick of its bin",
- "batch": "main run: A, F, G and C at once as four single-vCPU guests, then D, E, B and H; each guest's vCPU thread pinned to its own laptop core at SCHED_FIFO 20 on Linux, its other QEMU threads on that core's hyperthread sibling, guest RAM locked; the guests run in a systemd slice that owns cores 1-4 and their siblings, every other process on the laptop is held on the remaining two cores, the CPU governor on performance (tools/kvm/run-v10.sh, run-set.sh)",
+ "batch": "main run: A, F, G and C at once as four single-vCPU guests, then D, E, B and H; each guest's vCPU thread pinned to its own laptop core at SCHED_FIFO 20 on Linux, its other QEMU threads on that core's hyperthread sibling, guest RAM locked; the guests run in a systemd slice that owns cores 1-4 and their siblings, every other process on the laptop is held on the remaining two cores, the CPU governor on performance (tools/kvm/run-v11.sh, run-set.sh); image v11: the language model (quillsay, SCHED_RR 10) runs through every sentence of every bench",
  "runs": {
   "A": {
    "sentences": 63,
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 12.3,
+   "worst_ms": 19.3,
    "setup": "decoder at SCHED_FIFO 50, spin loop + 32 MB memory streamer at priority 10 on the same core",
    "char_errors": 117,
    "chars": 3484,
@@ -18,16 +18,16 @@
    "identical_to_offline": 63
   },
   "B": {
-   "sentences": 58,
-   "steps": 137142,
-   "late": 136836,
-   "sentences_with_late": 58,
-   "worst_ms": 5067.1,
+   "sentences": 48,
+   "steps": 123545,
+   "late": 123298,
+   "sentences_with_late": 48,
+   "worst_ms": 5080.2,
    "setup": "decoder demoted to SCHED_RR 10, the load's own priority, same load",
-   "char_errors": 703,
-   "chars": 3183,
-   "cer": 0.2209,
-   "identical_to_offline": 17,
+   "char_errors": 1419,
+   "chars": 2626,
+   "cer": 0.5404,
+   "identical_to_offline": 8,
    "note": "the demoted decoder fell seconds behind, so the bench window closed before all 63 sentences were done; steps that end that late also lose bins, so its text differs from the offline decoder"
   },
   "C": {
@@ -35,7 +35,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 15.0,
+   "worst_ms": 17.7,
    "setup": "no load",
    "char_errors": 117,
    "chars": 3484,
@@ -47,7 +47,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 13.4,
+   "worst_ms": 16.3,
    "setup": "load as A; the 12 busiest electrodes go silent halfway through every sentence; guard on",
    "char_errors": 225,
    "chars": 3484,
@@ -59,7 +59,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 13.7,
+   "worst_ms": 16.6,
    "setup": "as D with the guard off",
    "char_errors": 294,
    "chars": 3484,
@@ -71,7 +71,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 12.8,
+   "worst_ms": 12.6,
    "setup": "as A, and halfway through every sentence the decoder process is killed (SIGKILL)",
    "char_errors": 117,
    "chars": 3484,
@@ -80,14 +80,14 @@
    "recovery": {
     "faults": 63,
     "restart_ms": {
-     "min": 0.436,
-     "median": 0.846,
-     "max": 2.663
+     "min": 0.42,
+     "median": 0.914,
+     "max": 2.577
     },
     "back_on_time_ms": {
-     "min": 1.154,
-     "median": 10.871,
-     "max": 14.875
+     "min": 1.133,
+     "median": 10.905,
+     "max": 16.414
     },
     "late_steps_during_recovery": 0,
     "most_late_in_one_recovery": 0,
@@ -100,7 +100,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 13.2,
+   "worst_ms": 13.7,
    "setup": "as A, and halfway through every sentence the decoder hangs (spins without stepping); its watchdog sees the step stop moving and kills it within milliseconds",
    "char_errors": 117,
    "chars": 3484,
@@ -109,14 +109,14 @@
    "recovery": {
     "faults": 63,
     "restart_ms": {
-     "min": 3.536,
-     "median": 4.386,
-     "max": 6.938
+     "min": 3.397,
+     "median": 4.636,
+     "max": 6.209
     },
     "back_on_time_ms": {
-     "min": 4.653,
-     "median": 11.363,
-     "max": 17.079
+     "min": 4.094,
+     "median": 10.655,
+     "max": 18.448
     },
     "late_steps_during_recovery": 0,
     "most_late_in_one_recovery": 0,
@@ -127,9 +127,9 @@
   "H": {
    "sentences": 63,
    "steps": 155171,
-   "late": 0,
-   "sentences_with_late": 0,
-   "worst_ms": 14.6,
+   "late": 1,
+   "sentences_with_late": 1,
+   "worst_ms": 21.0,
    "setup": "as A, plus a runaway thread at priority 58, above the decoder, its watchdog and its supervisor, that never stops spinning; it runs under SCHED_SPORADIC: at 58 for at most 1 ms of every 20 ms, at priority 5 otherwise",
    "char_errors": 117,
    "chars": 3484,
@@ -143,6 +143,97 @@
   "note": "final QNX text of runs A, C, D, E, F, G and H compared with the same C decoder run offline on Linux"
  },
  "other_runs": {
+  "main-v10": {
+   "note": "the same benches A-H on image v10, the same decoder without the language model",
+   "A": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 12.3,
+    "identical_to_offline": 63
+   },
+   "C": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 15.0,
+    "identical_to_offline": 63
+   },
+   "D": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 13.4,
+    "identical_to_offline": 63
+   },
+   "E": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 13.7,
+    "identical_to_offline": 63
+   },
+   "F": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 12.8,
+    "identical_to_offline": 63,
+    "recovery": {
+     "faults": 63,
+     "restart_ms": {
+      "min": 0.436,
+      "median": 0.846,
+      "max": 2.663
+     },
+     "back_on_time_ms": {
+      "min": 1.154,
+      "median": 10.871,
+      "max": 14.875
+     },
+     "late_steps_during_recovery": 0,
+     "most_late_in_one_recovery": 0,
+     "watchdog_kills": 0
+    }
+   },
+   "G": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 13.2,
+    "identical_to_offline": 63,
+    "recovery": {
+     "faults": 63,
+     "restart_ms": {
+      "min": 3.536,
+      "median": 4.386,
+      "max": 6.938
+     },
+     "back_on_time_ms": {
+      "min": 4.653,
+      "median": 11.363,
+      "max": 17.079
+     },
+     "late_steps_during_recovery": 0,
+     "most_late_in_one_recovery": 0,
+     "watchdog_kills": 63
+    }
+   },
+   "H": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 14.6,
+    "identical_to_offline": 63
+   }
+  },
   "main-v7": {
    "note": "the same benches A-H on the previous image (v7), where the watchdog killed a decoder only after 50 ms without a step and the standby waited on a semaphore",
    "A": {
@@ -806,6 +897,74 @@
     0.0505,
     0.0766
    ]
+  }
+ },
+ "language_model": {
+  "what": "quillsay, SCHED_RR 10, type lm_t: reads the decoder's per-letter scores (shared memory, read-only) and picks words with a 65,000-word vocabulary and 2.28 million word pairs from WikiText-103; tuned on the odd-numbered sentences of a separate offline run, evidence/lm/README.md",
+  "benches": {
+   "A": {
+    "letters_wrong_before": 117,
+    "letters_wrong_after": 35,
+    "chars": 3484,
+    "cer_before": 0.0336,
+    "cer_after": 0.01,
+    "mean_ms_per_letter": 8.9,
+    "worst_ms_per_letter": 185.9
+   },
+   "C": {
+    "letters_wrong_before": 117,
+    "letters_wrong_after": 35,
+    "chars": 3484,
+    "cer_before": 0.0336,
+    "cer_after": 0.01,
+    "mean_ms_per_letter": 3.6,
+    "worst_ms_per_letter": 75.3
+   },
+   "D": {
+    "letters_wrong_before": 225,
+    "letters_wrong_after": 123,
+    "chars": 3484,
+    "cer_before": 0.0646,
+    "cer_after": 0.0353,
+    "mean_ms_per_letter": 8.9,
+    "worst_ms_per_letter": 201.7
+   },
+   "E": {
+    "letters_wrong_before": 294,
+    "letters_wrong_after": 186,
+    "chars": 3484,
+    "cer_before": 0.0844,
+    "cer_after": 0.0534,
+    "mean_ms_per_letter": 9.9,
+    "worst_ms_per_letter": 234.9
+   },
+   "F": {
+    "letters_wrong_before": 117,
+    "letters_wrong_after": 35,
+    "chars": 3484,
+    "cer_before": 0.0336,
+    "cer_after": 0.01,
+    "mean_ms_per_letter": 9.0,
+    "worst_ms_per_letter": 176.4
+   },
+   "G": {
+    "letters_wrong_before": 117,
+    "letters_wrong_after": 35,
+    "chars": 3484,
+    "cer_before": 0.0336,
+    "cer_after": 0.01,
+    "mean_ms_per_letter": 8.8,
+    "worst_ms_per_letter": 180.8
+   },
+   "H": {
+    "letters_wrong_before": 117,
+    "letters_wrong_after": 35,
+    "chars": 3484,
+    "cer_before": 0.0336,
+    "cer_after": 0.01,
+    "mean_ms_per_letter": 11.0,
+    "worst_ms_per_letter": 267.9
+   }
   }
  }
 }

@@ -1,0 +1,1 @@
+WikiText-103 (Merity et al. 2016, CC BY-SA 3.0), lowercased words, contractions joined; 65000 words, 2281769 bigrams seen at least 3 times, 82218848 tokens

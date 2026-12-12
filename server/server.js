@@ -130,6 +130,8 @@ function connectNet() {
     while ((i = buf.indexOf('\n')) >= 0) {
       const line = buf.slice(0, i); buf = buf.slice(i + 1);
       try { st.snap = JSON.parse(line); st.snapAt = Date.now(); } catch { continue; }
+      // a recovery forks a new standby: refresh the process table so its new pid shows
+      if (st.snap.restarts !== st.lastRestarts) { const first = st.lastRestarts === undefined; st.lastRestarts = st.snap.restarts; if (!first) setTimeout(runPidin, 1500); }
       if (!st.live) setLive(true);
     }
   });
@@ -209,7 +211,7 @@ async function doCmd(name, owner) {
   broadcast('cmd', e);
   return { ok: true, cmd: CMDS[name] };
 }
-setInterval(() => { if (st.live && st.running && clients.size && Date.now() - st.pidinAt > 60000) runPidin(); }, 5000);
+setInterval(() => { if (st.live && clients.size && Date.now() - st.pidinAt > 20000) runPidin(); }, 5000);
 
 // ---------- relay ----------
 // The demo can be served by the same image on a real CPU core under KVM, on another machine. That machine runs this

@@ -14,7 +14,7 @@ slm: Component 'devb': Mark active
 slm: Component 'root-fs': Mark active
 slm: Component 'random': Mark active
 slm: Component 'fsevmgr': Mark active
-slm: Component ''devc': Mark active
+slm: Component 'devc': Mark active
 slm: Component 'pipe': Mark active
 slm: Component 'devc-pty': Mark active
 slm: Component 'io-sock': Mark active
@@ -24,6 +24,7 @@ slm: Component 'mqueue': Mark active
 slm: Component 'post_start': Mark active
 slm: Component 'quill-cortexd': Mark active
 slm: Component 'quill-quilld': Mark active
+slm: Component 'quill-say': Mark active
 slm: Component 'quill-net': Mark active
 slm: [START] Component 'slog2'
 slm: [WAITFOR] Component 'slog2'
@@ -37,208 +38,273 @@ QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
 
 To exit QEMU, type <ctrl>a x
 
-[?7hProcess count:16
-# cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
+[?7h# Process count:21
+cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
+quillsay: language model loaded (65000 words, 2281769 word pairs), at RR 10
 quilld: network loaded (10 sessions, 63 sentences), guard on, decoding at FIFO 50
 quillnet: open("/dev/cortex") = -1, errno 1 (Operation not permitted)
 hog c & hog m & quillctl autofault crash 500
-[1] 278548
-[2] 278549
+[1] 278549
+[2] 278550
 cortexd: bench mode: the decoder crashes at 500/1000 of every sentence
 # quillctl goto 0; echo BENCH''START
 BENCHSTART
-# QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=8973 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
-quilld: standby took over, checkpoint at bin 3474 restored, 2.1 ms after the crash
-QUILL recover n=1 mode=1 restart_us=2061 ontime_us=11688 late=0 trial=0
-QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=10528 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
-quilld: standby took over, checkpoint at bin 8258 restored, 0.5 ms after the crash
-QUILL recover n=2 mode=1 restart_us=531 ontime_us=5482 late=0 trial=1
-QUILL trial=1 name=t5.2019.05.08_5 steps=3636 late=0 worst_us=9301 guard=1 cut=0 dead_events=87 text=have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
-quilld: standby took over, checkpoint at bin 15448 restored, 0.8 ms after the crash
-QUILL recover n=3 mode=1 restart_us=807 ontime_us=11878 late=0 trial=2
-QUILL trial=2 name=t5.2019.05.08_21 steps=3521 late=0 worst_us=9254 guard=1 cut=0 dead_events=28 text=the>>eep>was>thirsty>so>i>ssopped>for>gas>on>the>edge>of>toon~
-quilld: standby took over, checkpoint at bin 24050 restored, 0.9 ms after the crash
-QUILL recover n=4 mode=1 restart_us=904 ontime_us=13031 late=0 trial=3
-QUILL trial=3 name=t5.2019.05.08_33 steps=5049 late=0 worst_us=9776 guard=1 cut=0 dead_events=77 text=because>less>than>a>quarter>mle>frerom>where>i'm>standng>right>now>is>where>allaas>body>waas>dumped~
-quilld: standby took over, checkpoint at bin 32954 restored, 1.1 ms after the crash
-QUILL recover n=5 mode=1 restart_us=1122 ontime_us=2491 late=0 trial=4
-QUILL trial=4 name=t5.2019.05.08_34 steps=3824 late=0 worst_us=9471 guard=1 cut=0 dead_events=53 text=there>are>moments>when>gentle>>background>singinig>brings>the>song>closeto>gospel~
-quilld: standby took over, checkpoint at bin 40758 restored, 1.9 ms after the crash
-QUILL recover n=6 mode=1 restart_us=1876 ontime_us=5836 late=0 trial=5
-QUILL trial=5 name=t5.2019.05.08_39 steps=3948 late=0 worst_us=10425 guard=1 cut=0 dead_events=109 text=so>you>coud>literally>see>here's>what>eevery>single>person>in>the>comphny>gets>paid~
+# QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=9255 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
+QUILLSAY trial=0 letters=20 mean_us=6690 worst_us=33280 text=you>want>me>to>sing?
+quilld: standby took over, checkpoint at bin 3474 restored, 1.3 ms after the crash
+QUILL recover n=1 mode=1 restart_us=1299 ontime_us=15362 late=0 trial=0
+QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=9176 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
+QUILLSAY trial=0 letters=20 mean_us=5678 worst_us=33280 text=you>want>me>to>sing?
+quilld: standby took over, checkpoint at bin 8258 restored, 0.7 ms after the crash
+QUILL recover n=2 mode=1 restart_us=674 ontime_us=6709 late=0 trial=1
+QUILL trial=1 name=t5.2019.05.08_5 steps=3636 late=0 worst_us=11925 guard=1 cut=0 dead_events=87 text=have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
+QUILLSAY trial=1 letters=64 mean_us=5310 worst_us=49267 text=have>you>ever>seen>a>large>cat>food>itself>into>a>tiny>shoe>box?
+quilld: standby took over, checkpoint at bin 15448 restored, 1.0 ms after the crash
+QUILL recover n=3 mode=1 restart_us=1023 ontime_us=11308 late=0 trial=2
+QUILL trial=2 name=t5.2019.05.08_21 steps=3521 late=0 worst_us=8474 guard=1 cut=0 dead_events=28 text=the>>eep>was>thirsty>so>i>ssopped>for>gas>on>the>edge>of>toon~
+QUILLSAY trial=2 letters=62 mean_us=5162 worst_us=51954 text=the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~
+quilld: standby took over, checkpoint at bin 24050 restored, 1.8 ms after the crash
+QUILL recover n=4 mode=1 restart_us=1808 ontime_us=12150 late=0 trial=3
+QUILL trial=3 name=t5.2019.05.08_33 steps=5049 late=0 worst_us=12552 guard=1 cut=0 dead_events=77 text=because>less>than>a>quarter>mle>frerom>where>i'm>standng>right>now>is>where>allaas>body>waas>dumped~
+QUILLSAY trial=3 letters=100 mean_us=6157 worst_us=73001 text=because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>where>all>a's>body>was>dumped~
+quilld: standby took over, checkpoint at bin 32954 restored, 0.8 ms after the crash
+QUILL recover n=5 mode=1 restart_us=775 ontime_us=2548 late=0 trial=4
+QUILL trial=4 name=t5.2019.05.08_34 steps=3824 late=0 worst_us=10329 guard=1 cut=0 dead_events=53 text=there>are>moments>when>gentle>>background>singinig>brings>the>song>closeto>gospel~
+QUILLSAY trial=4 letters=82 mean_us=8002 worst_us=107391 text=there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~
+quilld: standby took over, checkpoint at bin 40758 restored, 1.3 ms after the crash
+QUILL recover n=6 mode=1 restart_us=1272 ontime_us=4629 late=0 trial=5
+QUILL trial=5 name=t5.2019.05.08_39 steps=3948 late=0 worst_us=11042 guard=1 cut=0 dead_events=109 text=so>you>coud>literally>see>here's>what>eevery>single>person>in>the>comphny>gets>paid~
+QUILLSAY trial=5 letters=84 mean_us=8017 worst_us=107391 text=so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~
 quilld: standby took over, checkpoint at bin 48170 restored, 0.7 ms after the crash
-QUILL recover n=7 mode=1 restart_us=735 ontime_us=14020 late=0 trial=6
-QUILL trial=6 name=t5.2019.05.08_54 steps=3431 late=0 worst_us=9618 guard=1 cut=0 dead_events=96 text=i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
-quilld: standby took over, checkpoint at bin 53440 restored, 1.6 ms after the crash
-QUILL recover n=8 mode=1 restart_us=1629 ontime_us=12030 late=0 trial=7
-QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=0 worst_us=12846 guard=1 cut=0 dead_events=18 text=what>rent>do>you>pay>for>your>housing?
+QUILL recover n=7 mode=1 restart_us=683 ontime_us=12085 late=0 trial=6
+QUILL trial=6 name=t5.2019.05.08_54 steps=3431 late=0 worst_us=7631 guard=1 cut=0 dead_events=96 text=i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
+QUILLSAY trial=6 letters=75 mean_us=7440 worst_us=107391 text=i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
+quilld: standby took over, checkpoint at bin 53440 restored, 1.1 ms after the crash
+QUILL recover n=8 mode=1 restart_us=1104 ontime_us=11874 late=0 trial=7
+QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=0 worst_us=11939 guard=1 cut=0 dead_events=18 text=what>rent>do>you>pay>for>your>housing?
+QUILLSAY trial=7 letters=38 mean_us=7544 worst_us=107391 text=what>rent>do>you>pay>for>your>housing?
 quilld: standby took over, checkpoint at bin 59560 restored, 0.8 ms after the crash
-QUILL recover n=9 mode=1 restart_us=787 ontime_us=10871 late=0 trial=8
-QUILL trial=8 name=t5.2019.05.08_91 steps=4281 late=0 worst_us=9143 guard=1 cut=0 dead_events=48 text=phainlyy>there>is>a>clear>andpresent>heed>to>secure>nformation>in>the>pullic>and>ppivate>sectors~
-quilld: standby took over, checkpoint at bin 66880 restored, 1.0 ms after the crash
-QUILL recover n=10 mode=1 restart_us=1005 ontime_us=5852 late=0 trial=9
-QUILL trial=9 name=t5.2019.05.08_98 steps=3008 late=0 worst_us=9573 guard=1 cut=0 dead_events=52 text=i>ihouaht>i>could>ffi>it>but>got>trapped>by>my>ego>and>refusal>to>fail~
-quilld: standby took over, checkpoint at bin 73108 restored, 1.0 ms after the crash
-QUILL recover n=11 mode=1 restart_us=1042 ontime_us=3513 late=0 trial=10
-QUILL trial=10 name=t5.2019.11.25_5 steps=3188 late=0 worst_us=7923 guard=1 cut=0 dead_events=26 text=then>it>wobbled>under>her>weiight>and>tilted>forwards~
-quilld: standby took over, checkpoint at bin 78500 restored, 0.5 ms after the crash
-QUILL recover n=12 mode=1 restart_us=465 ontime_us=1154 late=0 trial=11
-QUILL trial=11 name=t5.2019.11.25_21 steps=2172 late=0 worst_us=5071 guard=1 cut=0 dead_events=15 text=nd>hyhyrother's>in>hong>kong>all>that>week~
-quilld: standby took over, checkpoint at bin 84946 restored, 0.8 ms after the crash
-QUILL recover n=13 mode=1 restart_us=775 ontime_us=11269 late=0 trial=12
-QUILL trial=12 name=t5.2019.11.25_31 steps=4241 late=0 worst_us=10840 guard=1 cut=0 dead_events=46 text=then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hacled>ourselves>into>the>little>attic~
-quilld: standby took over, checkpoint at bin 91380 restored, 0.8 ms after the crash
-QUILL recover n=14 mode=1 restart_us=841 ontime_us=12243 late=0 trial=13
-QUILL trial=13 name=t5.2019.11.25_33 steps=2161 late=0 worst_us=5825 guard=1 cut=0 dead_events=23 text=he>didn't>like>being>tied>up>to>the>womenn
-quilld: standby took over, checkpoint at bin 94502 restored, 0.7 ms after the crash
-QUILL recover n=15 mode=1 restart_us=675 ontime_us=2465 late=0 trial=14
-QUILL trial=14 name=t5.2019.11.25_34 steps=930 late=0 worst_us=5786 guard=1 cut=0 dead_events=6 text=xou>can>rent>money~
-quilld: standby took over, checkpoint at bin 98700 restored, 1.2 ms after the crash
-QUILL recover n=16 mode=1 restart_us=1221 ontime_us=13133 late=0 trial=15
-QUILL trial=15 name=t5.2019.11.25_39 steps=3235 late=0 worst_us=5633 guard=1 cut=0 dead_events=26 text=the>only>peace>that>you'll>ffnd>here>lies>in>a>kind>of>pagan>solltude~
-quilld: standby took over, checkpoint at bin 106462 restored, 0.7 ms after the crash
-QUILL recover n=17 mode=1 restart_us=651 ontime_us=2840 late=0 trial=16
-QUILL trial=16 name=t5.2019.11.25_61 steps=4496 late=0 worst_us=7896 guard=1 cut=0 dead_events=90 text=his>pot>was>in>hhs>hand>stilll>iffroeceded>lm>like>the>torch>of>jjstice~
-quilld: standby took over, checkpoint at bin 112822 restored, 0.6 ms after the crash
-QUILL recover n=18 mode=1 restart_us=600 ontime_us=11487 late=0 trial=17
-QUILL trial=17 name=t5.2019.12.09_5 steps=1831 late=0 worst_us=10083 guard=1 cut=0 dead_events=17 text=mai,be>get>your>horses>to>swim>across~
-quilld: standby took over, checkpoint at bin 116462 restored, 1.2 ms after the crash
-QUILL recover n=19 mode=1 restart_us=1154 ontime_us=2673 late=0 trial=18
-QUILL trial=18 name=t5.2019.12.09_21 steps=1778 late=0 worst_us=9727 guard=1 cut=0 dead_events=7 text=i>thought>they>were>staying>the>nightw
-quilld: standby took over, checkpoint at bin 120460 restored, 2.7 ms after the crash
-QUILL recover n=20 mode=1 restart_us=2663 ontime_us=4086 late=0 trial=19
-QUILL trial=19 name=t5.2019.12.09_31 steps=2188 late=0 worst_us=9542 guard=1 cut=0 dead_events=23 text=tt>seemed>a>poor>thing>to>have>descended>to~
-quilld: standby took over, checkpoint at bin 125546 restored, 1.1 ms after the crash
-QUILL recover n=21 mode=1 restart_us=1059 ontime_us=12074 late=0 trial=20
-QUILL trial=20 name=t5.2019.12.09_33 steps=2865 late=0 worst_us=10076 guard=1 cut=0 dead_events=29 text=lhis>sudden>tolk>of>alipis>made>the>whoole>thing>sound>serious~
-quilld: standby took over, checkpoint at bin 132708 restored, 1.2 ms after the crash
-QUILL recover n=22 mode=1 restart_us=1160 ontime_us=7334 late=0 trial=21
-QUILL trial=21 name=t5.2019.12.09_34 steps=4266 late=0 worst_us=8721 guard=1 cut=0 dead_events=48 text=is>the>policy>stiill>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?
-quilld: standby took over, checkpoint at bin 139538 restored, 1.0 ms after the crash
-QUILL recover n=23 mode=1 restart_us=1025 ontime_us=2596 late=0 trial=22
-QUILL trial=22 name=t5.2019.12.09_39 steps=2532 late=0 worst_us=5000 guard=1 cut=0 dead_events=47 text=i>accept>that>it>preeludes>class>a>development~
-quilld: standby took over, checkpoint at bin 144574 restored, 0.7 ms after the crash
-QUILL recover n=24 mode=1 restart_us=689 ontime_us=1635 late=0 trial=23
-QUILL trial=23 name=t5.2019.12.09_68 steps=2472 late=0 worst_us=4826 guard=1 cut=0 dead_events=298 text=at>that>moment>she>heard>rapid>footsteps~
-quilld: standby took over, checkpoint at bin 148626 restored, 0.7 ms after the crash
-QUILL recover n=25 mode=1 restart_us=740 ontime_us=2622 late=0 trial=24
-QUILL trial=24 name=t5.2019.12.11_5 steps=1548 late=0 worst_us=4608 guard=1 cut=0 dead_events=14 text=pot>i>have>to>hear>the>whole>tale~
-quilld: standby took over, checkpoint at bin 152682 restored, 0.7 ms after the crash
-QUILL recover n=26 mode=1 restart_us=716 ontime_us=13311 late=0 trial=25
-QUILL trial=25 name=t5.2019.12.11_21 steps=2475 late=0 worst_us=4720 guard=1 cut=0 dead_events=14 text=this>fuzzy,>probabiiistic>approach>is>a>sensible>one~
-quilld: standby took over, checkpoint at bin 156820 restored, 0.7 ms after the crash
-QUILL recover n=27 mode=1 restart_us=686 ontime_us=11581 late=0 trial=26
-QUILL trial=26 name=t5.2019.12.11_31 steps=1631 late=0 worst_us=4664 guard=1 cut=0 dead_events=33 text=he>needed>to>develop>his>mind~
-quilld: standby took over, checkpoint at bin 160876 restored, 0.8 ms after the crash
-QUILL recover n=28 mode=1 restart_us=755 ontime_us=2930 late=0 trial=27
-QUILL trial=27 name=t5.2019.12.11_33 steps=2394 late=0 worst_us=4643 guard=1 cut=0 dead_events=38 text=people>here>are>also>adopting>a>healthier>diet~
-quilld: standby took over, checkpoint at bin 165088 restored, 0.8 ms after the crash
-QUILL recover n=29 mode=1 restart_us=832 ontime_us=13078 late=0 trial=28
-QUILL trial=28 name=t5.2019.12.11_34 steps=1785 late=0 worst_us=4684 guard=1 cut=0 dead_events=37 text=the>royal>navy>had>left>its>mark~
-quilld: standby took over, checkpoint at bin 168790 restored, 0.4 ms after the crash
-QUILL recover n=30 mode=1 restart_us=437 ontime_us=4710 late=0 trial=29
-QUILL trial=29 name=t5.2019.12.11_39 steps=1886 late=0 worst_us=5093 guard=1 cut=0 dead_events=41 text=a>long>shower>releyed>her>stiil>further~
-quilld: standby took over, checkpoint at bin 173058 restored, 0.9 ms after the crash
-QUILL recover n=31 mode=1 restart_us=913 ontime_us=2640 late=0 trial=30
-QUILL trial=30 name=t5.2019.12.11_61 steps=2350 late=0 worst_us=4697 guard=1 cut=0 dead_events=263 text=thhown>in>nuts>and>carrots>and>blend~
-quilld: standby took over, checkpoint at bin 177704 restored, 0.7 ms after the crash
-QUILL recover n=32 mode=1 restart_us=685 ontime_us=11331 late=0 trial=31
-QUILL trial=31 name=t5.2019.12.18_5 steps=2263 late=0 worst_us=9828 guard=1 cut=0 dead_events=22 text=he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
-quilld: standby took over, checkpoint at bin 182800 restored, 2.6 ms after the crash
-QUILL recover n=33 mode=1 restart_us=2597 ontime_us=11670 late=0 trial=32
-QUILL trial=32 name=t5.2019.12.18_21 steps=2801 late=0 worst_us=9306 guard=1 cut=0 dead_events=39 text=the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
-quilld: standby took over, checkpoint at bin 189568 restored, 1.3 ms after the crash
-QUILL recover n=34 mode=1 restart_us=1319 ontime_us=7203 late=0 trial=33
-QUILL trial=33 name=t5.2019.12.18_31 steps=3936 late=0 worst_us=9710 guard=1 cut=0 dead_events=102 text=why>ar>you>prepard>to>play>such>adeaperate>gamee>to>put>your>whole>future>in>jeopardy>like>this?
-quilld: standby took over, checkpoint at bin 195688 restored, 1.7 ms after the crash
-QUILL recover n=35 mode=1 restart_us=1734 ontime_us=12155 late=0 trial=34
-QUILL trial=34 name=t5.2019.12.18_33 steps=2151 late=0 worst_us=9271 guard=1 cut=0 dead_events=66 text=you>had>round>red>cheeks,>just>like>a>wooden>doll~
-quilld: standby took over, checkpoint at bin 199804 restored, 1.5 ms after the crash
-QUILL recover n=36 mode=1 restart_us=1500 ontime_us=14218 late=0 trial=35
-QUILL trial=35 name=t5.2019.12.18_34 steps=1933 late=0 worst_us=9477 guard=1 cut=0 dead_events=70 text=i>have>sever>apples,>seven>oranges>and>seven>banaras~
-quilld: standby took over, checkpoint at bin 204156 restored, 1.0 ms after the crash
-QUILL recover n=37 mode=1 restart_us=988 ontime_us=14146 late=0 trial=36
-QUILL trial=36 name=t5.2019.12.18_39 steps=2387 late=0 worst_us=10010 guard=1 cut=0 dead_events=95 text=grumpy>wizards>make>a>toxic>brew>for>the>jovial>qqeen~
-quilld: standby took over, checkpoint at bin 210214 restored, 0.7 ms after the crash
-QUILL recover n=38 mode=1 restart_us=744 ontime_us=11432 late=0 trial=37
-QUILL trial=37 name=t5.2019.12.18_61 steps=3639 late=0 worst_us=9069 guard=1 cut=0 dead_events=506 text=he>reckons>his>success>on>the>fielddepends>on>learning>the>lingo~
-quilld: standby took over, checkpoint at bin 215350 restored, 0.7 ms after the crash
-QUILL recover n=39 mode=1 restart_us=734 ontime_us=3891 late=0 trial=38
-QUILL trial=38 name=t5.2019.12.20_5 steps=1466 late=0 worst_us=4728 guard=1 cut=0 dead_events=26 text=i'm>not>toough>enough>to>toe>the>line~
-quilld: standby took over, checkpoint at bin 219060 restored, 0.8 ms after the crash
-QUILL recover n=40 mode=1 restart_us=846 ontime_us=2778 late=0 trial=39
-QUILL trial=39 name=t5.2019.12.20_21 steps=2212 late=0 worst_us=4542 guard=1 cut=0 dead_events=15 text=q>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~
-quilld: standby took over, checkpoint at bin 223954 restored, 1.1 ms after the crash
-QUILL recover n=41 mode=1 restart_us=1104 ontime_us=2238 late=0 trial=40
-QUILL trial=40 name=t5.2019.12.20_31 steps=2650 late=0 worst_us=4828 guard=1 cut=0 dead_events=44 text=these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~
-quilld: standby took over, checkpoint at bin 228968 restored, 0.9 ms after the crash
-QUILL recover n=42 mode=1 restart_us=877 ontime_us=1760 late=0 trial=41
-QUILL trial=41 name=t5.2019.12.20_33 steps=2332 late=0 worst_us=4674 guard=1 cut=0 dead_events=35 text=the>way>he>said>it>made>the>name>sound>like>orchids>and>herey~
-quilld: standby took over, checkpoint at bin 233030 restored, 0.8 ms after the crash
-QUILL recover n=43 mode=1 restart_us=772 ontime_us=1667 late=0 trial=42
-QUILL trial=42 name=t5.2019.12.20_34 steps=1698 late=0 worst_us=4819 guard=1 cut=0 dead_events=32 text=pack>my>box>with>five>dozen>liquor>jugs~
-quilld: standby took over, checkpoint at bin 237402 restored, 0.9 ms after the crash
-QUILL recover n=44 mode=1 restart_us=886 ontime_us=1943 late=0 trial=43
-QUILL trial=43 name=t5.2019.12.20_39 steps=2642 late=0 worst_us=4746 guard=1 cut=0 dead_events=67 text=state>officials>are>always>under>threat,>always>being>lidnapped~
-quilld: standby took over, checkpoint at bin 241484 restored, 0.4 ms after the crash
-QUILL recover n=45 mode=1 restart_us=436 ontime_us=11618 late=0 trial=44
-QUILL trial=44 name=t5.2019.12.20_61 steps=1407 late=0 worst_us=5908 guard=1 cut=0 dead_events=88 text=that's>whenn>i>threw>up>on>the>carpet~
-quilld: standby took over, checkpoint at bin 244308 restored, 0.4 ms after the crash
-QUILL recover n=46 mode=1 restart_us=441 ontime_us=3416 late=0 trial=45
-QUILL trial=45 name=t5.2020.01.06_5 steps=1386 late=0 worst_us=9598 guard=1 cut=0 dead_events=14 text=they>breathe>air>and>they>canrof>swim~
-quilld: standby took over, checkpoint at bin 248922 restored, 1.4 ms after the crash
-QUILL recover n=47 mode=1 restart_us=1367 ontime_us=5177 late=0 trial=46
-QUILL trial=46 name=t5.2020.01.06_21 steps=3196 late=0 worst_us=9805 guard=1 cut=0 dead_events=31 text=from>the>terroce,>a>proad>flight>of>eentral>steps>led>dowwn>to>lawns>and>formal>flowerbeds~
-quilld: standby took over, checkpoint at bin 254022 restored, 1.1 ms after the crash
-QUILL recover n=48 mode=1 restart_us=1090 ontime_us=14751 late=0 trial=47
-QUILL trial=47 name=t5.2020.01.06_31 steps=1871 late=0 worst_us=11098 guard=1 cut=0 dead_events=41 text=the>corpses>lay>uncovered>in>the>oper>on>plastic>sheeets~
-quilld: standby took over, checkpoint at bin 256834 restored, 1.5 ms after the crash
-QUILL recover n=49 mode=1 restart_us=1508 ontime_us=12867 late=0 trial=48
-QUILL trial=48 name=t5.2020.01.06_39 steps=909 late=0 worst_us=8794 guard=1 cut=0 dead_events=43 text=hame>on>us>for>not>caring~
-quilld: standby took over, checkpoint at bin 259992 restored, 0.7 ms after the crash
-QUILL recover n=50 mode=1 restart_us=692 ontime_us=11423 late=0 trial=49
-QUILL trial=49 name=t5.2020.01.06_61 steps=2217 late=0 worst_us=11390 guard=1 cut=0 dead_events=413 text=the>other>battalions>were>infected>bythe>panic>aand>also>fled~
+QUILL recover n=9 mode=1 restart_us=836 ontime_us=10844 late=0 trial=8
+QUILL trial=8 name=t5.2019.05.08_91 steps=4281 late=0 worst_us=9115 guard=1 cut=0 dead_events=48 text=phainlyy>there>is>a>clear>andpresent>heed>to>secure>nformation>in>the>pullic>and>ppivate>sectors~
+QUILLSAY trial=8 letters=97 mean_us=8448 worst_us=107391 text=plainly,>there>is>a>clear>and>present>need>to>secure>formation>in>the>public>and>private>sectors~
+quilld: standby took over, checkpoint at bin 66880 restored, 0.8 ms after the crash
+QUILL recover n=10 mode=1 restart_us=779 ontime_us=1603 late=0 trial=9
+QUILL trial=9 name=t5.2019.05.08_98 steps=3008 late=0 worst_us=11572 guard=1 cut=0 dead_events=52 text=i>ihouaht>i>could>ffi>it>but>got>trapped>by>my>ego>and>refusal>to>fail~
+QUILLSAY trial=9 letters=71 mean_us=8041 worst_us=107391 text=i>thought>i>could>far>it>but>got>trapped>by>my>ego>and>refusal>to>fail~
+quilld: standby took over, checkpoint at bin 73108 restored, 0.7 ms after the crash
+QUILL recover n=11 mode=1 restart_us=705 ontime_us=2305 late=0 trial=10
+QUILL trial=10 name=t5.2019.11.25_5 steps=3188 late=0 worst_us=4969 guard=1 cut=0 dead_events=26 text=then>it>wobbled>under>her>weiight>and>tilted>forwards~
+QUILLSAY trial=10 letters=54 mean_us=8074 worst_us=107391 text=then>it>wobble>under>her>weight>and>tilted>forwards~
+quilld: standby took over, checkpoint at bin 78500 restored, 0.4 ms after the crash
+QUILL recover n=12 mode=1 restart_us=420 ontime_us=1254 late=0 trial=11
+QUILL trial=11 name=t5.2019.11.25_21 steps=2172 late=0 worst_us=4508 guard=1 cut=0 dead_events=15 text=nd>hyhyrother's>in>hong>kong>all>that>week~
+QUILLSAY trial=11 letters=43 mean_us=8331 worst_us=107391 text=nd>hyhyrother's>in>hong>kong>all>that>week~
+quilld: standby took over, checkpoint at bin 84946 restored, 0.5 ms after the crash
+QUILL recover n=13 mode=1 restart_us=514 ontime_us=11802 late=0 trial=12
+QUILL trial=12 name=t5.2019.11.25_31 steps=4241 late=0 worst_us=9679 guard=1 cut=0 dead_events=46 text=then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hacled>ourselves>into>the>little>attic~
+QUILLSAY trial=12 letters=98 mean_us=8195 worst_us=107391 text=then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~
+quilld: standby took over, checkpoint at bin 91380 restored, 1.7 ms after the crash
+QUILL recover n=14 mode=1 restart_us=1706 ontime_us=11509 late=0 trial=13
+QUILL trial=13 name=t5.2019.11.25_33 steps=2161 late=0 worst_us=9479 guard=1 cut=0 dead_events=23 text=he>didn't>like>being>tied>up>to>the>womenn
+QUILLSAY trial=13 letters=42 mean_us=8090 worst_us=107391 text=he>didn't>like>being>tied>up>to>the>women~
+quilld: standby took over, checkpoint at bin 94502 restored, 1.1 ms after the crash
+QUILL recover n=15 mode=1 restart_us=1123 ontime_us=3134 late=0 trial=14
+QUILL trial=14 name=t5.2019.11.25_34 steps=930 late=0 worst_us=4268 guard=1 cut=0 dead_events=6 text=xou>can>rent>money~
+QUILLSAY trial=14 letters=19 mean_us=7997 worst_us=107391 text=you>can>rent>money~
+quilld: standby took over, checkpoint at bin 98700 restored, 0.9 ms after the crash
+QUILL recover n=16 mode=1 restart_us=893 ontime_us=11544 late=0 trial=15
+QUILL trial=15 name=t5.2019.11.25_39 steps=3235 late=0 worst_us=4503 guard=1 cut=0 dead_events=26 text=the>only>peace>that>you'll>ffnd>here>lies>in>a>kind>of>pagan>solltude~
+QUILLSAY trial=15 letters=70 mean_us=7798 worst_us=107391 text=the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~
+quilld: standby took over, checkpoint at bin 106462 restored, 1.4 ms after the crash
+QUILL recover n=17 mode=1 restart_us=1377 ontime_us=6307 late=0 trial=16
+QUILL trial=16 name=t5.2019.11.25_61 steps=4496 late=0 worst_us=9762 guard=1 cut=0 dead_events=90 text=his>pot>was>in>hhs>hand>stilll>iffroeceded>lm>like>the>torch>of>jjstice~
+QUILLSAY trial=16 letters=72 mean_us=8155 worst_us=130461 text=his>pot>was>in>his>hand>still,>if>receded>lm>like>the>torch>of>justice~
+quilld: standby took over, checkpoint at bin 112822 restored, 2.0 ms after the crash
+QUILL recover n=18 mode=1 restart_us=2007 ontime_us=11818 late=0 trial=17
+QUILL trial=17 name=t5.2019.12.09_5 steps=1831 late=0 worst_us=9490 guard=1 cut=0 dead_events=17 text=mai,be>get>your>horses>to>swim>across~
+QUILLSAY trial=17 letters=38 mean_us=8165 worst_us=130461 text=mai,be>get>your>horses>to>swim>across~
+quilld: standby took over, checkpoint at bin 116462 restored, 1.0 ms after the crash
+QUILL recover n=19 mode=1 restart_us=1009 ontime_us=5121 late=0 trial=18
+QUILL trial=18 name=t5.2019.12.09_21 steps=1778 late=0 worst_us=12404 guard=1 cut=0 dead_events=7 text=i>thought>they>were>staying>the>nightw
+QUILLSAY trial=18 letters=38 mean_us=8240 worst_us=130461 text=i>thought>they>were>staying>the>night~
+quilld: standby took over, checkpoint at bin 120460 restored, 1.4 ms after the crash
+QUILL recover n=20 mode=1 restart_us=1373 ontime_us=3340 late=0 trial=19
+QUILL trial=19 name=t5.2019.12.09_31 steps=2188 late=0 worst_us=9124 guard=1 cut=0 dead_events=23 text=tt>seemed>a>poor>thing>to>have>descended>to~
+QUILLSAY trial=19 letters=44 mean_us=8364 worst_us=130461 text=it>seemed>a>poor>thing>to>have>descended>to~
+quilld: standby took over, checkpoint at bin 125546 restored, 1.5 ms after the crash
+QUILL recover n=21 mode=1 restart_us=1512 ontime_us=13669 late=0 trial=20
+QUILL trial=20 name=t5.2019.12.09_33 steps=2865 late=0 worst_us=9696 guard=1 cut=0 dead_events=29 text=lhis>sudden>tolk>of>alipis>made>the>whoole>thing>sound>serious~
+QUILLSAY trial=20 letters=63 mean_us=8488 worst_us=130461 text=this>sudden>talk>of>alibi>made>the>whole>thing>sound>serious~
+quilld: standby took over, checkpoint at bin 132708 restored, 1.4 ms after the crash
+QUILL recover n=22 mode=1 restart_us=1447 ontime_us=6728 late=0 trial=21
+QUILL trial=21 name=t5.2019.12.09_34 steps=4266 late=0 worst_us=11093 guard=1 cut=0 dead_events=48 text=is>the>policy>stiill>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?
+QUILLSAY trial=21 letters=95 mean_us=8253 worst_us=130461 text=is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?
+quilld: standby took over, checkpoint at bin 139538 restored, 0.6 ms after the crash
+QUILL recover n=23 mode=1 restart_us=609 ontime_us=2360 late=0 trial=22
+QUILL trial=22 name=t5.2019.12.09_39 steps=2532 late=0 worst_us=10564 guard=1 cut=0 dead_events=47 text=i>accept>that>it>preeludes>class>a>development~
+QUILLSAY trial=22 letters=47 mean_us=8816 worst_us=159120 text=i>accept>that>it>precludes>class>a>development~
+quilld: standby took over, checkpoint at bin 144574 restored, 0.4 ms after the crash
+QUILL recover n=24 mode=1 restart_us=430 ontime_us=1133 late=0 trial=23
+QUILL trial=23 name=t5.2019.12.09_68 steps=2472 late=0 worst_us=9084 guard=1 cut=0 dead_events=298 text=at>that>moment>she>heard>rapid>footsteps~
+QUILLSAY trial=23 letters=41 mean_us=8944 worst_us=159120 text=at>that>moment>she>heard>rapid>footsteps~
+quilld: standby took over, checkpoint at bin 148626 restored, 1.0 ms after the crash
+QUILL recover n=25 mode=1 restart_us=952 ontime_us=2570 late=0 trial=24
+QUILL trial=24 name=t5.2019.12.11_5 steps=1548 late=0 worst_us=10743 guard=1 cut=0 dead_events=14 text=pot>i>have>to>hear>the>whole>tale~
+QUILLSAY trial=24 letters=34 mean_us=8854 worst_us=159120 text=but>i>have>to>hear>the>whole>tale~
+quilld: standby took over, checkpoint at bin 152682 restored, 0.9 ms after the crash
+QUILL recover n=26 mode=1 restart_us=875 ontime_us=14731 late=0 trial=25
+QUILL trial=25 name=t5.2019.12.11_21 steps=2475 late=0 worst_us=9626 guard=1 cut=0 dead_events=14 text=this>fuzzy,>probabiiistic>approach>is>a>sensible>one~
+QUILLSAY trial=25 letters=53 mean_us=9598 worst_us=176421 text=this>fuzzy,>probabilistic>approach>is>a>sensible>one~
+quilld: standby took over, checkpoint at bin 156820 restored, 0.6 ms after the crash
+QUILL recover n=27 mode=1 restart_us=564 ontime_us=13830 late=0 trial=26
+QUILL trial=26 name=t5.2019.12.11_31 steps=1631 late=0 worst_us=7843 guard=1 cut=0 dead_events=33 text=he>needed>to>develop>his>mind~
+QUILLSAY trial=26 letters=30 mean_us=9585 worst_us=176421 text=he>needed>to>develop>his>mind~
+quilld: standby took over, checkpoint at bin 160876 restored, 1.1 ms after the crash
+QUILL recover n=28 mode=1 restart_us=1106 ontime_us=2432 late=0 trial=27
+QUILL trial=27 name=t5.2019.12.11_33 steps=2394 late=0 worst_us=12192 guard=1 cut=0 dead_events=38 text=people>here>are>also>adopting>a>healthier>diet~
+QUILLSAY trial=27 letters=47 mean_us=9757 worst_us=176421 text=people>here>are>also>adopting>a>healthier>diet~
+quilld: standby took over, checkpoint at bin 165088 restored, 1.1 ms after the crash
+QUILL recover n=29 mode=1 restart_us=1087 ontime_us=13688 late=0 trial=28
+QUILL trial=28 name=t5.2019.12.11_34 steps=1785 late=0 worst_us=12033 guard=1 cut=0 dead_events=37 text=the>royal>navy>had>left>its>mark~
+QUILLSAY trial=28 letters=33 mean_us=9633 worst_us=176421 text=the>royal>navy>had>left>its>mark~
+quilld: standby took over, checkpoint at bin 168790 restored, 0.7 ms after the crash
+QUILL recover n=30 mode=1 restart_us=699 ontime_us=4273 late=0 trial=29
+QUILL trial=29 name=t5.2019.12.11_39 steps=1886 late=0 worst_us=10080 guard=1 cut=0 dead_events=41 text=a>long>shower>releyed>her>stiil>further~
+QUILLSAY trial=29 letters=40 mean_us=10141 worst_us=176421 text=a>long>shower>relayed>her>still>further~
+quilld: standby took over, checkpoint at bin 173058 restored, 1.0 ms after the crash
+QUILL recover n=31 mode=1 restart_us=1004 ontime_us=2885 late=0 trial=30
+QUILL trial=30 name=t5.2019.12.11_61 steps=2350 late=0 worst_us=7365 guard=1 cut=0 dead_events=263 text=thhown>in>nuts>and>carrots>and>blend~
+QUILLSAY trial=30 letters=37 mean_us=10070 worst_us=176421 text=thrown>in>nuts>and>carrots>and>blend~
+quilld: standby took over, checkpoint at bin 177704 restored, 2.6 ms after the crash
+QUILL recover n=32 mode=1 restart_us=2577 ontime_us=11238 late=0 trial=31
+QUILL trial=31 name=t5.2019.12.18_5 steps=2263 late=0 worst_us=8153 guard=1 cut=0 dead_events=22 text=he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
+QUILLSAY trial=31 letters=55 mean_us=9932 worst_us=176421 text=he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
+quilld: standby took over, checkpoint at bin 182800 restored, 0.7 ms after the crash
+QUILL recover n=33 mode=1 restart_us=734 ontime_us=11152 late=0 trial=32
+QUILL trial=32 name=t5.2019.12.18_21 steps=2801 late=0 worst_us=7397 guard=1 cut=0 dead_events=39 text=the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
+QUILLSAY trial=32 letters=76 mean_us=9873 worst_us=176421 text=the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
+quilld: standby took over, checkpoint at bin 189568 restored, 0.8 ms after the crash
+QUILL recover n=34 mode=1 restart_us=777 ontime_us=4641 late=0 trial=33
+QUILL trial=33 name=t5.2019.12.18_31 steps=3936 late=0 worst_us=5735 guard=1 cut=0 dead_events=102 text=why>ar>you>prepard>to>play>such>adeaperate>gamee>to>put>your>whole>future>in>jeopardy>like>this?
+QUILLSAY trial=33 letters=96 mean_us=9747 worst_us=176421 text=why>ar>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?
+quilld: standby took over, checkpoint at bin 195688 restored, 0.9 ms after the crash
+QUILL recover n=35 mode=1 restart_us=892 ontime_us=12228 late=0 trial=34
+QUILL trial=34 name=t5.2019.12.18_33 steps=2151 late=0 worst_us=7678 guard=1 cut=0 dead_events=66 text=you>had>round>red>cheeks,>just>like>a>wooden>doll~
+QUILLSAY trial=34 letters=50 mean_us=9662 worst_us=176421 text=you>had>round>red>cheeks,>just>like>a>wooden>doll~
+quilld: standby took over, checkpoint at bin 199804 restored, 0.9 ms after the crash
+QUILL recover n=36 mode=1 restart_us=902 ontime_us=12096 late=0 trial=35
+QUILL trial=35 name=t5.2019.12.18_34 steps=1933 late=0 worst_us=8321 guard=1 cut=0 dead_events=70 text=i>have>sever>apples,>seven>oranges>and>seven>banaras~
+QUILLSAY trial=35 letters=53 mean_us=9686 worst_us=176421 text=i>have>sever>apples,>seven>oranges>and>seven>bananas~
+quilld: standby took over, checkpoint at bin 204156 restored, 0.9 ms after the crash
+QUILL recover n=37 mode=1 restart_us=883 ontime_us=11438 late=0 trial=36
+QUILL trial=36 name=t5.2019.12.18_39 steps=2387 late=0 worst_us=7535 guard=1 cut=0 dead_events=95 text=grumpy>wizards>make>a>toxic>brew>for>the>jovial>qqeen~
+QUILLSAY trial=36 letters=54 mean_us=9614 worst_us=176421 text=grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~
+quilld: standby took over, checkpoint at bin 210214 restored, 1.3 ms after the crash
+QUILL recover n=38 mode=1 restart_us=1256 ontime_us=11405 late=0 trial=37
+QUILL trial=37 name=t5.2019.12.18_61 steps=3639 late=0 worst_us=9211 guard=1 cut=0 dead_events=506 text=he>reckons>his>success>on>the>fielddepends>on>learning>the>lingo~
+QUILLSAY trial=37 letters=65 mean_us=9902 worst_us=176421 text=he>reckon>his>success>on>the>field>depends>on>learning>the>ling~
+quilld: standby took over, checkpoint at bin 215350 restored, 1.2 ms after the crash
+QUILL recover n=39 mode=1 restart_us=1229 ontime_us=4054 late=0 trial=38
+QUILL trial=38 name=t5.2019.12.20_5 steps=1466 late=0 worst_us=7396 guard=1 cut=0 dead_events=26 text=i'm>not>toough>enough>to>toe>the>line~
+QUILLSAY trial=38 letters=38 mean_us=9826 worst_us=176421 text=i'm>not>tough>enough>to>toe>the>line~
+quilld: standby took over, checkpoint at bin 219060 restored, 1.3 ms after the crash
+QUILL recover n=40 mode=1 restart_us=1284 ontime_us=3259 late=0 trial=39
+QUILL trial=39 name=t5.2019.12.20_21 steps=2212 late=0 worst_us=11446 guard=1 cut=0 dead_events=15 text=q>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~
+QUILLSAY trial=39 letters=62 mean_us=9739 worst_us=176421 text=a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~
+quilld: standby took over, checkpoint at bin 223954 restored, 2.2 ms after the crash
+QUILL recover n=41 mode=1 restart_us=2187 ontime_us=4806 late=0 trial=40
+QUILL trial=40 name=t5.2019.12.20_31 steps=2650 late=0 worst_us=10745 guard=1 cut=0 dead_events=44 text=these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~
+QUILLSAY trial=40 letters=73 mean_us=9716 worst_us=176421 text=these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~
+quilld: standby took over, checkpoint at bin 228968 restored, 1.1 ms after the crash
+QUILL recover n=42 mode=1 restart_us=1083 ontime_us=3496 late=0 trial=41
+QUILL trial=41 name=t5.2019.12.20_33 steps=2332 late=0 worst_us=9088 guard=1 cut=0 dead_events=35 text=the>way>he>said>it>made>the>name>sound>like>orchids>and>herey~
+QUILLSAY trial=41 letters=62 mean_us=9658 worst_us=176421 text=the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~
+quilld: standby took over, checkpoint at bin 233030 restored, 0.6 ms after the crash
+QUILL recover n=43 mode=1 restart_us=595 ontime_us=2600 late=0 trial=42
+QUILL trial=42 name=t5.2019.12.20_34 steps=1698 late=0 worst_us=8773 guard=1 cut=0 dead_events=32 text=pack>my>box>with>five>dozen>liquor>jugs~
+QUILLSAY trial=42 letters=40 mean_us=9602 worst_us=176421 text=pack>my>box>with>five>dozen>liquor>jugs~
+quilld: standby took over, checkpoint at bin 237402 restored, 0.7 ms after the crash
+QUILL recover n=44 mode=1 restart_us=681 ontime_us=2454 late=0 trial=43
+QUILL trial=43 name=t5.2019.12.20_39 steps=2642 late=0 worst_us=10466 guard=1 cut=0 dead_events=67 text=state>officials>are>always>under>threat,>always>being>lidnapped~
+QUILLSAY trial=43 letters=64 mean_us=9854 worst_us=176421 text=state>officials>are>always>under>threat,>always>being>kidnapped~
+quilld: standby took over, checkpoint at bin 241484 restored, 0.5 ms after the crash
+QUILL recover n=45 mode=1 restart_us=453 ontime_us=11609 late=0 trial=44
+QUILL trial=44 name=t5.2019.12.20_61 steps=1407 late=0 worst_us=8257 guard=1 cut=0 dead_events=88 text=that's>whenn>i>threw>up>on>the>carpet~
+QUILLSAY trial=44 letters=38 mean_us=9765 worst_us=176421 text=that's>when>i>threw>up>on>the>carpet~
+quilld: standby took over, checkpoint at bin 244308 restored, 0.9 ms after the crash
+QUILL recover n=46 mode=1 restart_us=851 ontime_us=5161 late=0 trial=45
+QUILL trial=45 name=t5.2020.01.06_5 steps=1386 late=0 worst_us=8458 guard=1 cut=0 dead_events=14 text=they>breathe>air>and>they>canrof>swim~
+QUILLSAY trial=45 letters=38 mean_us=9718 worst_us=176421 text=they>breathe>air>and>they>cannot>swim~
+quilld: standby took over, checkpoint at bin 248922 restored, 0.9 ms after the crash
+QUILL recover n=47 mode=1 restart_us=941 ontime_us=3570 late=0 trial=46
+QUILL trial=46 name=t5.2020.01.06_21 steps=3196 late=0 worst_us=5619 guard=1 cut=0 dead_events=31 text=from>the>terroce,>a>proad>flight>of>eentral>steps>led>dowwn>to>lawns>and>formal>flowerbeds~
+QUILLSAY trial=46 letters=91 mean_us=9722 worst_us=176421 text=from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flower>beds~
+quilld: standby took over, checkpoint at bin 254022 restored, 0.7 ms after the crash
+QUILL recover n=48 mode=1 restart_us=746 ontime_us=12194 late=0 trial=47
+QUILL trial=47 name=t5.2020.01.06_31 steps=1871 late=0 worst_us=4961 guard=1 cut=0 dead_events=41 text=the>corpses>lay>uncovered>in>the>oper>on>plastic>sheeets~
+QUILLSAY trial=47 letters=57 mean_us=9702 worst_us=176421 text=the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~
+quilld: standby took over, checkpoint at bin 256834 restored, 1.1 ms after the crash
+QUILL recover n=49 mode=1 restart_us=1102 ontime_us=12208 late=0 trial=48
+QUILL trial=48 name=t5.2020.01.06_39 steps=909 late=0 worst_us=5382 guard=1 cut=0 dead_events=43 text=hame>on>us>for>not>caring~
+QUILLSAY trial=48 letters=26 mean_us=9650 worst_us=176421 text=shame>on>us>for>not>caring~
+quilld: standby took over, checkpoint at bin 259992 restored, 1.2 ms after the crash
+QUILL recover n=50 mode=1 restart_us=1236 ontime_us=12775 late=0 trial=49
+QUILL trial=49 name=t5.2020.01.06_61 steps=2217 late=0 worst_us=10226 guard=1 cut=0 dead_events=413 text=the>other>battalions>were>infected>bythe>panic>aand>also>fled~
+QUILLSAY trial=49 letters=62 mean_us=9778 worst_us=176421 text=the>other>battalions>were>infected>by>the>panic>and>also>fled~
 quilld: standby took over, checkpoint at bin 264686 restored, 1.0 ms after the crash
-QUILL recover n=51 mode=1 restart_us=963 ontime_us=13088 late=0 trial=50
-QUILL trial=50 name=t5.2020.01.08_5 steps=2445 late=0 worst_us=11340 guard=1 cut=0 dead_events=35 text=on>the>eee>of>>the>council>the>worsst>of>horrons>was>revealed~
-quilld: standby took over, checkpoint at bin 268656 restored, 0.7 ms after the crash
-QUILL recover n=52 mode=1 restart_us=666 ontime_us=1775 late=0 trial=51
-QUILL trial=51 name=t5.2020.01.08_21 steps=1494 late=0 worst_us=10954 guard=1 cut=0 dead_events=9 text=a>small>coal>fire>burned>in>the>grate~
-quilld: standby took over, checkpoint at bin 272866 restored, 0.8 ms after the crash
-QUILL recover n=53 mode=1 restart_us=752 ontime_us=2740 late=0 trial=52
-QUILL trial=52 name=t5.2020.01.08_31 steps=2684 late=0 worst_us=9963 guard=1 cut=0 dead_events=63 text=the>result>is>a>lighter>weight>fabric,>bot>one>whicch>still>shows>off>the>yann~
-quilld: standby took over, checkpoint at bin 277186 restored, 0.7 ms after the crash
-QUILL recover n=54 mode=1 restart_us=716 ontime_us=10964 late=0 trial=53
-QUILL trial=53 name=t5.2020.01.08_33 steps=1603 late=0 worst_us=10168 guard=1 cut=0 dead_events=54 text=perhaps>they>would>accept>his>olld>cunreney~
-quilld: standby took over, checkpoint at bin 280752 restored, 1.2 ms after the crash
-QUILL recover n=55 mode=1 restart_us=1226 ontime_us=3020 late=0 trial=54
-QUILL trial=54 name=t5.2020.01.08_34 steps=1932 late=0 worst_us=9971 guard=1 cut=0 dead_events=76 text=already>the>grass>was>becoming>crisp>with>frost~
-quilld: standby took over, checkpoint at bin 285044 restored, 0.9 ms after the crash
-QUILL recover n=56 mode=1 restart_us=854 ontime_us=11458 late=0 trial=55
-QUILL trial=55 name=t5.2020.01.08_39 steps=2327 late=0 worst_us=5198 guard=1 cut=0 dead_events=90 text=it>is>the>necessary>foundation>for>growth>of>small>businesses~
-quilld: standby took over, checkpoint at bin 289510 restored, 0.7 ms after the crash
-QUILL recover n=57 mode=1 restart_us=728 ontime_us=2148 late=0 trial=56
-QUILL trial=56 name=t5.2020.01.08_61 steps=2108 late=0 worst_us=4708 guard=1 cut=0 dead_events=192 text=celia>constantly>refere>to>her>mothes>drowning>accident~
-quilld: standby took over, checkpoint at bin 293774 restored, 0.6 ms after the crash
-QUILL recover n=58 mode=1 restart_us=566 ontime_us=10589 late=0 trial=57
-QUILL trial=57 name=t5.2020.01.13_22 steps=2123 late=0 worst_us=4803 guard=1 cut=0 dead_events=9 text=crany>frederick>brousht>many>very>exquisite>opal>jewwels~
+QUILL recover n=51 mode=1 restart_us=1008 ontime_us=16414 late=0 trial=50
+QUILL trial=50 name=t5.2020.01.08_5 steps=2445 late=0 worst_us=9615 guard=1 cut=0 dead_events=35 text=on>the>eee>of>>the>council>the>worsst>of>horrons>was>revealed~
+QUILLSAY trial=50 letters=62 mean_us=9847 worst_us=176421 text=on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~
+quilld: standby took over, checkpoint at bin 268656 restored, 2.1 ms after the crash
+QUILL recover n=52 mode=1 restart_us=2052 ontime_us=6118 late=0 trial=51
+QUILL trial=51 name=t5.2020.01.08_21 steps=1494 late=0 worst_us=8985 guard=1 cut=0 dead_events=9 text=a>small>coal>fire>burned>in>the>grate~
+QUILLSAY trial=51 letters=38 mean_us=9838 worst_us=176421 text=a>small>coal>fire>burned>in>the>grate~
+quilld: standby took over, checkpoint at bin 272866 restored, 0.7 ms after the crash
+QUILL recover n=53 mode=1 restart_us=721 ontime_us=2710 late=0 trial=52
+QUILL trial=52 name=t5.2020.01.08_31 steps=2684 late=0 worst_us=9496 guard=1 cut=0 dead_events=63 text=the>result>is>a>lighter>weight>fabric,>bot>one>whicch>still>shows>off>the>yann~
+QUILLSAY trial=52 letters=79 mean_us=9757 worst_us=176421 text=the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~
+quilld: standby took over, checkpoint at bin 277186 restored, 0.5 ms after the crash
+QUILL recover n=54 mode=1 restart_us=467 ontime_us=11741 late=0 trial=53
+QUILL trial=53 name=t5.2020.01.08_33 steps=1603 late=0 worst_us=8395 guard=1 cut=0 dead_events=54 text=perhaps>they>would>accept>his>olld>cunreney~
+QUILLSAY trial=53 letters=44 mean_us=9777 worst_us=176421 text=perhaps>they>would>accept>his>old>currency~
+quilld: standby took over, checkpoint at bin 280752 restored, 0.7 ms after the crash
+QUILL recover n=55 mode=1 restart_us=711 ontime_us=2120 late=0 trial=54
+QUILL trial=54 name=t5.2020.01.08_34 steps=1932 late=0 worst_us=10057 guard=1 cut=0 dead_events=76 text=already>the>grass>was>becoming>crisp>with>frost~
+QUILLSAY trial=54 letters=48 mean_us=9737 worst_us=176421 text=already>the>grass>was>becoming>crisp>with>frost~
+quilld: standby took over, checkpoint at bin 285044 restored, 0.8 ms after the crash
+QUILL recover n=56 mode=1 restart_us=806 ontime_us=13243 late=0 trial=55
+QUILL trial=55 name=t5.2020.01.08_39 steps=2327 late=0 worst_us=8774 guard=1 cut=0 dead_events=90 text=it>is>the>necessary>foundation>for>growth>of>small>businesses~
+QUILLSAY trial=55 letters=62 mean_us=10025 worst_us=176421 text=it>is>the>necessary>foundation>for>growth>of>small>businesses~
+quilld: standby took over, checkpoint at bin 289510 restored, 0.6 ms after the crash
+QUILL recover n=57 mode=1 restart_us=552 ontime_us=2097 late=0 trial=56
+QUILL trial=56 name=t5.2020.01.08_61 steps=2108 late=0 worst_us=9238 guard=1 cut=0 dead_events=192 text=celia>constantly>refere>to>her>mothes>drowning>accident~
+QUILLSAY trial=56 letters=56 mean_us=10247 worst_us=176421 text=celia>constantly>refer>to>her>mother>drowning>accident~
+quilld: standby took over, checkpoint at bin 293774 restored, 1.0 ms after the crash
+QUILL recover n=58 mode=1 restart_us=1010 ontime_us=13375 late=0 trial=57
+QUILL trial=57 name=t5.2020.01.13_22 steps=2123 late=0 worst_us=8904 guard=1 cut=0 dead_events=9 text=crany>frederick>brousht>many>very>exquisite>opal>jewwels~
+QUILLSAY trial=57 letters=57 mean_us=10424 worst_us=176421 text=crazy>frederick>brought>many>very>exquisite>opal>jewels~
 quilld: standby took over, checkpoint at bin 297486 restored, 1.9 ms after the crash
-QUILL recover n=59 mode=1 restart_us=1880 ontime_us=11899 late=0 trial=58
-QUILL trial=58 name=t5.2020.01.13_25 steps=1557 late=0 worst_us=10544 guard=1 cut=0 dead_events=5 text=sphinx>of>black>quartt,,>udge>my>vow~
-quilld: standby took over, checkpoint at bin 301272 restored, 1.0 ms after the crash
-QUILL recover n=60 mode=1 restart_us=956 ontime_us=12158 late=0 trial=59
-QUILL trial=59 name=t5.2020.01.13_121 steps=2197 late=0 worst_us=10069 guard=1 cut=0 dead_events=49 text=residents>were>warned>to>rrepare>flood>defences~
-quilld: standby took over, checkpoint at bin 305858 restored, 0.4 ms after the crash
-QUILL recover n=61 mode=1 restart_us=447 ontime_us=11614 late=0 trial=60
-QUILL trial=60 name=t5.2020.01.15_22 steps=2357 late=0 worst_us=9823 guard=1 cut=0 dead_events=18 text=imagine>a>star>with>a>mass>ten>times>that>of>the>son~
-quilld: standby took over, checkpoint at bin 309932 restored, 0.5 ms after the crash
-QUILL recover n=62 mode=1 restart_us=527 ontime_us=14875 late=0 trial=61
-QUILL trial=61 name=t5.2020.01.15_25 steps=1685 late=0 worst_us=10540 guard=1 cut=0 dead_events=24 text=the>alder>boys>an>not>deeterred,,>however~
-quilld: standby took over, checkpoint at bin 313166 restored, 0.9 ms after the crash
-QUILL recover n=63 mode=1 restart_us=871 ontime_us=12540 late=0 trial=62
-QUILL trial=62 name=t5.2020.01.15_121 steps=1517 late=0 worst_us=9365 guard=1 cut=0 dead_events=46 text=you>hever>used>to>swear,>you>know~
+QUILL recover n=59 mode=1 restart_us=1889 ontime_us=10905 late=0 trial=58
+QUILL trial=58 name=t5.2020.01.13_25 steps=1557 late=0 worst_us=8372 guard=1 cut=0 dead_events=5 text=sphinx>of>black>quartt,,>udge>my>vow~
+QUILLSAY trial=58 letters=37 mean_us=10411 worst_us=176421 text=sphinx>of>black>quartz,>,judge>my>vow~
+quilld: standby took over, checkpoint at bin 301272 restored, 1.1 ms after the crash
+QUILL recover n=60 mode=1 restart_us=1129 ontime_us=11383 late=0 trial=59
+QUILL trial=59 name=t5.2020.01.13_121 steps=2197 late=0 worst_us=4590 guard=1 cut=0 dead_events=49 text=residents>were>warned>to>rrepare>flood>defences~
+QUILLSAY trial=59 letters=48 mean_us=10419 worst_us=176421 text=residents>were>warned>to>prepare>flood>defences~
+quilld: standby took over, checkpoint at bin 305858 restored, 0.9 ms after the crash
+QUILL recover n=61 mode=1 restart_us=914 ontime_us=11860 late=0 trial=60
+QUILL trial=60 name=t5.2020.01.15_22 steps=2357 late=0 worst_us=7480 guard=1 cut=0 dead_events=18 text=imagine>a>star>with>a>mass>ten>times>that>of>the>son~
+QUILLSAY trial=60 letters=53 mean_us=10328 worst_us=176421 text=imagine>a>star>with>a>mass>ten>times>that>of>the>son~
+quilld: standby took over, checkpoint at bin 309932 restored, 0.7 ms after the crash
+QUILL recover n=62 mode=1 restart_us=664 ontime_us=15980 late=0 trial=61
+QUILL trial=61 name=t5.2020.01.15_25 steps=1685 late=0 worst_us=8502 guard=1 cut=0 dead_events=24 text=the>alder>boys>an>not>deeterred,,>however~
+QUILLSAY trial=61 letters=42 mean_us=10433 worst_us=176421 text=the>elder>boys>an>not>deterred,>however~
+quilld: standby took over, checkpoint at bin 313166 restored, 0.6 ms after the crash
+QUILL recover n=63 mode=1 restart_us=589 ontime_us=13513 late=0 trial=62
+QUILL trial=62 name=t5.2020.01.15_121 steps=1517 late=0 worst_us=8739 guard=1 cut=0 dead_events=46 text=you>hever>used>to>swear,>you>know~
+QUILLSAY trial=62 letters=34 mean_us=10374 worst_us=176421 text=you>never>used>to>swear,>you>know~
 kill %1 %2; quillctl show; echo BENCH''END
-{"seq":314828,"seq0":314775,"trial":0,"name":"t5.2019.05.08_2","writing":1,"text":"","truth":"you want me to sing?","steps":27,"late":0,"worst_us":6723,"mean_us":2041,"deadline_us":20000,"worst_lag_us":552,"late_decode_only":0,"guard":1,"cut":0,"dead":0,"dead_events":0,"trial_late":0,"trial_steps":27,"trial_worst_us":6723,"hist":[5,3,2,7,3,0,2,3,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dead_ch":[],"policy":"FIFO","prio":50,"restarts":63,"restart_us":871,"ontime_us":12540,"recover_late":0,"recovering":0,"fault_mode":1,"done":[{"trial":62,"text":"you hever used to swear, you know.","truth":"you never used to swear, you know.","steps":1517,"late":0,"worst_us":9365,"cut":0,"dead_events":46},{"trial":61,"text":"the alder boys an not deeterred,, however.","truth":"the elder boys are not deterred, however.","steps":1685,"late":0,"worst_us":10540,"cut":0,"dead_events":24},{"trial":60,"text":"imagine a star with a mass ten times that of the son.","truth":"imagine a star with a mass ten times that of the sun.","steps":2357,"late":0,"worst_us":9823,"cut":0,"dead_events":18},{"trial":59,"text":"residents were warned to rrepare flood defences.","truth":"residents were warned to prepare flood defences.","steps":2197,"late":0,"worst_us":10069,"cut":0,"dead_events":49},{"trial":58,"text":"sphinx of black quartt,, udge my vow.","truth":"sphinx of black quartz, judge my vow.","steps":1557,"late":0,"worst_us":10544,"cut":0,"dead_events":5},{"trial":57,"text":"crany frederick brousht many very exquisite opal jewwels.","truth":"crazy frederick bought many very exquisite opal jewels.","steps":2123,"late":0,"worst_us":4803,"cut":0,"dead_events":9},{"trial":56,"text":"celia constantly refere to her mothes drowning accident.","truth":"celia constantly refers to her mother's drowning accident.","steps":2108,"late":0,"worst_us":4708,"cut":0,"dead_events":192},{"trial":55,"text":"it is the necessary foundation for growth of small businesses.","truth":"it is the necessary foundation for growth of small businesses.","steps":2327,"late":0,"worst_us":5198,"cut":0,"dead_events":90},{"trial":54,"text":"already the grass was becoming crisp with frost.","truth":"already the grass was becoming crisp with frost.","steps":1932,"late":0,"worst_us":9971,"cut":0,"dead_events":76},{"trial":53,"text":"perhaps they would accept his olld cunreney.","truth":"perhaps they would accept his old currency.","steps":1603,"late":0,"worst_us":10168,"cut":0,"dead_events":54},{"trial":52,"text":"the result is a lighter weight fabric, bot one whicch still shows off the yann.","truth":"the result is a lighter weight fabric, but one which still shows off the yarn.","steps":2684,"late":0,"worst_us":9963,"cut":0,"dead_events":63},{"trial":51,"text":"a small coal fire burned in the grate.","truth":"a small coal fire burned in the grate.","steps":1494,"late":0,"worst_us":10954,"cut":0,"dead_events":9}]}
+{"seq":314824,"seq0":314775,"trial":0,"name":"t5.2019.05.08_2","writing":1,"text":"","truth":"you want me to sing?","steps":25,"late":0,"worst_us":5446,"mean_us":1759,"deadline_us":20000,"worst_lag_us":461,"late_decode_only":0,"guard":1,"cut":0,"dead":0,"dead_events":0,"trial_late":0,"trial_steps":25,"trial_worst_us":5446,"hist":[8,0,3,1,7,5,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dead_ch":[],"policy":"FIFO","prio":50,"restarts":63,"restart_us":589,"ontime_us":13513,"recover_late":0,"recovering":0,"fault_mode":1,"done":[{"trial":62,"text":"you hever used to swear, you know.","truth":"you never used to swear, you know.","steps":1517,"late":0,"worst_us":8739,"cut":0,"dead_events":46},{"trial":61,"text":"the alder boys an not deeterred,, however.","truth":"the elder boys are not deterred, however.","steps":1685,"late":0,"worst_us":8502,"cut":0,"dead_events":24},{"trial":60,"text":"imagine a star with a mass ten times that of the son.","truth":"imagine a star with a mass ten times that of the sun.","steps":2357,"late":0,"worst_us":7480,"cut":0,"dead_events":18},{"trial":59,"text":"residents were warned to rrepare flood defences.","truth":"residents were warned to prepare flood defences.","steps":2197,"late":0,"worst_us":4590,"cut":0,"dead_events":49},{"trial":58,"text":"sphinx of black quartt,, udge my vow.","truth":"sphinx of black quartz, judge my vow.","steps":1557,"late":0,"worst_us":8372,"cut":0,"dead_events":5},{"trial":57,"text":"crany frederick brousht many very exquisite opal jewwels.","truth":"crazy frederick bought many very exquisite opal jewels.","steps":2123,"late":0,"worst_us":8904,"cut":0,"dead_events":9},{"trial":56,"text":"celia constantly refere to her mothes drowning accident.","truth":"celia constantly refers to her mother's drowning accident.","steps":2108,"late":0,"worst_us":9238,"cut":0,"dead_events":192},{"trial":55,"text":"it is the necessary foundation for growth of small businesses.","truth":"it is the necessary foundation for growth of small businesses.","steps":2327,"late":0,"worst_us":8774,"cut":0,"dead_events":90},{"trial":54,"text":"already the grass was becoming crisp with frost.","truth":"already the grass was becoming crisp with frost.","steps":1932,"late":0,"worst_us":10057,"cut":0,"dead_events":76},{"trial":53,"text":"perhaps they would accept his olld cunreney.","truth":"perhaps they would accept his old currency.","steps":1603,"late":0,"worst_us":8395,"cut":0,"dead_events":54},{"trial":52,"text":"the result is a lighter weight fabric, bot one whicch still shows off the yann.","truth":"the result is a lighter weight fabric, but one which still shows off the yarn.","steps":2684,"late":0,"worst_us":9496,"cut":0,"dead_events":63},{"trial":51,"text":"a small coal fire burned in the grate.","truth":"a small coal fire burned in the grate.","steps":1494,"late":0,"worst_us":8985,"cut":0,"dead_events":9}]}
 BENCHEND
 [2] + Terminated           hog m 
 [1] - Terminated           hog c 

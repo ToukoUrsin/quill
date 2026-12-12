@@ -24,6 +24,7 @@ slm: Component 'mqueue': Mark active
 slm: Component 'post_start': Mark active
 slm: Component 'quill-cortexd': Mark active
 slm: Component 'quill-quilld': Mark active
+slm: Component 'quill-say': Mark active
 slm: Component 'quill-net': Mark active
 slm: [START] Component 'slog2'
 slm: [WAITFOR] Component 'slog2'
@@ -37,81 +38,146 @@ QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
 
 To exit QEMU, type <ctrl>a x
 
-[?7hProcess count:16
-# cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
+[?7h# Process count:21
+cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
+quillsay: language model loaded (65000 words, 2281769 word pairs), at RR 10
 quilld: network loaded (10 sessions, 63 sentences), guard on, decoding at FIFO 50
 quillnet: open("/dev/cortex") = -1, errno 1 (Operation not permitted)
 echo idle
 idle
 # quillctl goto 0; echo BENCH''START
 BENCHSTART
-# QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=12035 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
-QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=12070 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
-QUILL trial=1 name=t5.2019.05.08_5 steps=3636 late=0 worst_us=10793 guard=1 cut=0 dead_events=87 text=have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
-QUILL trial=2 name=t5.2019.05.08_21 steps=3521 late=0 worst_us=10491 guard=1 cut=0 dead_events=28 text=the>>eep>was>thirsty>so>i>ssopped>for>gas>on>the>edge>of>toon~
-QUILL trial=3 name=t5.2019.05.08_33 steps=5049 late=0 worst_us=12699 guard=1 cut=0 dead_events=77 text=because>less>than>a>quarter>mle>frerom>where>i'm>standng>right>now>is>where>allaas>body>waas>dumped~
-QUILL trial=4 name=t5.2019.05.08_34 steps=3824 late=0 worst_us=11282 guard=1 cut=0 dead_events=53 text=there>are>moments>when>gentle>>background>singinig>brings>the>song>closeto>gospel~
-QUILL trial=5 name=t5.2019.05.08_39 steps=3948 late=0 worst_us=11066 guard=1 cut=0 dead_events=109 text=so>you>coud>literally>see>here's>what>eevery>single>person>in>the>comphny>gets>paid~
-QUILL trial=6 name=t5.2019.05.08_54 steps=3431 late=0 worst_us=11106 guard=1 cut=0 dead_events=96 text=i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
-QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=0 worst_us=11594 guard=1 cut=0 dead_events=18 text=what>rent>do>you>pay>for>your>housing?
-QUILL trial=8 name=t5.2019.05.08_91 steps=4281 late=0 worst_us=10363 guard=1 cut=0 dead_events=48 text=phainlyy>there>is>a>clear>andpresent>heed>to>secure>nformation>in>the>pullic>and>ppivate>sectors~
-QUILL trial=9 name=t5.2019.05.08_98 steps=3008 late=0 worst_us=10388 guard=1 cut=0 dead_events=52 text=i>ihouaht>i>could>ffi>it>but>got>trapped>by>my>ego>and>refusal>to>fail~
-QUILL trial=10 name=t5.2019.11.25_5 steps=3188 late=0 worst_us=10719 guard=1 cut=0 dead_events=26 text=then>it>wobbled>under>her>weiight>and>tilted>forwards~
-QUILL trial=11 name=t5.2019.11.25_21 steps=2172 late=0 worst_us=6133 guard=1 cut=0 dead_events=15 text=nd>hyhyrother's>in>hong>kong>all>that>week~
-QUILL trial=12 name=t5.2019.11.25_31 steps=4241 late=0 worst_us=13597 guard=1 cut=0 dead_events=46 text=then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hacled>ourselves>into>the>little>attic~
-QUILL trial=13 name=t5.2019.11.25_33 steps=2161 late=0 worst_us=8338 guard=1 cut=0 dead_events=23 text=he>didn't>like>being>tied>up>to>the>womenn
-QUILL trial=14 name=t5.2019.11.25_34 steps=930 late=0 worst_us=8804 guard=1 cut=0 dead_events=6 text=xou>can>rent>money~
-QUILL trial=15 name=t5.2019.11.25_39 steps=3235 late=0 worst_us=7094 guard=1 cut=0 dead_events=26 text=the>only>peace>that>you'll>ffnd>here>lies>in>a>kind>of>pagan>solltude~
-QUILL trial=16 name=t5.2019.11.25_61 steps=4496 late=0 worst_us=10419 guard=1 cut=0 dead_events=90 text=his>pot>was>in>hhs>hand>stilll>iffroeceded>lm>like>the>torch>of>jjstice~
-QUILL trial=17 name=t5.2019.12.09_5 steps=1831 late=0 worst_us=12654 guard=1 cut=0 dead_events=17 text=mai,be>get>your>horses>to>swim>across~
-QUILL trial=18 name=t5.2019.12.09_21 steps=1778 late=0 worst_us=10821 guard=1 cut=0 dead_events=7 text=i>thought>they>were>staying>the>nightw
-QUILL trial=19 name=t5.2019.12.09_31 steps=2188 late=0 worst_us=10887 guard=1 cut=0 dead_events=23 text=tt>seemed>a>poor>thing>to>have>descended>to~
-QUILL trial=20 name=t5.2019.12.09_33 steps=2865 late=0 worst_us=11441 guard=1 cut=0 dead_events=29 text=lhis>sudden>tolk>of>alipis>made>the>whoole>thing>sound>serious~
-QUILL trial=21 name=t5.2019.12.09_34 steps=4266 late=0 worst_us=11244 guard=1 cut=0 dead_events=48 text=is>the>policy>stiill>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?
-QUILL trial=22 name=t5.2019.12.09_39 steps=2532 late=0 worst_us=6266 guard=1 cut=0 dead_events=47 text=i>accept>that>it>preeludes>class>a>development~
-QUILL trial=23 name=t5.2019.12.09_68 steps=2472 late=0 worst_us=5979 guard=1 cut=0 dead_events=298 text=at>that>moment>she>heard>rapid>footsteps~
-QUILL trial=24 name=t5.2019.12.11_5 steps=1548 late=0 worst_us=5950 guard=1 cut=0 dead_events=14 text=pot>i>have>to>hear>the>whole>tale~
-QUILL trial=25 name=t5.2019.12.11_21 steps=2475 late=0 worst_us=5932 guard=1 cut=0 dead_events=14 text=this>fuzzy,>probabiiistic>approach>is>a>sensible>one~
-QUILL trial=26 name=t5.2019.12.11_31 steps=1631 late=0 worst_us=6196 guard=1 cut=0 dead_events=33 text=he>needed>to>develop>his>mind~
-QUILL trial=27 name=t5.2019.12.11_33 steps=2394 late=0 worst_us=5948 guard=1 cut=0 dead_events=38 text=people>here>are>also>adopting>a>healthier>diet~
-QUILL trial=28 name=t5.2019.12.11_34 steps=1785 late=0 worst_us=6034 guard=1 cut=0 dead_events=37 text=the>royal>navy>had>left>its>mark~
-QUILL trial=29 name=t5.2019.12.11_39 steps=1886 late=0 worst_us=6241 guard=1 cut=0 dead_events=41 text=a>long>shower>releyed>her>stiil>further~
-QUILL trial=30 name=t5.2019.12.11_61 steps=2350 late=0 worst_us=6052 guard=1 cut=0 dead_events=263 text=thhown>in>nuts>and>carrots>and>blend~
-QUILL trial=31 name=t5.2019.12.18_5 steps=2263 late=0 worst_us=11624 guard=1 cut=0 dead_events=22 text=he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
-QUILL trial=32 name=t5.2019.12.18_21 steps=2801 late=0 worst_us=11805 guard=1 cut=0 dead_events=39 text=the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
-QUILL trial=33 name=t5.2019.12.18_31 steps=3936 late=0 worst_us=11972 guard=1 cut=0 dead_events=102 text=why>ar>you>prepard>to>play>such>adeaperate>gamee>to>put>your>whole>future>in>jeopardy>like>this?
-QUILL trial=34 name=t5.2019.12.18_33 steps=2151 late=0 worst_us=12715 guard=1 cut=0 dead_events=66 text=you>had>round>red>cheeks,>just>like>a>wooden>doll~
-QUILL trial=35 name=t5.2019.12.18_34 steps=1933 late=0 worst_us=14397 guard=1 cut=0 dead_events=70 text=i>have>sever>apples,>seven>oranges>and>seven>banaras~
-QUILL trial=36 name=t5.2019.12.18_39 steps=2387 late=0 worst_us=13029 guard=1 cut=0 dead_events=95 text=grumpy>wizards>make>a>toxic>brew>for>the>jovial>qqeen~
-QUILL trial=37 name=t5.2019.12.18_61 steps=3639 late=0 worst_us=11461 guard=1 cut=0 dead_events=506 text=he>reckons>his>success>on>the>fielddepends>on>learning>the>lingo~
-QUILL trial=38 name=t5.2019.12.20_5 steps=1466 late=0 worst_us=6034 guard=1 cut=0 dead_events=26 text=i'm>not>toough>enough>to>toe>the>line~
-QUILL trial=39 name=t5.2019.12.20_21 steps=2212 late=0 worst_us=6546 guard=1 cut=0 dead_events=15 text=q>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~
-QUILL trial=40 name=t5.2019.12.20_31 steps=2650 late=0 worst_us=6294 guard=1 cut=0 dead_events=44 text=these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~
-QUILL trial=41 name=t5.2019.12.20_33 steps=2332 late=0 worst_us=6249 guard=1 cut=0 dead_events=35 text=the>way>he>said>it>made>the>name>sound>like>orchids>and>herey~
-QUILL trial=42 name=t5.2019.12.20_34 steps=1698 late=0 worst_us=6049 guard=1 cut=0 dead_events=32 text=pack>my>box>with>five>dozen>liquor>jugs~
-QUILL trial=43 name=t5.2019.12.20_39 steps=2642 late=0 worst_us=6130 guard=1 cut=0 dead_events=67 text=state>officials>are>always>under>threat,>always>being>lidnapped~
-QUILL trial=44 name=t5.2019.12.20_61 steps=1407 late=0 worst_us=8290 guard=1 cut=0 dead_events=88 text=that's>whenn>i>threw>up>on>the>carpet~
-QUILL trial=45 name=t5.2020.01.06_5 steps=1386 late=0 worst_us=11722 guard=1 cut=0 dead_events=14 text=they>breathe>air>and>they>canrof>swim~
-QUILL trial=46 name=t5.2020.01.06_21 steps=3196 late=0 worst_us=13537 guard=1 cut=0 dead_events=31 text=from>the>terroce,>a>proad>flight>of>eentral>steps>led>dowwn>to>lawns>and>formal>flowerbeds~
-QUILL trial=47 name=t5.2020.01.06_31 steps=1871 late=0 worst_us=14314 guard=1 cut=0 dead_events=41 text=the>corpses>lay>uncovered>in>the>oper>on>plastic>sheeets~
-QUILL trial=48 name=t5.2020.01.06_39 steps=909 late=0 worst_us=10694 guard=1 cut=0 dead_events=43 text=hame>on>us>for>not>caring~
-QUILL trial=49 name=t5.2020.01.06_61 steps=2217 late=0 worst_us=11975 guard=1 cut=0 dead_events=413 text=the>other>battalions>were>infected>bythe>panic>aand>also>fled~
-QUILL trial=50 name=t5.2020.01.08_5 steps=2445 late=0 worst_us=15037 guard=1 cut=0 dead_events=35 text=on>the>eee>of>>the>council>the>worsst>of>horrons>was>revealed~
-QUILL trial=51 name=t5.2020.01.08_21 steps=1494 late=0 worst_us=10008 guard=1 cut=0 dead_events=9 text=a>small>coal>fire>burned>in>the>grate~
-QUILL trial=52 name=t5.2020.01.08_31 steps=2684 late=0 worst_us=11960 guard=1 cut=0 dead_events=63 text=the>result>is>a>lighter>weight>fabric,>bot>one>whicch>still>shows>off>the>yann~
-QUILL trial=53 name=t5.2020.01.08_33 steps=1603 late=0 worst_us=11208 guard=1 cut=0 dead_events=54 text=perhaps>they>would>accept>his>olld>cunreney~
-QUILL trial=54 name=t5.2020.01.08_34 steps=1932 late=0 worst_us=12682 guard=1 cut=0 dead_events=76 text=already>the>grass>was>becoming>crisp>with>frost~
-QUILL trial=55 name=t5.2020.01.08_39 steps=2327 late=0 worst_us=6301 guard=1 cut=0 dead_events=90 text=it>is>the>necessary>foundation>for>growth>of>small>businesses~
-QUILL trial=56 name=t5.2020.01.08_61 steps=2108 late=0 worst_us=6332 guard=1 cut=0 dead_events=192 text=celia>constantly>refere>to>her>mothes>drowning>accident~
-QUILL trial=57 name=t5.2020.01.13_22 steps=2123 late=0 worst_us=6002 guard=1 cut=0 dead_events=9 text=crany>frederick>brousht>many>very>exquisite>opal>jewwels~
-QUILL trial=58 name=t5.2020.01.13_25 steps=1557 late=0 worst_us=14275 guard=1 cut=0 dead_events=5 text=sphinx>of>black>quartt,,>udge>my>vow~
-QUILL trial=59 name=t5.2020.01.13_121 steps=2197 late=0 worst_us=11986 guard=1 cut=0 dead_events=49 text=residents>were>warned>to>rrepare>flood>defences~
-QUILL trial=60 name=t5.2020.01.15_22 steps=2357 late=0 worst_us=15020 guard=1 cut=0 dead_events=18 text=imagine>a>star>with>a>mass>ten>times>that>of>the>son~
-QUILL trial=61 name=t5.2020.01.15_25 steps=1685 late=0 worst_us=12889 guard=1 cut=0 dead_events=24 text=the>alder>boys>an>not>deeterred,,>however~
-QUILL trial=62 name=t5.2020.01.15_121 steps=1517 late=0 worst_us=12807 guard=1 cut=0 dead_events=46 text=you>hever>used>to>swear,>you>know~
+# QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=12374 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
+QUILLSAY trial=0 letters=20 mean_us=2746 worst_us=11096 text=you>want>me>to>sing?
+QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=12264 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
+QUILLSAY trial=0 letters=20 mean_us=2464 worst_us=13138 text=you>want>me>to>sing?
+QUILL trial=1 name=t5.2019.05.08_5 steps=3636 late=0 worst_us=13719 guard=1 cut=0 dead_events=87 text=have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
+QUILLSAY trial=1 letters=64 mean_us=2392 worst_us=13138 text=have>you>ever>seen>a>large>cat>food>itself>into>a>tiny>shoe>box?
+QUILL trial=2 name=t5.2019.05.08_21 steps=3521 late=0 worst_us=11635 guard=1 cut=0 dead_events=28 text=the>>eep>was>thirsty>so>i>ssopped>for>gas>on>the>edge>of>toon~
+QUILLSAY trial=2 letters=62 mean_us=2344 worst_us=22692 text=the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~
+QUILL trial=3 name=t5.2019.05.08_33 steps=5049 late=0 worst_us=16789 guard=1 cut=0 dead_events=77 text=because>less>than>a>quarter>mle>frerom>where>i'm>standng>right>now>is>where>allaas>body>waas>dumped~
+QUILLSAY trial=3 letters=100 mean_us=2631 worst_us=22692 text=because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>where>all>a's>body>was>dumped~
+QUILL trial=4 name=t5.2019.05.08_34 steps=3824 late=0 worst_us=12260 guard=1 cut=0 dead_events=53 text=there>are>moments>when>gentle>>background>singinig>brings>the>song>closeto>gospel~
+QUILLSAY trial=4 letters=82 mean_us=3207 worst_us=41651 text=there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~
+QUILL trial=5 name=t5.2019.05.08_39 steps=3948 late=0 worst_us=11610 guard=1 cut=0 dead_events=109 text=so>you>coud>literally>see>here's>what>eevery>single>person>in>the>comphny>gets>paid~
+QUILLSAY trial=5 letters=84 mean_us=3203 worst_us=41651 text=so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~
+QUILL trial=6 name=t5.2019.05.08_54 steps=3431 late=0 worst_us=11021 guard=1 cut=0 dead_events=96 text=i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
+QUILLSAY trial=6 letters=75 mean_us=3003 worst_us=41651 text=i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
+QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=0 worst_us=14070 guard=1 cut=0 dead_events=18 text=what>rent>do>you>pay>for>your>housing?
+QUILLSAY trial=7 letters=38 mean_us=3019 worst_us=41651 text=what>rent>do>you>pay>for>your>housing?
+QUILL trial=8 name=t5.2019.05.08_91 steps=4281 late=0 worst_us=12666 guard=1 cut=0 dead_events=48 text=phainlyy>there>is>a>clear>andpresent>heed>to>secure>nformation>in>the>pullic>and>ppivate>sectors~
+QUILLSAY trial=8 letters=97 mean_us=3343 worst_us=41651 text=plainly,>there>is>a>clear>and>present>need>to>secure>formation>in>the>public>and>private>sectors~
+QUILL trial=9 name=t5.2019.05.08_98 steps=3008 late=0 worst_us=11138 guard=1 cut=0 dead_events=52 text=i>ihouaht>i>could>ffi>it>but>got>trapped>by>my>ego>and>refusal>to>fail~
+QUILLSAY trial=9 letters=71 mean_us=3219 worst_us=41651 text=i>thought>i>could>far>it>but>got>trapped>by>my>ego>and>refusal>to>fail~
+QUILL trial=10 name=t5.2019.11.25_5 steps=3188 late=0 worst_us=8453 guard=1 cut=0 dead_events=26 text=then>it>wobbled>under>her>weiight>and>tilted>forwards~
+QUILLSAY trial=10 letters=54 mean_us=3233 worst_us=41651 text=then>it>wobble>under>her>weight>and>tilted>forwards~
+QUILL trial=11 name=t5.2019.11.25_21 steps=2172 late=0 worst_us=7633 guard=1 cut=0 dead_events=15 text=nd>hyhyrother's>in>hong>kong>all>that>week~
+QUILLSAY trial=11 letters=43 mean_us=3300 worst_us=41651 text=nd>hyhyrother's>in>hong>kong>all>that>week~
+QUILL trial=12 name=t5.2019.11.25_31 steps=4241 late=0 worst_us=11543 guard=1 cut=0 dead_events=46 text=then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hacled>ourselves>into>the>little>attic~
+QUILLSAY trial=12 letters=98 mean_us=3244 worst_us=41651 text=then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~
+QUILL trial=13 name=t5.2019.11.25_33 steps=2161 late=0 worst_us=13281 guard=1 cut=0 dead_events=23 text=he>didn't>like>being>tied>up>to>the>womenn
+QUILLSAY trial=13 letters=42 mean_us=3200 worst_us=41651 text=he>didn't>like>being>tied>up>to>the>women~
+QUILL trial=14 name=t5.2019.11.25_34 steps=930 late=0 worst_us=7352 guard=1 cut=0 dead_events=6 text=xou>can>rent>money~
+QUILLSAY trial=14 letters=19 mean_us=3167 worst_us=41651 text=you>can>rent>money~
+QUILL trial=15 name=t5.2019.11.25_39 steps=3235 late=0 worst_us=9255 guard=1 cut=0 dead_events=26 text=the>only>peace>that>you'll>ffnd>here>lies>in>a>kind>of>pagan>solltude~
+QUILLSAY trial=15 letters=70 mean_us=3102 worst_us=41651 text=the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~
+QUILL trial=16 name=t5.2019.11.25_61 steps=4496 late=0 worst_us=13721 guard=1 cut=0 dead_events=90 text=his>pot>was>in>hhs>hand>stilll>iffroeceded>lm>like>the>torch>of>jjstice~
+QUILLSAY trial=16 letters=72 mean_us=3216 worst_us=48648 text=his>pot>was>in>his>hand>still,>if>receded>lm>like>the>torch>of>justice~
+QUILL trial=17 name=t5.2019.12.09_5 steps=1831 late=0 worst_us=14615 guard=1 cut=0 dead_events=17 text=mai,be>get>your>horses>to>swim>across~
+QUILLSAY trial=17 letters=38 mean_us=3251 worst_us=48648 text=mai,be>get>your>horses>to>swim>across~
+QUILL trial=18 name=t5.2019.12.09_21 steps=1778 late=0 worst_us=12804 guard=1 cut=0 dead_events=7 text=i>thought>they>were>staying>the>nightw
+QUILLSAY trial=18 letters=38 mean_us=3287 worst_us=48648 text=i>thought>they>were>staying>the>night~
+QUILL trial=19 name=t5.2019.12.09_31 steps=2188 late=0 worst_us=12511 guard=1 cut=0 dead_events=23 text=tt>seemed>a>poor>thing>to>have>descended>to~
+QUILLSAY trial=19 letters=44 mean_us=3337 worst_us=48648 text=it>seemed>a>poor>thing>to>have>descended>to~
+QUILL trial=20 name=t5.2019.12.09_33 steps=2865 late=0 worst_us=14360 guard=1 cut=0 dead_events=29 text=lhis>sudden>tolk>of>alipis>made>the>whoole>thing>sound>serious~
+QUILLSAY trial=20 letters=63 mean_us=3364 worst_us=48648 text=this>sudden>talk>of>alibi>made>the>whole>thing>sound>serious~
+QUILL trial=21 name=t5.2019.12.09_34 steps=4266 late=0 worst_us=11775 guard=1 cut=0 dead_events=48 text=is>the>policy>stiill>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?
+QUILLSAY trial=21 letters=95 mean_us=3303 worst_us=48648 text=is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?
+QUILL trial=22 name=t5.2019.12.09_39 steps=2532 late=0 worst_us=11372 guard=1 cut=0 dead_events=47 text=i>accept>that>it>preeludes>class>a>development~
+QUILLSAY trial=22 letters=47 mean_us=3499 worst_us=58028 text=i>accept>that>it>precludes>class>a>development~
+QUILL trial=23 name=t5.2019.12.09_68 steps=2472 late=0 worst_us=13021 guard=1 cut=0 dead_events=298 text=at>that>moment>she>heard>rapid>footsteps~
+QUILLSAY trial=23 letters=41 mean_us=3557 worst_us=58062 text=at>that>moment>she>heard>rapid>footsteps~
+QUILL trial=24 name=t5.2019.12.11_5 steps=1548 late=0 worst_us=12381 guard=1 cut=0 dead_events=14 text=pot>i>have>to>hear>the>whole>tale~
+QUILLSAY trial=24 letters=34 mean_us=3521 worst_us=58062 text=but>i>have>to>hear>the>whole>tale~
+QUILL trial=25 name=t5.2019.12.11_21 steps=2475 late=0 worst_us=15805 guard=1 cut=0 dead_events=14 text=this>fuzzy,>probabiiistic>approach>is>a>sensible>one~
+QUILLSAY trial=25 letters=53 mean_us=3780 worst_us=69419 text=this>fuzzy,>probabilistic>approach>is>a>sensible>one~
+QUILL trial=26 name=t5.2019.12.11_31 steps=1631 late=0 worst_us=13702 guard=1 cut=0 dead_events=33 text=he>needed>to>develop>his>mind~
+QUILLSAY trial=26 letters=30 mean_us=3770 worst_us=69419 text=he>needed>to>develop>his>mind~
+QUILL trial=27 name=t5.2019.12.11_33 steps=2394 late=0 worst_us=15797 guard=1 cut=0 dead_events=38 text=people>here>are>also>adopting>a>healthier>diet~
+QUILLSAY trial=27 letters=47 mean_us=3822 worst_us=69419 text=people>here>are>also>adopting>a>healthier>diet~
+QUILL trial=28 name=t5.2019.12.11_34 steps=1785 late=0 worst_us=11395 guard=1 cut=0 dead_events=37 text=the>royal>navy>had>left>its>mark~
+QUILLSAY trial=28 letters=33 mean_us=3779 worst_us=69419 text=the>royal>navy>had>left>its>mark~
+QUILL trial=29 name=t5.2019.12.11_39 steps=1886 late=0 worst_us=13697 guard=1 cut=0 dead_events=41 text=a>long>shower>releyed>her>stiil>further~
+QUILLSAY trial=29 letters=40 mean_us=3989 worst_us=74906 text=a>long>shower>relayed>her>still>further~
+QUILL trial=30 name=t5.2019.12.11_61 steps=2350 late=0 worst_us=10551 guard=1 cut=0 dead_events=263 text=thhown>in>nuts>and>carrots>and>blend~
+QUILLSAY trial=30 letters=37 mean_us=3966 worst_us=74906 text=thrown>in>nuts>and>carrots>and>blend~
+QUILL trial=31 name=t5.2019.12.18_5 steps=2263 late=0 worst_us=10984 guard=1 cut=0 dead_events=22 text=he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
+QUILLSAY trial=31 letters=55 mean_us=3910 worst_us=74906 text=he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
+QUILL trial=32 name=t5.2019.12.18_21 steps=2801 late=0 worst_us=10065 guard=1 cut=0 dead_events=39 text=the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
+QUILLSAY trial=32 letters=76 mean_us=3904 worst_us=74906 text=the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
+QUILL trial=33 name=t5.2019.12.18_31 steps=3936 late=0 worst_us=7629 guard=1 cut=0 dead_events=102 text=why>ar>you>prepard>to>play>such>adeaperate>gamee>to>put>your>whole>future>in>jeopardy>like>this?
+QUILLSAY trial=33 letters=96 mean_us=3854 worst_us=74906 text=why>ar>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?
+QUILL trial=34 name=t5.2019.12.18_33 steps=2151 late=0 worst_us=12661 guard=1 cut=0 dead_events=66 text=you>had>round>red>cheeks,>just>like>a>wooden>doll~
+QUILLSAY trial=34 letters=50 mean_us=3827 worst_us=74906 text=you>had>round>red>cheeks,>just>like>a>wooden>doll~
+QUILL trial=35 name=t5.2019.12.18_34 steps=1933 late=0 worst_us=12252 guard=1 cut=0 dead_events=70 text=i>have>sever>apples,>seven>oranges>and>seven>banaras~
+QUILLSAY trial=35 letters=53 mean_us=3823 worst_us=74906 text=i>have>sever>apples,>seven>oranges>and>seven>bananas~
+QUILL trial=36 name=t5.2019.12.18_39 steps=2387 late=0 worst_us=10601 guard=1 cut=0 dead_events=95 text=grumpy>wizards>make>a>toxic>brew>for>the>jovial>qqeen~
+QUILLSAY trial=36 letters=54 mean_us=3798 worst_us=74906 text=grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~
+QUILL trial=37 name=t5.2019.12.18_61 steps=3639 late=0 worst_us=11696 guard=1 cut=0 dead_events=506 text=he>reckons>his>success>on>the>fielddepends>on>learning>the>lingo~
+QUILLSAY trial=37 letters=65 mean_us=3901 worst_us=74906 text=he>reckon>his>success>on>the>field>depends>on>learning>the>ling~
+QUILL trial=38 name=t5.2019.12.20_5 steps=1466 late=0 worst_us=12936 guard=1 cut=0 dead_events=26 text=i'm>not>toough>enough>to>toe>the>line~
+QUILLSAY trial=38 letters=38 mean_us=3875 worst_us=74906 text=i'm>not>tough>enough>to>toe>the>line~
+QUILL trial=39 name=t5.2019.12.20_21 steps=2212 late=0 worst_us=11991 guard=1 cut=0 dead_events=15 text=q>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~
+QUILLSAY trial=39 letters=62 mean_us=3833 worst_us=74906 text=a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~
+QUILL trial=40 name=t5.2019.12.20_31 steps=2650 late=0 worst_us=12248 guard=1 cut=0 dead_events=44 text=these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~
+QUILLSAY trial=40 letters=73 mean_us=3836 worst_us=74906 text=these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~
+QUILL trial=41 name=t5.2019.12.20_33 steps=2332 late=0 worst_us=12305 guard=1 cut=0 dead_events=35 text=the>way>he>said>it>made>the>name>sound>like>orchids>and>herey~
+QUILLSAY trial=41 letters=62 mean_us=3811 worst_us=74906 text=the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~
+QUILL trial=42 name=t5.2019.12.20_34 steps=1698 late=0 worst_us=11572 guard=1 cut=0 dead_events=32 text=pack>my>box>with>five>dozen>liquor>jugs~
+QUILLSAY trial=42 letters=40 mean_us=3792 worst_us=74906 text=pack>my>box>with>five>dozen>liquor>jugs~
+QUILL trial=43 name=t5.2019.12.20_39 steps=2642 late=0 worst_us=12540 guard=1 cut=0 dead_events=67 text=state>officials>are>always>under>threat,>always>being>lidnapped~
+QUILLSAY trial=43 letters=64 mean_us=3895 worst_us=74906 text=state>officials>are>always>under>threat,>always>being>kidnapped~
+QUILL trial=44 name=t5.2019.12.20_61 steps=1407 late=0 worst_us=8951 guard=1 cut=0 dead_events=88 text=that's>whenn>i>threw>up>on>the>carpet~
+QUILLSAY trial=44 letters=38 mean_us=3865 worst_us=74906 text=that's>when>i>threw>up>on>the>carpet~
+QUILL trial=45 name=t5.2020.01.06_5 steps=1386 late=0 worst_us=12069 guard=1 cut=0 dead_events=14 text=they>breathe>air>and>they>canrof>swim~
+QUILLSAY trial=45 letters=38 mean_us=3850 worst_us=74906 text=they>breathe>air>and>they>cannot>swim~
+QUILL trial=46 name=t5.2020.01.06_21 steps=3196 late=0 worst_us=8426 guard=1 cut=0 dead_events=31 text=from>the>terroce,>a>proad>flight>of>eentral>steps>led>dowwn>to>lawns>and>formal>flowerbeds~
+QUILLSAY trial=46 letters=91 mean_us=3849 worst_us=74906 text=from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flower>beds~
+QUILL trial=47 name=t5.2020.01.06_31 steps=1871 late=0 worst_us=6976 guard=1 cut=0 dead_events=41 text=the>corpses>lay>uncovered>in>the>oper>on>plastic>sheeets~
+QUILLSAY trial=47 letters=57 mean_us=3842 worst_us=74906 text=the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~
+QUILL trial=48 name=t5.2020.01.06_39 steps=909 late=0 worst_us=6715 guard=1 cut=0 dead_events=43 text=hame>on>us>for>not>caring~
+QUILLSAY trial=48 letters=26 mean_us=3821 worst_us=74906 text=shame>on>us>for>not>caring~
+QUILL trial=49 name=t5.2020.01.06_61 steps=2217 late=0 worst_us=11770 guard=1 cut=0 dead_events=413 text=the>other>battalions>were>infected>bythe>panic>aand>also>fled~
+QUILLSAY trial=49 letters=62 mean_us=3857 worst_us=74906 text=the>other>battalions>were>infected>by>the>panic>and>also>fled~
+QUILL trial=50 name=t5.2020.01.08_5 steps=2445 late=0 worst_us=17737 guard=1 cut=0 dead_events=35 text=on>the>eee>of>>the>council>the>worsst>of>horrons>was>revealed~
+QUILLSAY trial=50 letters=62 mean_us=3870 worst_us=74906 text=on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~
+QUILL trial=51 name=t5.2020.01.08_21 steps=1494 late=0 worst_us=11649 guard=1 cut=0 dead_events=9 text=a>small>coal>fire>burned>in>the>grate~
+QUILLSAY trial=51 letters=38 mean_us=3855 worst_us=74906 text=a>small>coal>fire>burned>in>the>grate~
+QUILL trial=52 name=t5.2020.01.08_31 steps=2684 late=0 worst_us=11752 guard=1 cut=0 dead_events=63 text=the>result>is>a>lighter>weight>fabric,>bot>one>whicch>still>shows>off>the>yann~
+QUILLSAY trial=52 letters=79 mean_us=3826 worst_us=74906 text=the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~
+QUILL trial=53 name=t5.2020.01.08_33 steps=1603 late=0 worst_us=11267 guard=1 cut=0 dead_events=54 text=perhaps>they>would>accept>his>olld>cunreney~
+QUILLSAY trial=53 letters=44 mean_us=3834 worst_us=74906 text=perhaps>they>would>accept>his>old>currency~
+QUILL trial=54 name=t5.2020.01.08_34 steps=1932 late=0 worst_us=12253 guard=1 cut=0 dead_events=76 text=already>the>grass>was>becoming>crisp>with>frost~
+QUILLSAY trial=54 letters=48 mean_us=3826 worst_us=74906 text=already>the>grass>was>becoming>crisp>with>frost~
+QUILL trial=55 name=t5.2020.01.08_39 steps=2327 late=0 worst_us=11158 guard=1 cut=0 dead_events=90 text=it>is>the>necessary>foundation>for>growth>of>small>businesses~
+QUILLSAY trial=55 letters=62 mean_us=3921 worst_us=74906 text=it>is>the>necessary>foundation>for>growth>of>small>businesses~
+QUILL trial=56 name=t5.2020.01.08_61 steps=2108 late=0 worst_us=14061 guard=1 cut=0 dead_events=192 text=celia>constantly>refere>to>her>mothes>drowning>accident~
+QUILLSAY trial=56 letters=56 mean_us=3998 worst_us=74906 text=celia>constantly>refer>to>her>mother>drowning>accident~
+QUILL trial=57 name=t5.2020.01.13_22 steps=2123 late=0 worst_us=12494 guard=1 cut=0 dead_events=9 text=crany>frederick>brousht>many>very>exquisite>opal>jewwels~
+QUILLSAY trial=57 letters=57 mean_us=4053 worst_us=74906 text=crazy>frederick>brought>many>very>exquisite>opal>jewels~
+QUILL trial=58 name=t5.2020.01.13_25 steps=1557 late=0 worst_us=10616 guard=1 cut=0 dead_events=5 text=sphinx>of>black>quartt,,>udge>my>vow~
+QUILLSAY trial=58 letters=37 mean_us=4052 worst_us=74906 text=sphinx>of>black>quartz,>,judge>my>vow~
+QUILL trial=59 name=t5.2020.01.13_121 steps=2197 late=0 worst_us=6729 guard=1 cut=0 dead_events=49 text=residents>were>warned>to>rrepare>flood>defences~
+QUILLSAY trial=59 letters=48 mean_us=4059 worst_us=74906 text=residents>were>warned>to>prepare>flood>defences~
+QUILL trial=60 name=t5.2020.01.15_22 steps=2357 late=0 worst_us=10066 guard=1 cut=0 dead_events=18 text=imagine>a>star>with>a>mass>ten>times>that>of>the>son~
+QUILLSAY trial=60 letters=53 mean_us=4027 worst_us=74906 text=imagine>a>star>with>a>mass>ten>times>that>of>the>son~
+QUILL trial=61 name=t5.2020.01.15_25 steps=1685 late=0 worst_us=12304 guard=1 cut=0 dead_events=24 text=the>alder>boys>an>not>deeterred,,>however~
+QUILLSAY trial=61 letters=42 mean_us=4093 worst_us=75331 text=the>elder>boys>an>not>deterred,>however~
+QUILL trial=62 name=t5.2020.01.15_121 steps=1517 late=0 worst_us=11938 guard=1 cut=0 dead_events=46 text=you>hever>used>to>swear,>you>know~
+QUILLSAY trial=62 letters=34 mean_us=4077 worst_us=75331 text=you>never>used>to>swear,>you>know~
 kill %1 %2; quillctl show; echo BENCH''END
 ksh: kill: %1: no such job
 ksh: kill: %2: no such job
-{"seq":314758,"seq0":311709,"trial":62,"name":"t5.2020.01.15_121","writing":0,"text":"you hever used to swear, you know.","truth":"you never used to swear, you know.","steps":155171,"late":0,"worst_us":15037,"mean_us":3273,"deadline_us":20000,"worst_lag_us":1903,"late_decode_only":0,"guard":1,"cut":0,"dead":0,"dead_events":4143,"trial_late":0,"trial_steps":1517,"trial_worst_us":12807,"hist":[0,520,9726,16383,27373,28979,22260,11735,9849,8078,6824,4289,2659,1806,1317,949,718,515,416,323,193,122,77,33,11,8,1,2,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dead_ch":[],"policy":"FIFO","prio":50,"restarts":0,"restart_us":0,"ontime_us":0,"recover_late":0,"recovering":0,"fault_mode":0,"done":[{"trial":62,"text":"you hever used to swear, you know.","truth":"you never used to swear, you know.","steps":1517,"late":0,"worst_us":12807,"cut":0,"dead_events":46},{"trial":61,"text":"the alder boys an not deeterred,, however.","truth":"the elder boys are not deterred, however.","steps":1685,"late":0,"worst_us":12889,"cut":0,"dead_events":24},{"trial":60,"text":"imagine a star with a mass ten times that of the son.","truth":"imagine a star with a mass ten times that of the sun.","steps":2357,"late":0,"worst_us":15020,"cut":0,"dead_events":18},{"trial":59,"text":"residents were warned to rrepare flood defences.","truth":"residents were warned to prepare flood defences.","steps":2197,"late":0,"worst_us":11986,"cut":0,"dead_events":49},{"trial":58,"text":"sphinx of black quartt,, udge my vow.","truth":"sphinx of black quartz, judge my vow.","steps":1557,"late":0,"worst_us":14275,"cut":0,"dead_events":5},{"trial":57,"text":"crany frederick brousht many very exquisite opal jewwels.","truth":"crazy frederick bought many very exquisite opal jewels.","steps":2123,"late":0,"worst_us":6002,"cut":0,"dead_events":9},{"trial":56,"text":"celia constantly refere to her mothes drowning accident.","truth":"celia constantly refers to her mother's drowning accident.","steps":2108,"late":0,"worst_us":6332,"cut":0,"dead_events":192},{"trial":55,"text":"it is the necessary foundation for growth of small businesses.","truth":"it is the necessary foundation for growth of small businesses.","steps":2327,"late":0,"worst_us":6301,"cut":0,"dead_events":90},{"trial":54,"text":"already the grass was becoming crisp with frost.","truth":"already the grass was becoming crisp with frost.","steps":1932,"late":0,"worst_us":12682,"cut":0,"dead_events":76},{"trial":53,"text":"perhaps they would accept his olld cunreney.","truth":"perhaps they would accept his old currency.","steps":1603,"late":0,"worst_us":11208,"cut":0,"dead_events":54},{"trial":52,"text":"the result is a lighter weight fabric, bot one whicch still shows off the yann.","truth":"the result is a lighter weight fabric, but one which still shows off the yarn.","steps":2684,"late":0,"worst_us":11960,"cut":0,"dead_events":63},{"trial":51,"text":"a small coal fire burned in the grate.","truth":"a small coal fire burned in the grate.","steps":1494,"late":0,"worst_us":10008,"cut":0,"dead_events":9}]}
+{"seq":314762,"seq0":311709,"trial":62,"name":"t5.2020.01.15_121","writing":0,"text":"you hever used to swear, you know.","truth":"you never used to swear, you know.","steps":155171,"late":0,"worst_us":17737,"mean_us":4349,"deadline_us":20000,"worst_lag_us":3662,"late_decode_only":0,"guard":1,"cut":0,"dead":0,"dead_events":4143,"trial_late":0,"trial_steps":1517,"trial_worst_us":11938,"hist":[0,0,116,1675,6083,16557,25713,27693,21832,15234,10505,8720,6539,4640,2834,2007,1470,1188,787,616,374,258,155,79,39,23,10,7,6,3,1,4,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dead_ch":[],"policy":"FIFO","prio":50,"restarts":0,"restart_us":0,"ontime_us":0,"recover_late":0,"recovering":0,"fault_mode":0,"done":[{"trial":62,"text":"you hever used to swear, you know.","truth":"you never used to swear, you know.","steps":1517,"late":0,"worst_us":11938,"cut":0,"dead_events":46},{"trial":61,"text":"the alder boys an not deeterred,, however.","truth":"the elder boys are not deterred, however.","steps":1685,"late":0,"worst_us":12304,"cut":0,"dead_events":24},{"trial":60,"text":"imagine a star with a mass ten times that of the son.","truth":"imagine a star with a mass ten times that of the sun.","steps":2357,"late":0,"worst_us":10066,"cut":0,"dead_events":18},{"trial":59,"text":"residents were warned to rrepare flood defences.","truth":"residents were warned to prepare flood defences.","steps":2197,"late":0,"worst_us":6729,"cut":0,"dead_events":49},{"trial":58,"text":"sphinx of black quartt,, udge my vow.","truth":"sphinx of black quartz, judge my vow.","steps":1557,"late":0,"worst_us":10616,"cut":0,"dead_events":5},{"trial":57,"text":"crany frederick brousht many very exquisite opal jewwels.","truth":"crazy frederick bought many very exquisite opal jewels.","steps":2123,"late":0,"worst_us":12494,"cut":0,"dead_events":9},{"trial":56,"text":"celia constantly refere to her mothes drowning accident.","truth":"celia constantly refers to her mother's drowning accident.","steps":2108,"late":0,"worst_us":14061,"cut":0,"dead_events":192},{"trial":55,"text":"it is the necessary foundation for growth of small businesses.","truth":"it is the necessary foundation for growth of small businesses.","steps":2327,"late":0,"worst_us":11158,"cut":0,"dead_events":90},{"trial":54,"text":"already the grass was becoming crisp with frost.","truth":"already the grass was becoming crisp with frost.","steps":1932,"late":0,"worst_us":12253,"cut":0,"dead_events":76},{"trial":53,"text":"perhaps they would accept his olld cunreney.","truth":"perhaps they would accept his old currency.","steps":1603,"late":0,"worst_us":11267,"cut":0,"dead_events":54},{"trial":52,"text":"the result is a lighter weight fabric, bot one whicch still shows off the yann.","truth":"the result is a lighter weight fabric, but one which still shows off the yarn.","steps":2684,"late":0,"worst_us":11752,"cut":0,"dead_events":63},{"trial":51,"text":"a small coal fire burned in the grate.","truth":"a small coal fire burned in the grate.","steps":1494,"late":0,"worst_us":11649,"cut":0,"dead_events":9}]}
 BENCHEND
 # 

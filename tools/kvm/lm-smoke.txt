@@ -1,0 +1,19 @@
+# The language model (quillsay, lm_t): it loads, it cannot reach the electrodes, and it corrects what the decoder writes.
+wait quilld: network loaded 300
+wait quillsay: language model loaded 120
+sleep 3
+send pidin -f an_
+sleep 2
+send on -T lm_t quillctl probe; on -T net_t cat /dev/quill-say
+sleep 2
+stream on
+send hog c & hog m &
+send quillctl goto 0; echo SMOKE''START
+wait SMOKESTART 10
+waitcount QUILLSAY trial= 6 400
+send cat /dev/quill-say; quillctl show
+sleep 2
+send kill %1 %2
+stream off
+send pidin -f an_; echo SMOKE''END
+wait SMOKEEND 30

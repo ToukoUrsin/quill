@@ -41,4 +41,11 @@ typedef struct { int32_t mode; int32_t permille; } quill_autofault_t;  /* bench:
 typedef struct { int32_t policy; int32_t prio; } quill_prio_t;   /* policy: SCHED_FIFO or SCHED_RR */
 #define DCMD_QUILL_PRIO     __DIOT(_DCMD_MISC, 0x63, quill_prio_t)
 #define DCMD_QUILL_FAULT    __DIOT(_DCMD_MISC, 0x64, int32_t)   /* 1: crash (SIGKILL) at the next bin, 2: hang there */
+/* /quill-lp: shared memory the decoder writes and the language model (quillsay) only reads: for the sentence being
+   written, the 31 log-probabilities behind each letter. n counts letters; a new sentence sets n to 0 first, then seq0. */
+#define QLP_MAX 256
+#define QLP_MAGIC 0x514c5031u
+typedef struct {
+  uint32_t magic; volatile uint32_t seq0; volatile int32_t trial, n, done; float lp[QLP_MAX][31];
+} quill_lp_t;
 #endif

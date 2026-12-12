@@ -75,6 +75,10 @@ static float in_val(qc_state *s, const uint8_t *bin, int c) {
 static int emit(qc_state *s, long e, long dcp, char *out) {
   const float *q = s->cp[dcp % (QC_OFF+3)]; int b = 0;
   for (int k = 1; k < 31; k++) if (q[k] > q[b]) b = k;
+  float *lp = s->lp[s->nemit++ % QC_LPN], z = 0;   /* log-softmax of the character logits, for the language model */
+  for (int k = 0; k < 31; k++) z += expf(q[k] - q[b]);
+  z = q[b] + logf(z);
+  for (int k = 0; k < 31; k++) lp[k] = q[k] - z;
   *out = QC_CHARS[b]; return 1;
 }
 #define NS(i) s->ns[(i) % (QC_OFF+3)]

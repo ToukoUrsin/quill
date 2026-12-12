@@ -9,6 +9,7 @@ async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error
 async function getBin(u) { const r = await fetch(u); if (!r.ok) throw new Error(u); return new Uint8Array(await r.arrayBuffer()); }
 function load(k, f) { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); }
 const clean = (s) => s.replace(/>/g, ' ').replace(/~/g, '.');
+const words = (t) => { const k = t.lastIndexOf(' '); return k < 0 ? '' : t.slice(0, k); };   // while a sentence is written: the words already finished
 const fmtInt = (n) => n.toLocaleString('en-US');
 const ms = (us) => us >= 100000 ? (us / 1e6).toFixed(1) + ' s' : (us / 1000).toFixed(1) + ' ms';
 
@@ -42,6 +43,19 @@ function renderText(text, truth) {
   }
   el.innerHTML = h + '<span class="caret"></span>';
   shownText = text;
+}
+
+let shownSaid = null;
+function renderSaid(text, truth) {
+  if (text === shownSaid) return;
+  shownSaid = text; const el = $('said');
+  if (text == null) { el.textContent = '…'; return; }
+  const bad = marks(text, truth); let h = '';
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i].replace(/[&<>]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[x]);
+    h += bad[i] ? '<span class="bad">' + c + '</span>' : c;
+  }
+  el.innerHTML = h || '…';
 }
 
 // ---------- electrode raster ----------
@@ -96,7 +110,7 @@ async function show(i, autoplay = true) {
   const s = IDX.sentences[cur];
   $('prompt').textContent = s.truth;
   $('sentLabel').innerHTML = 'Sentence ' + (cur + 1) + ' of ' + IDX.sentences.length + '<span class="day"> · ' + s.day + '</span>';
-  shownText = null; renderText('', s.truth);
+  shownText = null; renderText('', s.truth); shownSaid = undefined; renderSaid(null, s.truth);
   const [d, bits] = await Promise.all([load(run + '/' + cur, () => getJSON('runs/' + run + '/' + cur + '.json')), load('r' + cur, () => getBin('raster/' + cur + '.bin'))]);
   if (autoplay) play(d, bits, s);
 }
@@ -109,7 +123,8 @@ function play(d, bits, s) {
   const ev = d.fault_at != null ? d.fault_at : d.cut_at, skip = ev != null ? Math.max(0, ev - 300) : 0;
   const p = { t0: performance.now() - skip * 10, raf: 0 };
   playing = p;
-  let ti = 0, li = 0, lastStep = -1;
+  let ti = 0, li = 0, si = -1, lastStep = -1;
+  $('saidBox').hidden = !d.lm;
   const cutSet = d.cut_ch ? new Set(d.cut_ch) : null;
   const frame = (now) => {
     if (playing !== p) return;
@@ -119,6 +134,11 @@ function play(d, bits, s) {
     lastStep = step;
     while (ti + 1 < d.text.length && at(d.text[ti + 1]) <= bin) ti++;
     renderText(d.text.length && at(d.text[0]) <= bin ? clean(d.text[ti][1]) : '', s.truth);
+    if (d.lm) {
+      while (si + 1 < d.lm.length && d.lm[si + 1][0] <= bin) si++;
+      const done = d.lm_final && d.text.length && bin >= at(d.text[d.text.length - 1]) + 10;
+      renderSaid(done ? clean(d.lm_final) : si >= 0 ? words(clean(d.lm[si][1])) : null, s.truth);
+    }
     while (li + 1 < d.lat.length && d.lat[li + 1][0] <= bin) li++;
     const L = d.lat[li] && d.lat[li][0] <= bin ? d.lat[li] : [0, 0, 0, 0, 0];
     const steps = L[3], late = Math.min(L[2], L[3]);
@@ -159,10 +179,10 @@ function live() {
   const con = $('console');
   const echoes = [];   // a command this page typed is shown once as "# cmd"; QNX's own echo of it is not repeated
   const addLine = (l) => { const k = echoes.indexOf(l.trim()); if (k >= 0) { echoes.splice(k, 1); return; } con.textContent += l + '\n'; const lines = con.textContent.split('\n'); if (lines.length > 120) con.textContent = lines.slice(-120).join('\n'); con.scrollTop = con.scrollHeight; };
-  es.addEventListener('hello', (m) => { const h = JSON.parse(m.data); hostText(h.host); skew = Date.now() - h.now; LIVE = h.live; setLive(h.live); con.textContent = ''; for (const e of h.console || []) addLine(e.line); if (h.pidin) procs(h.pidin); if (h.snap) snap(h.snap); if (h.state) state(h.state); });
+  es.addEventListener('hello', (m) => { const h = JSON.parse(m.data); hostText(h.host); skew = Date.now() - h.now; LIVE = h.live; setLive(h.live); con.textContent = ''; for (const e of h.console || []) addLine(e.line); if (h.pidin) procs(h.pidin, h.pidinAt); if (h.snap) snap(h.snap); if (h.state) state(h.state); });
   es.addEventListener('live', (m) => { LIVE = JSON.parse(m.data).live; setLive(LIVE); });
   es.addEventListener('console', (m) => addLine(JSON.parse(m.data).line));
-  es.addEventListener('pidin', (m) => procs(JSON.parse(m.data).rows));
+  es.addEventListener('pidin', (m) => { const d = JSON.parse(m.data); procs(d.rows, d.at); });
   es.addEventListener('cmd', (m) => { const c = JSON.parse(m.data); addLine('# ' + c.cmd); echoes.push(c.cmd.trim()); if (echoes.length > 6) echoes.shift(); if (c.owner && c.owner !== ME && Date.now() - skew - c.t < 5000) ack('Another visitor sent: ' + c.cmd); });
   es.addEventListener('snap', (m) => snap(JSON.parse(m.data)));
   es.addEventListener('state', (m) => state(JSON.parse(m.data)));
@@ -185,6 +205,25 @@ function runUI() {
   $('runState').textContent = !LIVE ? 'QNX is booting.' : LS.run ? 'QNX is decoding sentence ' + (LS.run.sent + 1) + ' of 63' + (LS.run.demo ? ', with 12 electrodes cut halfway and the guard ' + LS.run.demo : '') + '. Everyone on this page shares this run, and anyone\'s button acts on it.'
     : 'QNX is paused. Any button starts a sentence.';
 }
+
+// The language model's changes to the decoder's words, as "canrof → cannot" (word-level LCS alignment).
+// While a sentence is being written, a differing run at the end is left out: one side may simply be ahead.
+function lmFixes(raw, lm, writing) {
+  const tok = (t) => (t || '').trim().split(/\s+/).filter(Boolean), key = (w) => w.toLowerCase().replace(/[^a-z']/g, '');
+  const a = tok(raw), b = tok(lm), n = a.length, m = b.length;
+  const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = key(a[i]) === key(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0, ra = [], rb = [];
+  const show = (r) => r.map((w) => w.replace(/[^A-Za-z']/g, '')).filter(Boolean).join(' ');
+  const flush = (end) => { const x = show(ra), y = show(rb); if ((x || y) && x.toLowerCase() !== y.toLowerCase() && !(end && writing)) out.push((x || '+') + ' → ' + (y || '(dropped)')); ra = []; rb = []; };
+  while (i < n || j < m) {
+    if (i < n && j < m && key(a[i]) === key(b[j])) { flush(false); i++; j++; }
+    else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) rb.push(b[j++]);
+    else ra.push(a[i++]);
+  }
+  flush(true);
+  return out;
+}
 function snap(s) {
   if (!s || s.error) { if (s && s.error) $('liveRec').textContent = 'quilld is not running: ' + s.error + ' (the standby decoder is taking over)'; return; }
   lastSnap = s;
@@ -192,7 +231,20 @@ function snap(s) {
   const last = !LS.run && s.done && s.done[0];   // between visitors: show the last finished sentence, not the one QNX paused in
   $('liveText').textContent = cl(last ? last.text : s.writing ? s.text : (s.done && s.done[0] ? s.done[0].text : '')) || '…';
   // while QNX writes, the prompt stays hidden so the page shows only what the decoder wrote; it appears when the sentence ends
-  $('liveTruth').textContent = LS.run && s.writing ? 'The sentence T5 was asked to write appears here when QNX finishes it.' : (last ? 'Last sentence decoded. ' : '') + 'Prompt: ' + cl(last ? last.truth : s.writing ? s.truth : (s.done && s.done[0] ? s.done[0].truth : ''));
+  $('liveTruth').textContent = LS.run && s.writing ? 'The sentence T5 was asked to write appears here when QNX finishes it.' + (s.done && s.done[0] ? ' Last one finished: "' + cl(s.done[0].truth) + '"' : '') : (last ? 'Last sentence decoded. ' : '') + 'Prompt: ' + cl(last ? last.truth : s.writing ? s.truth : (s.done && s.done[0] ? s.done[0].truth : ''));
+  // the language model (quillsay) is shown by what it changed, not as a second copy of the sentence
+  const L = s.lm; let said = null, rawNow = '', live = false;
+  if (L && L.done) {
+    const want = last ? last.trial : s.writing ? s.trial : (s.done && s.done[0] ? s.done[0].trial : -1);
+    if (!last && s.writing && L.trial === s.trial) { said = words(cl(L.text)); rawNow = words(cl(s.text)); live = true; }
+    else { const f = L.done.find((x) => x.trial === want); if (f) { said = cl(f.text); rawNow = cl(last ? last.text : s.done && s.done[0] && s.done[0].trial === want ? s.done[0].text : s.text); } }
+  }
+  let saidTxt = '';
+  if (said != null && (said || !live)) {
+    const fx = lmFixes(rawNow, said, live);
+    saidTxt = 'Language model: ' + (fx.length ? fx.join('  ·  ') : live ? 'no word changed so far' : 'no word changed');
+  }
+  $('liveSaid').textContent = L ? saidTxt : '';
   const tl = last ? last.late : s.trial_late != null ? s.trial_late : s.late, tw = last ? last.worst_us : s.trial_worst_us != null ? s.trial_worst_us : s.worst_us;
   if (last || s.trial_steps != null || s.steps != null) {
     const n = last ? last.steps : s.trial_steps != null ? s.trial_steps : s.steps;
@@ -204,8 +256,9 @@ function snap(s) {
   else r.textContent = '';
   if (s.net_probe) $('deny').textContent = 'quillnet (net_t): open("/dev/cortex") → ' + (s.net_probe.errno ? 'errno ' + s.net_probe.errno + ', ' + s.net_probe.result : s.net_probe.result);
 }
-function procs(rows) {
-  const ours = { cortexd: 1, quilld: 1, quillnet: 1 };
+function procs(rows, at) {
+  if (at) $('procsAt').textContent = 'pidin -f an_ on QNX at ' + new Date(at + skew).toLocaleTimeString([], { hour12: false }) + '; it runs again every 20 s and after each recovery.';
+  const ours = { cortexd: 1, quilld: 1, quillsay: 1, quillnet: 1 };
   const t = $('procs'); t.innerHTML = '';
   const sorted = rows.slice().sort((a, b) => (ours[b.name.split('/').pop()] || 0) - (ours[a.name.split('/').pop()] || 0));
   for (const r of sorted.slice(0, 9)) {

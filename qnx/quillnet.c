@@ -1,5 +1,5 @@
 /* quillnet: the only process with a network socket. It reads the decoder's snapshot from /dev/quill
-   ten times a second and sends it, one JSON line per snapshot, to whoever connects on TCP port 7070
+   ten times a second, with the language model's reading from /dev/quill-say, and sends it, one JSON line per snapshot, to whoever connects on TCP port 7070
    (the bedside display). It runs under its own security type, net_t, and the policy gives net_t no right
    to connect to the electrodes: every few seconds it tries to open /dev/cortex and reports what the
    kernel answered, so the display shows the denial live.
@@ -41,7 +41,7 @@ int main(int argc, char **argv) {
   if (bind(s, (struct sockaddr *)&a, sizeof a) || listen(s, 4)) { perror("quillnet: bind"); return 1; }
   pthread_t th; pthread_create(&th, NULL, acceptor, (void *)(long)s);
   char probe[160] = "not tried"; int perr = 0; time_t last = 0;
-  char buf[8192], line[8400];
+  char buf[8192], say[8192], line[16600];
   for (;;) {
     time_t now = time(NULL);
     if (now - last >= 5) {          /* the network process tries to reach the electrodes */
@@ -53,7 +53,11 @@ int main(int argc, char **argv) {
     int fd = open("/dev/quill", O_RDONLY), n = 0;
     if (fd >= 0) { int k; while (n < (int)sizeof buf - 1 && (k = read(fd, buf + n, sizeof buf - 1 - n)) > 0) n += k; close(fd); }
     buf[n] = 0; char *nl = strrchr(buf, '}');
-    if (nl) { *nl = 0; n = snprintf(line, sizeof line, "%s,\"net_probe\":{\"path\":\"/dev/cortex\",\"errno\":%d,\"result\":\"%s\"}}\n", buf, perr, probe); }
+    int m = 0; fd = open("/dev/quill-say", O_RDONLY);   /* the language model's reading of the same letters */
+    if (fd >= 0) { int k; while (m < (int)sizeof say - 1 && (k = read(fd, say + m, sizeof say - 1 - m)) > 0) m += k; close(fd); }
+    say[m] = 0; while (m > 0 && (say[m - 1] == '\n' || say[m - 1] == ' ')) say[--m] = 0;
+    if (!m) strcpy(say, "null");
+    if (nl) { *nl = 0; n = snprintf(line, sizeof line, "%s,\"lm\":%s,\"net_probe\":{\"path\":\"/dev/cortex\",\"errno\":%d,\"result\":\"%s\"}}\n", buf, say, perr, probe); }
     else n = snprintf(line, sizeof line, "{\"error\":\"decoder not running\",\"net_probe\":{\"errno\":%d,\"result\":\"%s\"}}\n", perr, probe);
     pthread_mutex_lock(&mu);
     for (int i = 0; i < MAXC; i++) if (cl[i] >= 0 && send(cl[i], line, n, MSG_NOSIGNAL) != n) { close(cl[i]); cl[i] = -1; }
