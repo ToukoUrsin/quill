@@ -1,0 +1,70 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+overriding mask for controller 2, vector_base 0
+---> Loading security policy
+slog2_api: cannot connect to slogger2 server...errno=No such file or directory
+slm: [COMMAND] startup 'all'
+qh: slogger2 does not appear to be running.  Registration will be attempted when it is running.
+qh: Waiting for /dev/slog2
+slm: Component 'slog2': Mark active
+slm: Component 'pci-server': Mark active
+slm: Component 'pci-server-patchup': Mark active
+slm: Component 'devb': Mark active
+slm: Component 'root-fs': Mark active
+slm: Component 'random': Mark active
+slm: Component 'fsevmgr': Mark active
+slm: Component 'devc': Mark active
+slm: Component 'pipe': Mark active
+slm: Component 'devc-pty': Mark active
+slm: Component 'io-sock': Mark active
+slm: Component 'network-init': Mark active
+slm: Component 'console': Mark active
+slm: Component 'mqueue': Mark active
+slm: Component 'post_start': Mark active
+slm: Component 'quill-cortexd': Mark active
+slm: Component 'quill-quilld': Mark active
+slm: Component 'quill-net': Mark active
+slm: [START] Component 'slog2'
+slm: [WAITFOR] Component 'slog2'
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+Startup complete
+QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:21
+# cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
+quilld: network loaded (10 sessions, 63 sentences), guard on, decoding at FIFO 50
+quillnet: open("/dev/cortex") = -1, errno 1 (Operation not permitted)
+hog c & hog m &
+[1] 278548
+[2] 278549
+# quillctl play 7
+# hog r 58 3000 1000 20000 &
+[3] 339993
+# hog: runaway at SCHED_SPORADIC 58 (1000 us of every 20000 us, else priority 5) for 3000 ms
+hog: runaway done
+QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=0 worst_us=5512 guard=1 cut=0 dead_events=18 text=what>rent>do>you>pay>for>your>housing?
+quillctl play 7
+[3] + Done                 hog r 58 3000 1000 20000 
+# hog r 58 3000 500 10000 &
+[3] 552982
+# hog: runaway at SCHED_SPORADIC 58 (500 us of every 10000 us, else priority 5) for 3000 ms
+hog: runaway done
+QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=0 worst_us=7559 guard=1 cut=0 dead_events=18 text=what>rent>do>you>pay>for>your>housing?
+quillctl play 7
+[3] + Done                 hog r 58 3000 500 10000 
+# hog r 58 20000 1000 20000 &
+[3] 569366
+# hog: runaway at SCHED_SPORADIC 58 (1000 us of every 20000 us, else priority 5) for 20000 ms
+hog: runaway done
+QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=0 worst_us=10051 guard=1 cut=0 dead_events=18 text=what>rent>do>you>pay>for>your>housing?
+kill %1 %2; echo SMOKE''END
+SMOKEEND
+[3] + Done                 hog r 58 20000 1000 20000 
+# 

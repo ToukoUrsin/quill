@@ -39,7 +39,7 @@ WHAT = dict(A='decoder at SCHED_FIFO 50, spin loop + 32 MB memory streamer at pr
             C='no load', D='load as A; the 12 busiest electrodes go silent halfway through every sentence; guard on',
             E='as D with the guard off',
             F='as A, and halfway through every sentence the decoder process is killed (SIGKILL)',
-            G='as A, and halfway through every sentence the decoder hangs (spins without stepping); its watchdog kills it after 50 ms',
+            G='as A, and halfway through every sentence the decoder hangs (spins without stepping); its watchdog sees the step stop moving and kills it within milliseconds',
             H='as A, plus a runaway thread at priority 58, above the decoder, its watchdog and its supervisor, that never stops spinning; it runs under SCHED_SPORADIC: at 58 for at most 1 ms of every 20 ms, at priority 5 otherwise')
 def parity(q, X):
     o = off[CFG[X]]
@@ -66,6 +66,16 @@ def extra(d, Xs):
         if rc: out[X]['recovery'] = rc
     return out
 EARLY = 'earlier binary, before the checkpoint and the supervisor: '
+HR = re.compile(r'# hog: runaway at (.*?) for (\d+) ms')
+def smoke(*paths):
+    out = []
+    for p in paths:
+        t = read(p) if 'BENCHSTART' in open(p, errors='replace').read() else open(p, errors='replace').read().replace('\r', '')
+        for m in HR.finditer(t):
+            q = QL.search(t, m.end())
+            if q: out.append(dict(runaway=m.group(1), ms=int(m.group(2)), late=int(q.group(4)), worst_ms=round(int(q.group(5)) / 1000, 1), steps=int(q.group(3)),
+                                  watchdog_kills=t[m.end():q.start()].count('quilld: watchdog:')))
+    return out
 out = {
   'machine': 'QNX 8.0 x86_64 guest under KVM, 1 vCPU, on a Dell XPS 15 7590 laptop (Intel Core i7-9750H, 6 cores)',
   'data': '63 held-out sentences of participant T5 (Willett et al. 2021, Dryad doi:10.5061/dryad.wh70rxwmv), 3484 characters',
@@ -74,15 +84,16 @@ out = {
   'batch': ('main run: A, F, G and C at once as four single-vCPU guests, then D, E, B and H; each guest\'s vCPU thread pinned to its own '
             'laptop core at SCHED_FIFO 20 on Linux, its other QEMU threads on that core\'s hyperthread sibling, guest RAM locked; '
             'the guests run in a systemd slice that owns cores 1-4 and their siblings, every other process on the laptop is held on '
-            'the remaining two cores, the CPU governor on performance (tools/kvm/run-v7.sh, run-set.sh)'),
+            'the remaining two cores, the CPU governor on performance (tools/kvm/run-v10.sh, run-set.sh)'),
   'runs': runs,
   'parity': {'sentences': total, 'identical_to_offline_decoder': same,
              'note': 'final QNX text of runs A, C, D, E, F, G and H compared with the same C decoder run offline on Linux'},
   'other_runs': {
-    'main-v6': {'note': 'the same benches A-H a few hours earlier on the previous image, where the supervisor forked a new decoder after a crash instead of waking a warm standby', **extra('main-v6', 'ACDEFGH')},
-    'ab': {'note': 'D and H again, the previous image (v6) and the current one (v7) side by side as four guests, after the main run', 'v6': extra('ab/v6', 'DH'), 'v7': extra('ab/v7', 'DH')},
+    'main-v7': {'note': 'the same benches A-H on the previous image (v7), where the watchdog killed a decoder only after 50 ms without a step and the standby waited on a semaphore', **extra('main-v7', 'ACDEFGH')},
+    'main-v6': {'note': 'the same benches A-H on image v6, where the supervisor forked a new decoder after a crash instead of waking a warm standby', **extra('main-v6', 'ACDEFGH')},
+    'ab': {'note': 'D and H again, images v6 and v7 side by side as four guests, after the main run', 'v6': extra('ab/v6', 'DH'), 'v7': extra('ab/v7', 'DH')},
     'main-v5': {'note': 'benches A-G on the image before that (before hog\'s runaway mode and the live demo\'s reset fixes)', **extra('main-v5', 'ACDEFG')},
-    'unfenced': {'note': 'same image and layout, A, F, G and C at once, before the laptop\'s other processes (desktop, browser) were fenced '
+    'unfenced': {'note': 'image v7, same layout, A, F, G and C at once, before the laptop\'s other processes (desktop, browser) were fenced '
                          'off the bench cores and their siblings: they could still run beside the guests', **extra('unfenced', 'ACFG')},
     'pinned': {'note': EARLY + 'all five benches at once, pinned', **extra('pinned', 'ACDE')},
     'pair': {'note': EARLY + 'D and A again, only these two guests, pinned', **extra('pair', 'AD')},
@@ -90,6 +101,9 @@ out = {
     'shared': {'note': EARLY + 'A, D and E side by side, then B and C, not pinned, normal power settings: the host\'s own scheduler '
                        'delayed a few steps even in the idle run', **extra('shared', 'ACDE')},
   },
+  'runaway_smoke': {'note': 'one sentence (trial 7) with the CPU flooded while hog r runs a thread at priority 58 (evidence/kvm/runaway)',
+                    'v10': smoke('evidence/kvm/runaway/runaway-smoke-v10.serial', 'evidence/kvm/runaway/runaway-smoke2-v10.serial'),
+                    'v7': smoke('evidence/kvm/runaway/runaway-smoke.serial', 'evidence/kvm/runaway/runaway-smoke2.serial')},
   'guard_offline': {k: dict(errors=offj[k]['errors'], cer=offj[k]['cer'], ci95=offj[k]['ci95']) for k in
                     ('intact', 'intactg', 'top12', 'top12g', 'top24', 'top24g', 'rand24s1', 'rand24s1g', 'rand48s1', 'rand48s1g')},
 }

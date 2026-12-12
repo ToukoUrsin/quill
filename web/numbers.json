@@ -3,14 +3,14 @@
  "data": "63 held-out sentences of participant T5 (Willett et al. 2021, Dryad doi:10.5061/dryad.wh70rxwmv), 3484 characters",
  "deadline_ms": 20,
  "late_means": "a decoding step that ends more than 20 ms after the tick of its bin",
- "batch": "main run: A, F, G and C at once as four single-vCPU guests, then D, E, B and H; each guest's vCPU thread pinned to its own laptop core at SCHED_FIFO 20 on Linux, its other QEMU threads on that core's hyperthread sibling, guest RAM locked; the guests run in a systemd slice that owns cores 1-4 and their siblings, every other process on the laptop is held on the remaining two cores, the CPU governor on performance (tools/kvm/run-v7.sh, run-set.sh)",
+ "batch": "main run: A, F, G and C at once as four single-vCPU guests, then D, E, B and H; each guest's vCPU thread pinned to its own laptop core at SCHED_FIFO 20 on Linux, its other QEMU threads on that core's hyperthread sibling, guest RAM locked; the guests run in a systemd slice that owns cores 1-4 and their siblings, every other process on the laptop is held on the remaining two cores, the CPU governor on performance (tools/kvm/run-v10.sh, run-set.sh)",
  "runs": {
   "A": {
    "sentences": 63,
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 12.8,
+   "worst_ms": 12.3,
    "setup": "decoder at SCHED_FIFO 50, spin loop + 32 MB memory streamer at priority 10 on the same core",
    "char_errors": 117,
    "chars": 3484,
@@ -18,16 +18,16 @@
    "identical_to_offline": 63
   },
   "B": {
-   "sentences": 52,
-   "steps": 121339,
-   "late": 121105,
-   "sentences_with_late": 52,
-   "worst_ms": 5069.4,
+   "sentences": 58,
+   "steps": 137142,
+   "late": 136836,
+   "sentences_with_late": 58,
+   "worst_ms": 5067.1,
    "setup": "decoder demoted to SCHED_RR 10, the load's own priority, same load",
-   "char_errors": 866,
-   "chars": 2833,
-   "cer": 0.3057,
-   "identical_to_offline": 2,
+   "char_errors": 703,
+   "chars": 3183,
+   "cer": 0.2209,
+   "identical_to_offline": 17,
    "note": "the demoted decoder fell seconds behind, so the bench window closed before all 63 sentences were done; steps that end that late also lose bins, so its text differs from the offline decoder"
   },
   "C": {
@@ -35,7 +35,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 15.5,
+   "worst_ms": 15.0,
    "setup": "no load",
    "char_errors": 117,
    "chars": 3484,
@@ -45,9 +45,9 @@
   "D": {
    "sentences": 63,
    "steps": 155171,
-   "late": 2,
-   "sentences_with_late": 1,
-   "worst_ms": 23.0,
+   "late": 0,
+   "sentences_with_late": 0,
+   "worst_ms": 13.4,
    "setup": "load as A; the 12 busiest electrodes go silent halfway through every sentence; guard on",
    "char_errors": 225,
    "chars": 3484,
@@ -59,7 +59,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 17.7,
+   "worst_ms": 13.7,
    "setup": "as D with the guard off",
    "char_errors": 294,
    "chars": 3484,
@@ -71,7 +71,7 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 17.8,
+   "worst_ms": 12.8,
    "setup": "as A, and halfway through every sentence the decoder process is killed (SIGKILL)",
    "char_errors": 117,
    "chars": 3484,
@@ -80,14 +80,14 @@
    "recovery": {
     "faults": 63,
     "restart_ms": {
-     "min": 3.535,
-     "median": 6.052,
-     "max": 16.04
+     "min": 0.436,
+     "median": 0.846,
+     "max": 2.663
     },
     "back_on_time_ms": {
-     "min": 5.877,
-     "median": 11.302,
-     "max": 17.101
+     "min": 1.154,
+     "median": 10.871,
+     "max": 14.875
     },
     "late_steps_during_recovery": 0,
     "most_late_in_one_recovery": 0,
@@ -98,10 +98,10 @@
   "G": {
    "sentences": 63,
    "steps": 155171,
-   "late": 167,
-   "sentences_with_late": 63,
-   "worst_ms": 71.0,
-   "setup": "as A, and halfway through every sentence the decoder hangs (spins without stepping); its watchdog kills it after 50 ms",
+   "late": 0,
+   "sentences_with_late": 0,
+   "worst_ms": 13.2,
+   "setup": "as A, and halfway through every sentence the decoder hangs (spins without stepping); its watchdog sees the step stop moving and kills it within milliseconds",
    "char_errors": 117,
    "chars": 3484,
    "cer": 0.0336,
@@ -109,17 +109,17 @@
    "recovery": {
     "faults": 63,
     "restart_ms": {
-     "min": 49.606,
-     "median": 61.404,
-     "max": 74.793
+     "min": 3.536,
+     "median": 4.386,
+     "max": 6.938
     },
     "back_on_time_ms": {
-     "min": 55.166,
-     "median": 67.561,
-     "max": 87.429
+     "min": 4.653,
+     "median": 11.363,
+     "max": 17.079
     },
-    "late_steps_during_recovery": 167,
-    "most_late_in_one_recovery": 3,
+    "late_steps_during_recovery": 0,
+    "most_late_in_one_recovery": 0,
     "watchdog_kills": 63
    },
    "late_outside_recovery": 0
@@ -127,9 +127,9 @@
   "H": {
    "sentences": 63,
    "steps": 155171,
-   "late": 5,
-   "sentences_with_late": 4,
-   "worst_ms": 21.2,
+   "late": 0,
+   "sentences_with_late": 0,
+   "worst_ms": 14.6,
    "setup": "as A, plus a runaway thread at priority 58, above the decoder, its watchdog and its supervisor, that never stops spinning; it runs under SCHED_SPORADIC: at 58 for at most 1 ms of every 20 ms, at priority 5 otherwise",
    "char_errors": 117,
    "chars": 3484,
@@ -143,8 +143,99 @@
   "note": "final QNX text of runs A, C, D, E, F, G and H compared with the same C decoder run offline on Linux"
  },
  "other_runs": {
+  "main-v7": {
+   "note": "the same benches A-H on the previous image (v7), where the watchdog killed a decoder only after 50 ms without a step and the standby waited on a semaphore",
+   "A": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 12.8,
+    "identical_to_offline": 63
+   },
+   "C": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 15.5,
+    "identical_to_offline": 63
+   },
+   "D": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 2,
+    "sentences_with_late": 1,
+    "worst_ms": 23.0,
+    "identical_to_offline": 63
+   },
+   "E": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 17.7,
+    "identical_to_offline": 63
+   },
+   "F": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 17.8,
+    "identical_to_offline": 63,
+    "recovery": {
+     "faults": 63,
+     "restart_ms": {
+      "min": 3.535,
+      "median": 6.052,
+      "max": 16.04
+     },
+     "back_on_time_ms": {
+      "min": 5.877,
+      "median": 11.302,
+      "max": 17.101
+     },
+     "late_steps_during_recovery": 0,
+     "most_late_in_one_recovery": 0,
+     "watchdog_kills": 0
+    }
+   },
+   "G": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 167,
+    "sentences_with_late": 63,
+    "worst_ms": 71.0,
+    "identical_to_offline": 63,
+    "recovery": {
+     "faults": 63,
+     "restart_ms": {
+      "min": 49.606,
+      "median": 61.404,
+      "max": 74.793
+     },
+     "back_on_time_ms": {
+      "min": 55.166,
+      "median": 67.561,
+      "max": 87.429
+     },
+     "late_steps_during_recovery": 167,
+     "most_late_in_one_recovery": 3,
+     "watchdog_kills": 63
+    }
+   },
+   "H": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 5,
+    "sentences_with_late": 4,
+    "worst_ms": 21.2,
+    "identical_to_offline": 63
+   }
+  },
   "main-v6": {
-   "note": "the same benches A-H a few hours earlier on the previous image, where the supervisor forked a new decoder after a crash instead of waking a warm standby",
+   "note": "the same benches A-H on image v6, where the supervisor forked a new decoder after a crash instead of waking a warm standby",
    "A": {
     "sentences": 63,
     "steps": 155171,
@@ -235,7 +326,7 @@
    }
   },
   "ab": {
-   "note": "D and H again, the previous image (v6) and the current one (v7) side by side as four guests, after the main run",
+   "note": "D and H again, images v6 and v7 side by side as four guests, after the main run",
    "v6": {
     "D": {
      "sentences": 63,
@@ -357,7 +448,7 @@
    }
   },
   "unfenced": {
-   "note": "same image and layout, A, F, G and C at once, before the laptop's other processes (desktop, browser) were fenced off the bench cores and their siblings: they could still run beside the guests",
+   "note": "image v7, same layout, A, F, G and C at once, before the laptop's other processes (desktop, browser) were fenced off the bench cores and their siblings: they could still run beside the guests",
    "A": {
     "sentences": 63,
     "steps": 155171,
@@ -547,6 +638,93 @@
     "identical_to_offline": 63
    }
   }
+ },
+ "runaway_smoke": {
+  "note": "one sentence (trial 7) with the CPU flooded while hog r runs a thread at priority 58 (evidence/kvm/runaway)",
+  "v10": [
+   {
+    "runaway": "SCHED_FIFO 58",
+    "ms": 1000,
+    "late": 51,
+    "worst_ms": 997.4,
+    "steps": 1807,
+    "watchdog_kills": 0
+   },
+   {
+    "runaway": "SCHED_SPORADIC 58 (2000 us of every 20000 us, else priority 5)",
+    "ms": 3000,
+    "late": 0,
+    "worst_ms": 8.0,
+    "steps": 1807,
+    "watchdog_kills": 0
+   },
+   {
+    "runaway": "SCHED_SPORADIC 58 (1000 us of every 20000 us, else priority 5)",
+    "ms": 3000,
+    "late": 0,
+    "worst_ms": 5.5,
+    "steps": 1807,
+    "watchdog_kills": 0
+   },
+   {
+    "runaway": "SCHED_SPORADIC 58 (500 us of every 10000 us, else priority 5)",
+    "ms": 3000,
+    "late": 0,
+    "worst_ms": 7.6,
+    "steps": 1807,
+    "watchdog_kills": 0
+   },
+   {
+    "runaway": "SCHED_SPORADIC 58 (1000 us of every 20000 us, else priority 5)",
+    "ms": 20000,
+    "late": 0,
+    "worst_ms": 10.1,
+    "steps": 1807,
+    "watchdog_kills": 0
+   }
+  ],
+  "v7": [
+   {
+    "runaway": "SCHED_FIFO 58",
+    "ms": 1000,
+    "late": 55,
+    "worst_ms": 1001.8,
+    "steps": 1807,
+    "watchdog_kills": 0
+   },
+   {
+    "runaway": "SCHED_SPORADIC 58 (2000 us of every 20000 us, else priority 5)",
+    "ms": 3000,
+    "late": 5,
+    "worst_ms": 22.9,
+    "steps": 1807,
+    "watchdog_kills": 0
+   },
+   {
+    "runaway": "SCHED_SPORADIC 58 (1000 us of every 20000 us, else priority 5)",
+    "ms": 3000,
+    "late": 0,
+    "worst_ms": 16.0,
+    "steps": 1807,
+    "watchdog_kills": 0
+   },
+   {
+    "runaway": "SCHED_SPORADIC 58 (500 us of every 10000 us, else priority 5)",
+    "ms": 3000,
+    "late": 0,
+    "worst_ms": 14.9,
+    "steps": 1807,
+    "watchdog_kills": 0
+   },
+   {
+    "runaway": "SCHED_SPORADIC 58 (1000 us of every 20000 us, else priority 5)",
+    "ms": 20000,
+    "late": 0,
+    "worst_ms": 12.5,
+    "steps": 1807,
+    "watchdog_kills": 0
+   }
+  ]
  },
  "guard_offline": {
   "intact": {

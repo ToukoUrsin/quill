@@ -1,0 +1,11 @@
+[     3.0] wait quilld: network loaded ok
+[     6.0] send hog c & hog m &
+[     7.0] send quillctl play 7
+[    17.0] send hog r 58 1000 &
+[    44.4] waitcount QUILL trial=7 ok
+[    46.4] send quillctl play 7
+[    56.4] send hog r 58 3000 2000 20000 &
+[    83.9] waitcount QUILL trial=7 ok
+[    83.9] send kill %1 %2; quillctl show; echo SMOKE''END
+[    84.9] wait SMOKEEND ok
+[    84.9] end ok

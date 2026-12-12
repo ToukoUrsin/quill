@@ -1,10 +1,10 @@
-[     3.2] wait quilld: network loaded ok
-[     6.2] send quillctl prio rr 10; hog c & hog m &
-[     7.2] stream on
-[     7.2] send quillctl goto 0; echo BENCH''START
-[     9.0] wait BENCHSTART ok
-[  3153.5] wait QUILL trial=62 ok
-[  3153.5] stream off
-[  3153.5] send kill %1 %2; quillctl show; echo BENCH''END
-[  3154.5] wait BENCHEND ok
-[  3154.5] end ok
+[     4.6] wait quilld: network loaded ok
+[     7.6] send quillctl prio rr 10; hog c & hog m &
+[     8.6] stream on
+[     8.6] send quillctl goto 0; echo BENCH''START
+[    10.6] wait BENCHSTART ok
+[  3157.4] wait QUILL trial=62 ok
+[  3157.4] stream off
+[  3157.4] send kill %1 %2; quillctl show; echo BENCH''END
+[  3158.4] wait BENCHEND ok
+[  3158.4] end ok

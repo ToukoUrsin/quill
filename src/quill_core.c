@@ -36,8 +36,9 @@ size_t qc_map(qc_model *m, const float *base) {
   m->st = take(QC_NH); m->Wo = take(QC_NH * QC_NO); m->bo = take(QC_NO);
   return (size_t)(cur_ - base);
 }
+volatile unsigned qc_beat;   /* counts rows of every matrix-vector product: a watchdog can tell a step that runs from one that is stuck */
 static void matvec(const float *x, int n, const float *W, int m, float *y) {
-  for (int i = 0; i < n; i++) { float xi = x[i]; if (xi == 0.f) continue; const float *w = W + (size_t)i * m; for (int j = 0; j < m; j++) y[j] += xi * w[j]; }
+  for (int i = 0; i < n; i++) { qc_beat++; float xi = x[i]; if (xi == 0.f) continue; const float *w = W + (size_t)i * m; for (int j = 0; j < m; j++) y[j] += xi * w[j]; }
 }
 static float sg(float x) { return 1.f / (1.f + expf(-x)); }
 static void gru(const qc_cell *c, const float *x, float *h) {

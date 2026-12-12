@@ -55,7 +55,7 @@ const cells = []; {
 function drawRaster(dead, cutSet) {
   const W = rc.width, H = rc.height, g = 26, s = 22, ox = [20, W / 2 + 10], oy = 24;
   rx.clearRect(0, 0, W, H);
-  rx.font = '600 12px ui-sans-serif, -apple-system, sans-serif'; rx.fillStyle = '#6b6f78';
+  rx.font = '500 12px ' + getComputedStyle(document.body).fontFamily; rx.fillStyle = '#6b6f78';
   rx.fillText('array 1', ox[0], 14); rx.fillText('array 2', ox[1], 14);
   for (let ch = 0; ch < NCH; ch++) {
     const p = cells[ch], x = ox[p.a] + p.c * g, y = oy + p.r * g, v = glow[ch];
@@ -72,6 +72,8 @@ function stepGlow(bits, step) {
   for (let ch = 0; ch < NCH; ch++) if (bits[o + (ch >> 3)] & (1 << (ch & 7))) glow[ch] = Math.min(1, glow[ch] + 0.75);
 }
 
+drawRaster(null, null);   // the empty arrays on first paint, before a sentence loads
+
 // ---------- latency strip ----------
 const lc = $('lat'), lx = lc.getContext('2d');
 function drawLat(lat, upto, nb) {
@@ -79,7 +81,7 @@ function drawLat(lat, upto, nb) {
   lx.clearRect(0, 0, W, H);
   const y20 = H - (20000 / top) * (H - 6);
   lx.strokeStyle = '#c4312b'; lx.setLineDash([4, 4]); lx.lineWidth = 1; lx.beginPath(); lx.moveTo(0, y20); lx.lineTo(W, y20); lx.stroke(); lx.setLineDash([]);
-  lx.fillStyle = '#c4312b'; lx.font = '11px ui-sans-serif, sans-serif'; lx.fillText('20 ms', W - 36, y20 - 3);
+  lx.fillStyle = '#c4312b'; lx.font = '11px ' + getComputedStyle(document.body).fontFamily; lx.fillText('20 ms', W - 36, y20 - 3);
   for (const [bin, us] of lat) {
     if (bin > upto) break;
     const x = (bin / nb) * W, h = Math.min(us, top) / top * (H - 6);
@@ -93,7 +95,7 @@ async function show(i, autoplay = true) {
   cur = (i + IDX.sentences.length) % IDX.sentences.length;
   const s = IDX.sentences[cur];
   $('prompt').textContent = s.truth;
-  $('sentLabel').textContent = 'Sentence ' + (cur + 1) + ' of ' + IDX.sentences.length + ' · ' + s.day;
+  $('sentLabel').innerHTML = 'Sentence ' + (cur + 1) + ' of ' + IDX.sentences.length + '<span class="day"> · ' + s.day + '</span>';
   shownText = null; renderText('', s.truth);
   const [d, bits] = await Promise.all([load(run + '/' + cur, () => getJSON('runs/' + run + '/' + cur + '.json')), load('r' + cur, () => getBin('raster/' + cur + '.bin'))]);
   if (autoplay) play(d, bits, s);
@@ -103,7 +105,9 @@ function play(d, bits, s) {
   glow.fill(0);
   const at = (e) => e[0] + (e[2] || 0);   // when a text change reached the screen (late runs: bin + lag)
   const end = Math.max(d.nb + 120, d.text.length ? at(d.text[d.text.length - 1]) : 0) + 20;
-  const p = { t0: performance.now(), raf: 0 };
+  // runs with a fault start 3 s before it, so the fault is on screen at once (the clock shows the real time)
+  const ev = d.fault_at != null ? d.fault_at : d.cut_at, skip = ev != null ? Math.max(0, ev - 300) : 0;
+  const p = { t0: performance.now() - skip * 10, raf: 0 };
   playing = p;
   let ti = 0, li = 0, lastStep = -1;
   const cutSet = d.cut_ch ? new Set(d.cut_ch) : null;
@@ -124,12 +128,13 @@ function play(d, bits, s) {
     $('worst').className = L[4] > 20000 ? 'late' : '';
     const cutOn = cutSet && d.cut_at != null && bin >= d.cut_at && bin < d.nb;
     $('deadNote').textContent = cutOn ? '12 electrodes disconnected' + (run === 'D' ? '; the guard is covering them.' : '.') : '';
+    if (skip && bin < ev) $('deadNote').textContent = 'Starting 3 s before ' + (d.fault_at == null ? '12 electrodes are disconnected.' : d.recover && d.recover.mode === 2 ? 'the decoder hangs.' : 'the decoder is killed.');
     if (d.recover && d.fault_at != null && bin >= d.fault_at) { const R = d.recover;
       $('deadNote').textContent = (R.mode === 2 ? 'The decoder hung; its watchdog killed it.' : 'The decoder was killed (SIGKILL).') + ' The warm standby took over ' + ms(R.restart_us) + ' later and was on time again after ' + ms(R.ontime_us) + '; ' + R.late + ' late ' + (R.late === 1 ? 'step' : 'steps') + '.'; }
     if (!d.final) $('deadNote').textContent = 'This run ran out of time before this sentence was decoded.';
     drawRaster(null, cutOn ? cutSet : null);
     drawLat(d.lat, bin, end);
-    $('clock').textContent = (Math.min(bin, end) / 100).toFixed(1) + ' s';
+    $('clock').textContent = (Math.min(bin, end) / 100).toFixed(1) + '\u2009s';
     if (bin < end + 300) p.raf = requestAnimationFrame(frame);
     else setTimeout(() => { if (playing === p) show(cur + 1); }, 1200);
   };
@@ -165,8 +170,8 @@ function live() {
 }
 let LIVE = false;
 const HOST_TEXT = {
-  kvm: 'The same QNX image runs right now under KVM on the Intel laptop the benches ran on, on a CPU core of its own at real-time priority, at T5\'s real pace: a step every 20 ms, a 20 ms deadline, and a watchdog that kills a hung decoder after 50 ms. That core is not fenced as tightly as the bench cores, so a step can be late now and then; the page counts every one. This web server relays its console and its decoder. Press the button and QNX decodes one of T5\'s sentences while you watch; then crash or hang the decoder and see it come back. If that machine is offline, this server boots the image itself on an emulated CPU instead.',
-  emulated: "The same QNX image boots on this web server. Press the button and QNX decodes one of T5's sentences while you watch; then crash or hang the decoder and see it come back. The CPU here is emulated in software (QEMU, no KVM), several times slower than real hardware, so cortexd plays the signals at 0.4× speed, each step's deadline stretches from 20 ms to 50 ms, and the watchdog waits 400 ms instead of 50 ms before it kills a hung decoder. Between visitors the emulator is paused, and QNX's clock stops with it. The real-time results above come from a real CPU core.",
+  kvm: 'The same QNX image runs right now under KVM on the Intel laptop the benches ran on, on a CPU core of its own at real-time priority, at T5\'s real pace: a step every 20 ms, a 20 ms deadline, and a watchdog that kills a decoder whose step stops moving. That core is not fenced as tightly as the bench cores, so a step can be late now and then; the page counts every one. This web server relays its console and its decoder. Press the button and QNX decodes one of T5\'s sentences while you watch; then crash or hang the decoder and see it come back. If that machine is offline, this server boots the image itself on an emulated CPU instead.',
+  emulated: "The same QNX image boots on this web server. Press the button and QNX decodes one of T5's sentences while you watch; then crash or hang the decoder and see it come back. The CPU here is emulated in software (QEMU, no KVM), several times slower than real hardware, so cortexd plays the signals at 0.4× speed, each step's deadline stretches from 20 ms to 50 ms, and the watchdog kills a hung decoder only after 400 ms without a step. Between visitors the emulator is paused, and QNX's clock stops with it. The real-time results above come from a real CPU core.",
 };
 let SUB0 = null;
 function hostText(h) { const p = $('liveSub'); if (SUB0 === null) SUB0 = p.textContent; p.textContent = HOST_TEXT[h] || SUB0; }

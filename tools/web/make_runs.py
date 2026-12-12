@@ -14,7 +14,7 @@ RUNS = {
   'D': dict(badge='Recorded on QNX 8.0 · 12 electrodes lost', note='Halfway through every sentence the 12 busiest electrodes go silent, as if their connector failed. Silence looks like a strong signal to the network; the guard spots a channel that stays silent far longer than its own firing rate allows and feeds it its calibration mean.'),
   'E': dict(badge='Recorded on QNX 8.0 · 12 lost, no guard', note='The same failure with the guard switched off: the network reads the dead electrodes as a strong signal and the letters go wrong.'),
   'F': dict(badge='Recorded on QNX 8.0 · decoder crashes', note='As the flooded run, and halfway through every sentence the decoder process is killed (SIGKILL). A warm standby decoder, already loaded and waiting, takes over; it restores the checkpoint written after the last step and asks cortexd to replay the bins it missed. The text comes out letter for letter the same as without the crash.'),
-  'G': dict(badge='Recorded on QNX 8.0 · decoder hangs', note='As the flooded run, and halfway through every sentence the decoder stops stepping (it spins forever). Its watchdog thread, above it in priority, notices after 50 ms and kills the process; the warm standby takes over, restores the checkpoint and catches up. The text comes out letter for letter the same.'),
+  'G': dict(badge='Recorded on QNX 8.0 · decoder hangs', note='As the flooded run, and halfway through every sentence the decoder stops stepping (it spins forever). Its watchdog thread, above it in priority, checks every millisecond that the step is still moving and kills the stuck process within a few milliseconds; the warm standby takes over, restores the checkpoint and redoes the step inside the same deadline. The text comes out letter for letter the same.'),
   'H': dict(badge='Recorded on QNX 8.0 · runaway above it', note='As the flooded run, plus a thread at priority 58, above the decoder, its watchdog and its supervisor, that never stops spinning. It runs under SCHED_SPORADIC: at 58 for at most 1 ms of every 20 ms, then at priority 5. QNX enforces that budget, so the decoder keeps its pace: in this run 5 of 155,171 steps ended late, the slowest 21.2 ms after its tick. Under plain SCHED_FIFO the same thread takes the core: one second of it made 55 steps late.'),
 }
 RL = re.compile(r'QUILL recover n=(\d+) mode=(\d+) restart_us=(\d+) ontime_us=(\d+) late=(\d+) trial=(\d+)')
@@ -111,8 +111,11 @@ if 'A' in summary:
 if 'B' in summary:
     b = summary['B']
     facts.append(dict(big=f"{b['late']:,}", label='late steps once the decoder shares the load\'s priority'))
-rv = summary.get('F', {}).get('recovery')
-if rv:
+rv, rg = summary.get('F', {}).get('recovery'), summary.get('G', {}).get('recovery')
+if rv and rg:
+    facts.append(dict(big=f"{rv['restart_us']['median'] / 1000:.1f} / {rg['restart_us']['median'] / 1000:.1f} ms",
+                      label=f"median time from a decoder crash / a hang to a new decoder running ({rv['n']} of each with the CPU flooded, {rv['late'] + rg['late']} steps late)"))
+elif rv:
     facts.append(dict(big=f"{rv['restart_us']['median'] / 1000:.1f} ms", label=f"median time from a decoder crash to a new decoder running ({rv['n']} crashes with the CPU flooded, {rv['late']} steps late)"))
 facts.append(dict(big=f"{off['top12g']['cer'] * 100:.1f}% vs {off['top12']['cer'] * 100:.1f}%", label='errors with 12 electrodes lost: guard on vs off (63 sentences)'))
 if summary.get('A', {}).get('cer') is not None:

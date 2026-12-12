@@ -50,4 +50,5 @@ void qc_end(qc_state *s);
 /* one flush step (no new input); returns characters written to out (may be several at the very end), -1 when the trial is complete */
 int  qc_flush(qc_state *s, char *out);
 extern const char QC_CHARS[];
+extern volatile unsigned qc_beat;   /* advances while a step computes */
 #endif

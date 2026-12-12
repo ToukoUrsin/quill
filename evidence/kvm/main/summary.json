@@ -3,7 +3,7 @@
   "sentences": 63,
   "steps": 155171,
   "late": 0,
-  "worst_us": 12823,
+  "worst_us": 12254,
   "errors": 117,
   "chars": 3484,
   "cer": 0.0336,
@@ -17,7 +17,7 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 5085,
+    "worst_us": 8744,
     "dead_events": 15,
     "recover": null
    },
@@ -29,7 +29,7 @@
     "errors": 0,
     "steps": 3636,
     "late": 0,
-    "worst_us": 5322,
+    "worst_us": 8832,
     "dead_events": 87,
     "recover": null
    },
@@ -41,7 +41,7 @@
     "errors": 3,
     "steps": 3521,
     "late": 0,
-    "worst_us": 5834,
+    "worst_us": 9508,
     "dead_events": 28,
     "recover": null
    },
@@ -53,7 +53,7 @@
     "errors": 6,
     "steps": 5049,
     "late": 0,
-    "worst_us": 5056,
+    "worst_us": 12205,
     "dead_events": 77,
     "recover": null
    },
@@ -65,7 +65,7 @@
     "errors": 3,
     "steps": 3824,
     "late": 0,
-    "worst_us": 4172,
+    "worst_us": 9668,
     "dead_events": 53,
     "recover": null
    },
@@ -77,7 +77,7 @@
     "errors": 3,
     "steps": 3948,
     "late": 0,
-    "worst_us": 4232,
+    "worst_us": 9617,
     "dead_events": 109,
     "recover": null
    },
@@ -89,7 +89,7 @@
     "errors": 0,
     "steps": 3431,
     "late": 0,
-    "worst_us": 7258,
+    "worst_us": 10313,
     "dead_events": 96,
     "recover": null
    },
@@ -101,7 +101,7 @@
     "errors": 0,
     "steps": 1807,
     "late": 0,
-    "worst_us": 4582,
+    "worst_us": 9355,
     "dead_events": 18,
     "recover": null
    },
@@ -113,7 +113,7 @@
     "errors": 7,
     "steps": 4281,
     "late": 0,
-    "worst_us": 4208,
+    "worst_us": 9725,
     "dead_events": 48,
     "recover": null
    },
@@ -125,7 +125,7 @@
     "errors": 4,
     "steps": 3008,
     "late": 0,
-    "worst_us": 4464,
+    "worst_us": 8621,
     "dead_events": 52,
     "recover": null
    },
@@ -137,7 +137,7 @@
     "errors": 1,
     "steps": 3188,
     "late": 0,
-    "worst_us": 4260,
+    "worst_us": 9137,
     "dead_events": 26,
     "recover": null
    },
@@ -149,7 +149,7 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 4375,
+    "worst_us": 5391,
     "dead_events": 15,
     "recover": null
    },
@@ -161,7 +161,7 @@
     "errors": 1,
     "steps": 4241,
     "late": 0,
-    "worst_us": 4472,
+    "worst_us": 11103,
     "dead_events": 46,
     "recover": null
    },
@@ -173,7 +173,7 @@
     "errors": 1,
     "steps": 2161,
     "late": 0,
-    "worst_us": 4525,
+    "worst_us": 7525,
     "dead_events": 23,
     "recover": null
    },
@@ -185,7 +185,7 @@
     "errors": 1,
     "steps": 930,
     "late": 0,
-    "worst_us": 5323,
+    "worst_us": 5955,
     "dead_events": 6,
     "recover": null
    },
@@ -197,7 +197,7 @@
     "errors": 2,
     "steps": 3235,
     "late": 0,
-    "worst_us": 4583,
+    "worst_us": 6332,
     "dead_events": 26,
     "recover": null
    },
@@ -209,7 +209,7 @@
     "errors": 9,
     "steps": 4496,
     "late": 0,
-    "worst_us": 8332,
+    "worst_us": 9196,
     "dead_events": 90,
     "recover": null
    },
@@ -221,7 +221,7 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 8072,
+    "worst_us": 11725,
     "dead_events": 17,
     "recover": null
    },
@@ -233,7 +233,7 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 8890,
+    "worst_us": 10274,
     "dead_events": 7,
     "recover": null
    },
@@ -245,7 +245,7 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 9188,
+    "worst_us": 9310,
     "dead_events": 23,
     "recover": null
    },
@@ -257,7 +257,7 @@
     "errors": 4,
     "steps": 2865,
     "late": 0,
-    "worst_us": 8917,
+    "worst_us": 10227,
     "dead_events": 29,
     "recover": null
    },
@@ -269,7 +269,7 @@
     "errors": 1,
     "steps": 4266,
     "late": 0,
-    "worst_us": 9733,
+    "worst_us": 9204,
     "dead_events": 48,
     "recover": null
    },
@@ -281,7 +281,7 @@
     "errors": 1,
     "steps": 2532,
     "late": 0,
-    "worst_us": 9625,
+    "worst_us": 5201,
     "dead_events": 47,
     "recover": null
    },
@@ -293,7 +293,7 @@
     "errors": 0,
     "steps": 2472,
     "late": 0,
-    "worst_us": 9456,
+    "worst_us": 5129,
     "dead_events": 298,
     "recover": null
    },
@@ -305,7 +305,7 @@
     "errors": 2,
     "steps": 1548,
     "late": 0,
-    "worst_us": 7484,
+    "worst_us": 5035,
     "dead_events": 14,
     "recover": null
    },
@@ -317,7 +317,7 @@
     "errors": 1,
     "steps": 2475,
     "late": 0,
-    "worst_us": 9039,
+    "worst_us": 5206,
     "dead_events": 14,
     "recover": null
    },
@@ -329,7 +329,7 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 9639,
+    "worst_us": 5394,
     "dead_events": 33,
     "recover": null
    },
@@ -341,7 +341,7 @@
     "errors": 0,
     "steps": 2394,
     "late": 0,
-    "worst_us": 9445,
+    "worst_us": 5130,
     "dead_events": 38,
     "recover": null
    },
@@ -353,7 +353,7 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 9134,
+    "worst_us": 5053,
     "dead_events": 37,
     "recover": null
    },
@@ -365,7 +365,7 @@
     "errors": 3,
     "steps": 1886,
     "late": 0,
-    "worst_us": 6375,
+    "worst_us": 5012,
     "dead_events": 41,
     "recover": null
    },
@@ -377,7 +377,7 @@
     "errors": 1,
     "steps": 2350,
     "late": 0,
-    "worst_us": 9675,
+    "worst_us": 5111,
     "dead_events": 263,
     "recover": null
    },
@@ -389,7 +389,7 @@
     "errors": 0,
     "steps": 2263,
     "late": 0,
-    "worst_us": 9407,
+    "worst_us": 8480,
     "dead_events": 22,
     "recover": null
    },
@@ -401,7 +401,7 @@
     "errors": 0,
     "steps": 2801,
     "late": 0,
-    "worst_us": 9001,
+    "worst_us": 11844,
     "dead_events": 39,
     "recover": null
    },
@@ -413,7 +413,7 @@
     "errors": 5,
     "steps": 3936,
     "late": 0,
-    "worst_us": 8581,
+    "worst_us": 10602,
     "dead_events": 102,
     "recover": null
    },
@@ -425,7 +425,7 @@
     "errors": 0,
     "steps": 2151,
     "late": 0,
-    "worst_us": 8369,
+    "worst_us": 9713,
     "dead_events": 66,
     "recover": null
    },
@@ -437,7 +437,7 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 8138,
+    "worst_us": 9552,
     "dead_events": 70,
     "recover": null
    },
@@ -449,7 +449,7 @@
     "errors": 1,
     "steps": 2387,
     "late": 0,
-    "worst_us": 8138,
+    "worst_us": 11296,
     "dead_events": 95,
     "recover": null
    },
@@ -461,7 +461,7 @@
     "errors": 1,
     "steps": 3639,
     "late": 0,
-    "worst_us": 12823,
+    "worst_us": 9729,
     "dead_events": 506,
     "recover": null
    },
@@ -473,7 +473,7 @@
     "errors": 1,
     "steps": 1466,
     "late": 0,
-    "worst_us": 5307,
+    "worst_us": 5266,
     "dead_events": 26,
     "recover": null
    },
@@ -485,7 +485,7 @@
     "errors": 1,
     "steps": 2212,
     "late": 0,
-    "worst_us": 6176,
+    "worst_us": 5180,
     "dead_events": 15,
     "recover": null
    },
@@ -497,7 +497,7 @@
     "errors": 0,
     "steps": 2650,
     "late": 0,
-    "worst_us": 9267,
+    "worst_us": 5182,
     "dead_events": 44,
     "recover": null
    },
@@ -509,7 +509,7 @@
     "errors": 2,
     "steps": 2332,
     "late": 0,
-    "worst_us": 9194,
+    "worst_us": 5120,
     "dead_events": 35,
     "recover": null
    },
@@ -521,7 +521,7 @@
     "errors": 0,
     "steps": 1698,
     "late": 0,
-    "worst_us": 7213,
+    "worst_us": 4922,
     "dead_events": 32,
     "recover": null
    },
@@ -533,7 +533,7 @@
     "errors": 1,
     "steps": 2642,
     "late": 0,
-    "worst_us": 9080,
+    "worst_us": 5098,
     "dead_events": 67,
     "recover": null
    },
@@ -545,7 +545,7 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 8912,
+    "worst_us": 5286,
     "dead_events": 88,
     "recover": null
    },
@@ -557,7 +557,7 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 10902,
+    "worst_us": 9693,
     "dead_events": 14,
     "recover": null
    },
@@ -569,7 +569,7 @@
     "errors": 4,
     "steps": 3196,
     "late": 0,
-    "worst_us": 9381,
+    "worst_us": 10112,
     "dead_events": 31,
     "recover": null
    },
@@ -581,7 +581,7 @@
     "errors": 2,
     "steps": 1871,
     "late": 0,
-    "worst_us": 12117,
+    "worst_us": 10070,
     "dead_events": 41,
     "recover": null
    },
@@ -593,7 +593,7 @@
     "errors": 1,
     "steps": 909,
     "late": 0,
-    "worst_us": 8979,
+    "worst_us": 10149,
     "dead_events": 43,
     "recover": null
    },
@@ -605,7 +605,7 @@
     "errors": 2,
     "steps": 2217,
     "late": 0,
-    "worst_us": 9042,
+    "worst_us": 10267,
     "dead_events": 413,
     "recover": null
    },
@@ -617,7 +617,7 @@
     "errors": 4,
     "steps": 2445,
     "late": 0,
-    "worst_us": 9889,
+    "worst_us": 12254,
     "dead_events": 35,
     "recover": null
    },
@@ -629,7 +629,7 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 8174,
+    "worst_us": 9422,
     "dead_events": 9,
     "recover": null
    },
@@ -641,7 +641,7 @@
     "errors": 3,
     "steps": 2684,
     "late": 0,
-    "worst_us": 8358,
+    "worst_us": 11876,
     "dead_events": 63,
     "recover": null
    },
@@ -653,7 +653,7 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 8062,
+    "worst_us": 9542,
     "dead_events": 54,
     "recover": null
    },
@@ -665,7 +665,7 @@
     "errors": 0,
     "steps": 1932,
     "late": 0,
-    "worst_us": 9082,
+    "worst_us": 10936,
     "dead_events": 76,
     "recover": null
    },
@@ -677,7 +677,7 @@
     "errors": 0,
     "steps": 2327,
     "late": 0,
-    "worst_us": 9108,
+    "worst_us": 4958,
     "dead_events": 90,
     "recover": null
    },
@@ -689,7 +689,7 @@
     "errors": 3,
     "steps": 2108,
     "late": 0,
-    "worst_us": 8745,
+    "worst_us": 4905,
     "dead_events": 192,
     "recover": null
    },
@@ -701,7 +701,7 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 9819,
+    "worst_us": 4859,
     "dead_events": 9,
     "recover": null
    },
@@ -713,7 +713,7 @@
     "errors": 3,
     "steps": 1557,
     "late": 0,
-    "worst_us": 8382,
+    "worst_us": 10980,
     "dead_events": 5,
     "recover": null
    },
@@ -725,7 +725,7 @@
     "errors": 1,
     "steps": 2197,
     "late": 0,
-    "worst_us": 8904,
+    "worst_us": 10109,
     "dead_events": 49,
     "recover": null
    },
@@ -737,7 +737,7 @@
     "errors": 1,
     "steps": 2357,
     "late": 0,
-    "worst_us": 9026,
+    "worst_us": 11145,
     "dead_events": 18,
     "recover": null
    },
@@ -749,7 +749,7 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 5183,
+    "worst_us": 10256,
     "dead_events": 24,
     "recover": null
    },
@@ -761,140 +761,164 @@
     "errors": 1,
     "steps": 1517,
     "late": 0,
-    "worst_us": 5180,
+    "worst_us": 10656,
     "dead_events": 46,
     "recover": null
    }
   ]
  },
  "B": {
-  "sentences": 52,
-  "steps": 121339,
-  "late": 121105,
-  "worst_us": 5069368,
-  "errors": 866,
-  "chars": 2833,
-  "cer": 0.3057,
-  "dead_events": 3303,
+  "sentences": 58,
+  "steps": 137142,
+  "late": 136836,
+  "worst_us": 5067099,
+  "errors": 703,
+  "chars": 3183,
+  "cer": 0.2209,
+  "dead_events": 3803,
   "per": [
    {
     "i": 0,
     "name": "t5.2019.05.08_2",
-    "text": "you>we>to>sng?",
+    "text": "you>want>me>to>ssng?",
     "truth": "you>want>me>to>sing?",
-    "errors": 6,
-    "steps": 865,
-    "late": 863,
-    "worst_us": 5066463,
-    "dead_events": 13,
+    "errors": 1,
+    "steps": 1117,
+    "late": 1117,
+    "worst_us": 4175236,
+    "dead_events": 15,
     "recover": null
    },
    {
     "i": 1,
     "name": "t5.2019.05.08_5",
-    "text": "have>ever>seen>a>large>cat>itself>into>a>tioe>box?",
+    "text": "have>you>seen>a>largefold>itself>ina>tiny>shoe>box?",
     "truth": "have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?",
-    "errors": 14,
+    "errors": 13,
     "steps": 2880,
-    "late": 2869,
-    "worst_us": 5055824,
-    "dead_events": 69,
+    "late": 2880,
+    "worst_us": 5053991,
+    "dead_events": 73,
     "recover": null
    },
    {
     "i": 2,
     "name": "t5.2019.05.08_21",
-    "text": "the>>eep>was>thirsty>so>i>ssopped>for>gas>c>edge>of>toon~",
+    "text": "the>>eep>wassty>so>i>sfopped>for>gas>on>the>edge>of>toon~",
     "truth": "the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~",
-    "errors": 9,
+    "errors": 8,
     "steps": 3269,
-    "late": 3267,
-    "worst_us": 5058907,
-    "dead_events": 24,
+    "late": 3259,
+    "worst_us": 5051443,
+    "dead_events": 28,
     "recover": null
    },
    {
     "i": 3,
     "name": "t5.2019.05.08_33",
-    "text": "because>less>than>a>quarter>mle>frerom>wm>standng>right>now>is>where>alla's>body>waas>dumpeenere>are>moments>when>gentle>>background>singinig>brings>tg>closeto>gospel~",
+    "text": "n>less>than>a>quarter>mile>fwhere>i'm>standng>right>now>is>where>allaas>booas>dumped~",
     "truth": "because>less>than>a>quarter>mile>from>where>i'm>standing>right>now>is>where>alla's>body>was>dumped~",
-    "errors": 86,
-    "steps": 8133,
-    "late": 8117,
-    "worst_us": 5053143,
-    "dead_events": 121,
+    "errors": 17,
+    "steps": 4293,
+    "late": 4287,
+    "worst_us": 5054475,
+    "dead_events": 67,
+    "recover": null
+   },
+   {
+    "i": 4,
+    "name": "t5.2019.05.08_34",
+    "text": "there>areets>when>gentle>>background>singinig>bringe>song>closeto>gospel~",
+    "truth": "there>are>moments>when>gentle>background>singing>brings>the>song>close>to>gospel~",
+    "errors": 12,
+    "steps": 3320,
+    "late": 3313,
+    "worst_us": 5051605,
+    "dead_events": 46,
     "recover": null
    },
    {
     "i": 5,
     "name": "t5.2019.05.08_39",
-    "text": "so>you>coud>literally>see>here's>what>eevegle>person>in>the>comppny>gets>paid~",
+    "text": "so>you>coud>litsee>here's>what>eevery>single>person>in>the>ny>gets>paid~",
     "truth": "so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~",
-    "errors": 9,
-    "steps": 3696,
-    "late": 3690,
-    "worst_us": 5051355,
-    "dead_events": 101,
+    "errors": 14,
+    "steps": 3444,
+    "late": 3432,
+    "worst_us": 5056869,
+    "dead_events": 93,
     "recover": null
    },
    {
     "i": 6,
     "name": "t5.2019.05.08_54",
-    "text": "i>told>you>we>were>go>bring>this>sucker>home,>and>we>brought>it>home~",
+    "text": "i>told>you>we>were>going>to>bring>this>sucker>home,>and>went>it>home~",
     "truth": "i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~",
-    "errors": 6,
+    "errors": 7,
     "steps": 3179,
-    "late": 3175,
-    "worst_us": 5053465,
-    "dead_events": 88,
+    "late": 3167,
+    "worst_us": 5052225,
+    "dead_events": 91,
     "recover": null
    },
    {
     "i": 7,
     "name": "t5.2019.05.08_90",
-    "text": "what>rent>>pay>for>your>housing?",
+    "text": "what>rent>do>you>pay>for>your>housing?",
     "truth": "what>rent>do>you>pay>for>your>housing?",
-    "errors": 6,
-    "steps": 1555,
-    "late": 1553,
-    "worst_us": 5047300,
+    "errors": 0,
+    "steps": 1807,
+    "late": 1807,
+    "worst_us": 3832551,
     "dead_events": 18,
     "recover": null
    },
    {
     "i": 8,
     "name": "t5.2019.05.08_91",
-    "text": "phainlyy>there>is>a>clear>andpresentito>secure>information>in>the>pullic>and>private>sectors~",
+    "text": "phainlyy>there>is>a>andpresent>heed>to>secure>information>in>the>pullic>and>private>secto>ihousht>i>could>ffr>it>but>got>trapped>byQUILL trial=10 name=t5.2019.11.25_5 steps=2936 late=2933 worst_us=5050798 guard=1 cut=0 dead_events=25 text=then>obbled>under>her>weiight>and>tilted>forwards~",
     "truth": "plainly,>there>is>a>clear>and>present>need>to>secure>information>in>the>public>and>private>sectors~",
-    "errors": 10,
-    "steps": 4029,
-    "late": 4021,
-    "worst_us": 5053059,
-    "dead_events": 47,
-    "recover": null
-   },
-   {
-    "i": 10,
-    "name": "t5.2019.11.25_5",
-    "text": "then>it>wobbled>under>her>weiight>and>tiltedrwards~",
-    "truth": "then>it>wobbled>under>her>weight>and>tilted>forwards~",
-    "errors": 4,
-    "steps": 2936,
-    "late": 2925,
-    "worst_us": 5053456,
-    "dead_events": 23,
+    "errors": 208,
+    "steps": 6801,
+    "late": 6788,
+    "worst_us": 5054634,
+    "dead_events": 92,
     "recover": null
    },
    {
     "i": 11,
     "name": "t5.2019.11.25_21",
-    "text": "nd>hyhrs>in>hong>kong>all>that>weethen>we>slipped>into>the>kitchen>,>got>up>on>the>sird>hacled>ourselves>into>the>little>attic~",
+    "text": "nd>hyhyrother'song>kong>all>that>week~",
     "truth": "and>my>brother's>in>hong>kong>all>that>week~",
-    "errors": 98,
-    "steps": 5673,
-    "late": 5669,
-    "worst_us": 5058202,
-    "dead_events": 55,
+    "errors": 9,
+    "steps": 1920,
+    "late": 1895,
+    "worst_us": 5053191,
+    "dead_events": 11,
+    "recover": null
+   },
+   {
+    "i": 12,
+    "name": "t5.2019.11.25_31",
+    "text": "then>we>slipped>into>the>kitchen>,>got>up>on>th,>and>hacled>ourselves>into>the>lttle>attic~",
+    "truth": "then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~",
+    "errors": 8,
+    "steps": 3989,
+    "late": 3984,
+    "worst_us": 5051205,
+    "dead_events": 46,
+    "recover": null
+   },
+   {
+    "i": 13,
+    "name": "t5.2019.11.25_33",
+    "text": "he>didn't>like>being>tied>>the>women~",
+    "truth": "he>didn't>like>being>tied>up>to>the>women~",
+    "errors": 5,
+    "steps": 1909,
+    "late": 1899,
+    "worst_us": 5053200,
+    "dead_events": 19,
     "recover": null
    },
    {
@@ -904,57 +928,57 @@
     "truth": "you>can>rent>money~",
     "errors": 1,
     "steps": 930,
-    "late": 922,
-    "worst_us": 3576508,
+    "late": 930,
+    "worst_us": 2273831,
     "dead_events": 6,
     "recover": null
    },
    {
     "i": 15,
     "name": "t5.2019.11.25_39",
-    "text": "the>only>peaceyou'll>ffnd>here>lies>in>a>kind>of>paggtude~",
+    "text": "the>only>peace>that>you'll>ffnd>hes>in>a>kind>off>solltude~",
     "truth": "the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~",
     "errors": 14,
     "steps": 2731,
-    "late": 2724,
-    "worst_us": 5055447,
-    "dead_events": 20,
+    "late": 2730,
+    "worst_us": 5059550,
+    "dead_events": 23,
     "recover": null
    },
    {
     "i": 16,
     "name": "t5.2019.11.25_61",
-    "text": "his>pot>was>in>hhs>hand>stilll>eceded>lm>like>the>torch>ostice~",
+    "text": "his>pot>was>in>hhs>hand>stilll>iffroecedeeim>like>the>torch>of>justice~",
     "truth": "his>pot>was>in>his>hand>still,>it>preceded>him>like>the>torch>of>justice~",
-    "errors": 13,
-    "steps": 3992,
-    "late": 3986,
-    "worst_us": 5050795,
+    "errors": 9,
+    "steps": 4244,
+    "late": 4241,
+    "worst_us": 5055347,
     "dead_events": 81,
     "recover": null
    },
    {
     "i": 17,
     "name": "t5.2019.12.09_5",
-    "text": "mai,be>get>your>horses>to>swim>across~",
+    "text": "mai,be>get>your>horses>to>swiross~",
     "truth": "maybe>get>your>horses>to>swim>across~",
-    "errors": 2,
-    "steps": 1831,
-    "late": 1831,
-    "worst_us": 4726788,
-    "dead_events": 17,
+    "errors": 6,
+    "steps": 1579,
+    "late": 1572,
+    "worst_us": 5047538,
+    "dead_events": 13,
     "recover": null
    },
    {
     "i": 18,
     "name": "t5.2019.12.09_21",
-    "text": "i>ththey>were>staying>the>nightw",
+    "text": "i>thought>they>were>stayye>nightw",
     "truth": "i>thought>they>were>staying>the>night~",
     "errors": 7,
     "steps": 1526,
-    "late": 1523,
-    "worst_us": 5051239,
-    "dead_events": 8,
+    "late": 1525,
+    "worst_us": 5049080,
+    "dead_events": 5,
     "recover": null
    },
    {
@@ -964,441 +988,489 @@
     "truth": "it>seemed>a>poor>thing>to>have>descended>to~",
     "errors": 6,
     "steps": 1936,
-    "late": 1932,
-    "worst_us": 5054367,
+    "late": 1931,
+    "worst_us": 5053503,
     "dead_events": 21,
     "recover": null
    },
    {
     "i": 20,
     "name": "t5.2019.12.09_33",
-    "text": "lhis>sudden>tolk>of>alipis>made>the>thing>sound>serious~",
+    "text": "lhis>sudden>tolk>of>alipis>>the>whoole>thing>sound>>~",
     "truth": "his>sudden>talk>of>alibis>made>the>whole>thing>sound>serious~",
-    "errors": 9,
-    "steps": 2613,
-    "late": 2606,
-    "worst_us": 5051946,
-    "dead_events": 26,
+    "errors": 15,
+    "steps": 2361,
+    "late": 2357,
+    "worst_us": 5053592,
+    "dead_events": 21,
     "recover": null
    },
    {
     "i": 21,
     "name": "t5.2019.12.09_34",
-    "text": "is>the>policy>stiill>to>siut>and>wait>rather>try>and>force>your>way>into>the>prison?",
+    "text": "is>the>policy>stiill>to>sit>it>out>and>wait>rather>thand>force>your>way>into>the>prison?",
     "truth": "is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?",
-    "errors": 12,
-    "steps": 3762,
-    "late": 3760,
-    "worst_us": 5055904,
-    "dead_events": 41,
+    "errors": 8,
+    "steps": 4014,
+    "late": 4011,
+    "worst_us": 5055715,
+    "dead_events": 47,
     "recover": null
    },
    {
     "i": 22,
     "name": "t5.2019.12.09_39",
-    "text": "i>a>that>it>preeludes>class>a>development~",
+    "text": "i>accept>that>it>pres>class>a>development~",
     "truth": "i>accept>that>it>precludes>class>a>development~",
-    "errors": 6,
+    "errors": 5,
     "steps": 2280,
-    "late": 2277,
-    "worst_us": 5052395,
+    "late": 2279,
+    "worst_us": 5067099,
     "dead_events": 41,
     "recover": null
    },
    {
     "i": 23,
     "name": "t5.2019.12.09_68",
-    "text": "at>thament>she>heard>rapid>footsteps~",
+    "text": "at>that>moment>card>rapid>footsteps~",
     "truth": "at>that>moment>she>heard>rapid>footsteps~",
-    "errors": 4,
+    "errors": 6,
     "steps": 2220,
-    "late": 2218,
-    "worst_us": 5049545,
-    "dead_events": 267,
+    "late": 2210,
+    "worst_us": 5050199,
+    "dead_events": 264,
     "recover": null
    },
    {
     "i": 24,
     "name": "t5.2019.12.11_5",
-    "text": "pot>i>have>to>hear>>le>tale~",
+    "text": "pot>i>have>to>hear>the>tale~",
     "truth": "but>i>have>to>hear>the>whole>tale~",
     "errors": 8,
     "steps": 1296,
     "late": 1292,
-    "worst_us": 5054020,
-    "dead_events": 13,
+    "worst_us": 5053158,
+    "dead_events": 11,
     "recover": null
    },
    {
     "i": 25,
     "name": "t5.2019.12.11_21",
-    "text": "this>fuzzy,>probstic>approach>is>ible>onew",
+    "text": "this>fuzzy,>probabiiistic>approach>is>a>sensil~",
     "truth": "this>fuzzy,>probabilistic>approach>is>a>sensible>one~",
-    "errors": 12,
-    "steps": 1971,
-    "late": 1969,
-    "worst_us": 5056002,
-    "dead_events": 11,
+    "errors": 7,
+    "steps": 2223,
+    "late": 2219,
+    "worst_us": 5051547,
+    "dead_events": 13,
     "recover": null
    },
    {
     "i": 26,
     "name": "t5.2019.12.11_31",
-    "text": "he>needed>to>>p>his>mind~",
+    "text": "he>needed>to>develop>his>mind~",
     "truth": "he>needed>to>develop>his>mind~",
-    "errors": 6,
-    "steps": 1379,
-    "late": 1376,
-    "worst_us": 5053211,
-    "dead_events": 26,
+    "errors": 0,
+    "steps": 1631,
+    "late": 1620,
+    "worst_us": 2584188,
+    "dead_events": 33,
     "recover": null
    },
    {
     "i": 27,
     "name": "t5.2019.12.11_33",
-    "text": "people>he>also>adopting>a>ier>diet~",
+    "text": "people>here>are>also>aag>a>healthier>~",
     "truth": "people>here>are>also>adopting>a>healthier>diet~",
-    "errors": 12,
+    "errors": 10,
     "steps": 1890,
-    "late": 1889,
-    "worst_us": 5056472,
-    "dead_events": 26,
+    "late": 1886,
+    "worst_us": 5056239,
+    "dead_events": 32,
     "recover": null
    },
    {
-    "i": 28,
-    "name": "t5.2019.12.11_34",
-    "text": "the>royal>had>left>its>mark>long>shower>releyed>hel>further~",
-    "truth": "the>royal>navy>had>left>its>mark~",
-    "errors": 37,
-    "steps": 2931,
-    "late": 2929,
-    "worst_us": 5065598,
-    "dead_events": 64,
+    "i": 29,
+    "name": "t5.2019.12.11_39",
+    "text": "a>long>shower>releyed>her>stiil>further~",
+    "truth": "a>long>shower>relaxed>her>still>further~",
+    "errors": 3,
+    "steps": 1886,
+    "late": 1877,
+    "worst_us": 3127136,
+    "dead_events": 41,
     "recover": null
    },
    {
     "i": 30,
     "name": "t5.2019.12.11_61",
-    "text": "t>in>nuts>and>carrots>lend~",
+    "text": "thhown>in>nuts>and>s>and>blend~",
     "truth": "thrown>in>nuts>and>carrots>and>blend~",
-    "errors": 10,
-    "steps": 1846,
-    "late": 1845,
-    "worst_us": 5056679,
-    "dead_events": 210,
+    "errors": 7,
+    "steps": 2098,
+    "late": 2095,
+    "worst_us": 5053116,
+    "dead_events": 235,
     "recover": null
    },
    {
     "i": 31,
     "name": "t5.2019.12.18_5",
-    "text": "he>lifted>d>out>of>the>water>ton>his>hair~",
+    "text": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
     "truth": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
-    "errors": 14,
-    "steps": 1759,
-    "late": 1755,
-    "worst_us": 5056014,
-    "dead_events": 15,
+    "errors": 0,
+    "steps": 2263,
+    "late": 2263,
+    "worst_us": 5003898,
+    "dead_events": 22,
     "recover": null
    },
    {
     "i": 32,
     "name": "t5.2019.12.18_21",
-    "text": "the>servants>wow>whether>it>was>possible>>back>down>the>valley~",
+    "text": "thes>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
     "truth": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
-    "errors": 13,
-    "steps": 2297,
-    "late": 2292,
-    "worst_us": 5055471,
-    "dead_events": 32,
+    "errors": 8,
+    "steps": 2549,
+    "late": 2539,
+    "worst_us": 5048350,
+    "dead_events": 37,
     "recover": null
    },
    {
     "i": 33,
     "name": "t5.2019.12.18_31",
-    "text": "why>u>prepared>to>play>such>ade>gamee>to>put>your>whol>in>jeopardy>liie>this?",
+    "text": "why>ar>you>prepardy>such>adeaperate>gamee>to>put>your>whole>futur>in>jeopandy>liie>this?",
     "truth": "why>are>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?",
-    "errors": 24,
-    "steps": 3180,
-    "late": 3168,
-    "worst_us": 5053462,
-    "dead_events": 86,
+    "errors": 15,
+    "steps": 3684,
+    "late": 3675,
+    "worst_us": 5051917,
+    "dead_events": 93,
+    "recover": null
+   },
+   {
+    "i": 34,
+    "name": "t5.2019.12.18_33",
+    "text": "you>ha>red>cheeks,>just>like>a>wooden>doll~",
+    "truth": "you>had>round>red>cheeks,>just>like>a>wooden>doll~",
+    "errors": 7,
+    "steps": 1899,
+    "late": 1895,
+    "worst_us": 5047560,
+    "dead_events": 59,
     "recover": null
    },
    {
     "i": 35,
     "name": "t5.2019.12.18_34",
-    "text": "i>have>sever>apples,>seven>and>seven>banaras~",
+    "text": "i>have>sever>apples,>seven>oranges>and>seven>banararumpy>wizards>make>a>toxic>brew>for>the>jovicl>queen~",
     "truth": "i>have>seven>apples,>seven>oranges>and>seven>bananas~",
-    "errors": 10,
-    "steps": 1681,
-    "late": 1669,
-    "worst_us": 5052968,
-    "dead_events": 58,
-    "recover": null
-   },
-   {
-    "i": 36,
-    "name": "t5.2019.12.18_39",
-    "text": "grumpy>wiimake>a>toxic>brew>for>tl>queen~",
-    "truth": "grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~",
-    "errors": 14,
-    "steps": 1883,
-    "late": 1883,
-    "worst_us": 5058883,
-    "dead_events": 76,
+    "errors": 53,
+    "steps": 4084,
+    "late": 4067,
+    "worst_us": 5051648,
+    "dead_events": 157,
     "recover": null
    },
    {
     "i": 37,
     "name": "t5.2019.12.18_61",
-    "text": "he>reckons>heess>on>the>fieldderon>learning>the>lingo~",
+    "text": "he>reckons>his>success>>fielddepends>on>learning>the>lingo~",
     "truth": "he>reckons>his>success>on>the>field>depends>on>learning>the>lingo~",
-    "errors": 14,
-    "steps": 2883,
-    "late": 2876,
-    "worst_us": 5055696,
-    "dead_events": 384,
+    "errors": 7,
+    "steps": 3387,
+    "late": 3385,
+    "worst_us": 5055312,
+    "dead_events": 478,
     "recover": null
    },
    {
     "i": 38,
     "name": "t5.2019.12.20_5",
-    "text": "i'm>not>toough>to>toe>the>line~",
+    "text": "i'm>not>toough>enoughh>the>line~",
     "truth": "i'm>not>tough>enough>to>toe>the>line~",
-    "errors": 6,
+    "errors": 8,
     "steps": 1214,
-    "late": 1214,
-    "worst_us": 5049901,
-    "dead_events": 18,
+    "late": 1213,
+    "worst_us": 5047925,
+    "dead_events": 23,
     "recover": null
    },
    {
     "i": 39,
     "name": "t5.2019.12.20_21",
-    "text": "q>lot>of>>are>getting>caught>and>weamp>it>out~",
+    "text": "q>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
     "truth": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
-    "errors": 17,
-    "steps": 1708,
-    "late": 1705,
-    "worst_us": 5057064,
-    "dead_events": 13,
+    "errors": 1,
+    "steps": 2212,
+    "late": 2212,
+    "worst_us": 3834119,
+    "dead_events": 15,
     "recover": null
    },
    {
     "i": 40,
     "name": "t5.2019.12.20_31",
-    "text": "these>agentw>being>tested>in>clinicals>with>people>at>risk~",
+    "text": "these>agents>are>now>beid>in>clinical>trials>with>peopl>at>risk~",
     "truth": "these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~",
-    "errors": 14,
-    "steps": 2146,
-    "late": 2143,
-    "worst_us": 5051316,
+    "errors": 9,
+    "steps": 2398,
+    "late": 2395,
+    "worst_us": 5053549,
     "dead_events": 42,
     "recover": null
    },
    {
     "i": 41,
     "name": "t5.2019.12.20_33",
-    "text": "thhe>said>it>made>the>name>se>orchids>and>herey~",
+    "text": "the>way>he>said>it>made>the>name>sound>like>orchidheny~",
     "truth": "the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~",
-    "errors": 16,
-    "steps": 1828,
-    "late": 1826,
-    "worst_us": 5057522,
-    "dead_events": 28,
+    "errors": 8,
+    "steps": 2080,
+    "late": 2076,
+    "worst_us": 5052821,
+    "dead_events": 31,
     "recover": null
    },
    {
     "i": 42,
     "name": "t5.2019.12.20_34",
-    "text": "pacloy>with>five>dozen>liques~",
+    "text": "pack>my>box>with>five>dozen>liquor>jugs~",
     "truth": "pack>my>box>with>five>dozen>liquor>jugs~",
-    "errors": 13,
-    "steps": 1194,
-    "late": 1192,
-    "worst_us": 5055002,
-    "dead_events": 22,
+    "errors": 0,
+    "steps": 1698,
+    "late": 1698,
+    "worst_us": 2787115,
+    "dead_events": 32,
     "recover": null
    },
    {
     "i": 43,
     "name": "t5.2019.12.20_39",
-    "text": "state>officials>are>alwa>threat,>always>being>pped~",
+    "text": "state>officials>are>always>under>threats>being>lidnapped~",
     "truth": "state>officials>are>always>under>threat,>always>being>kidnapped~",
-    "errors": 13,
-    "steps": 2138,
-    "late": 2135,
-    "worst_us": 5051190,
-    "dead_events": 57,
+    "errors": 8,
+    "steps": 2390,
+    "late": 2387,
+    "worst_us": 5051007,
+    "dead_events": 55,
     "recover": null
    },
    {
     "i": 44,
     "name": "t5.2019.12.20_61",
-    "text": "that's>whenn>i>threw>uplrpet~",
+    "text": "that's>whenn>i>threw>up>on>the>carpet~",
     "truth": "that's>when>i>threw>up>on>the>carpet~",
-    "errors": 11,
-    "steps": 1155,
-    "late": 1153,
-    "worst_us": 5061121,
-    "dead_events": 72,
+    "errors": 1,
+    "steps": 1407,
+    "late": 1407,
+    "worst_us": 3427144,
+    "dead_events": 88,
     "recover": null
    },
    {
     "i": 45,
     "name": "t5.2020.01.06_5",
-    "text": "they>breathe>air>anarrot>swim~",
+    "text": "they>breathe>air>and>they>canrof>sfrom>the>terroce,>a>proad>flight>of>eentral>steps>led>dowwn>to>lawns>and>forerbeds~",
     "truth": "they>breathe>air>and>they>cannot>swim~",
-    "errors": 10,
-    "steps": 1134,
-    "late": 1133,
-    "worst_us": 5058315,
-    "dead_events": 9,
+    "errors": 82,
+    "steps": 4094,
+    "late": 4073,
+    "worst_us": 5054208,
+    "dead_events": 114,
     "recover": null
    },
    {
-    "i": 46,
-    "name": "t5.2020.01.06_21",
-    "text": "from>the>terrooad>flight>of>central>stepsowwn>to>lawns>and>formal>flowerthe>corpses>lay>uncovered>in>t>plastic>sheeets~",
-    "truth": "from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flowerbeds~",
-    "errors": 59,
-    "steps": 4075,
-    "late": 4067,
-    "worst_us": 5061261,
-    "dead_events": 61,
+    "i": 47,
+    "name": "t5.2020.01.06_31",
+    "text": "the>corpses>lay>uncovered>in>the>oper>on>plastic>sheeets~",
+    "truth": "the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~",
+    "errors": 2,
+    "steps": 1871,
+    "late": 1871,
+    "worst_us": 3384713,
+    "dead_events": 41,
     "recover": null
    },
    {
     "i": 48,
     "name": "t5.2020.01.06_39",
-    "text": "hame>on>us>aring~",
+    "text": "hame>on>us>for>not>caring~",
     "truth": "shame>on>us>for>not>caring~",
-    "errors": 10,
-    "steps": 657,
-    "late": 653,
-    "worst_us": 5060727,
-    "dead_events": 30,
+    "errors": 1,
+    "steps": 909,
+    "late": 909,
+    "worst_us": 4705213,
+    "dead_events": 43,
     "recover": null
    },
    {
     "i": 49,
     "name": "t5.2020.01.06_61",
-    "text": "the>other>battalions>veated>bythe>panic>aand>also>fled>the>ene>of>>the>council>thest>of>horrons>was>revealedmal>coal>firee>burred>in>theee~",
+    "text": "the>otalions>were>infected>bythe>panic>aand>also>fled~",
     "truth": "the>other>battalions>were>infected>by>the>panic>and>also>fled~",
-    "errors": 90,
-    "steps": 4928,
-    "late": 4923,
-    "worst_us": 5057949,
-    "dead_events": 433,
+    "errors": 10,
+    "steps": 1965,
+    "late": 1961,
+    "worst_us": 5049552,
+    "dead_events": 360,
+    "recover": null
+   },
+   {
+    "i": 50,
+    "name": "t5.2020.01.08_5",
+    "text": "on>the>eee>of>>the>council>the>worsorrons>was>revealed~",
+    "truth": "on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~",
+    "errors": 9,
+    "steps": 2193,
+    "late": 2189,
+    "worst_us": 5046716,
+    "dead_events": 29,
+    "recover": null
+   },
+   {
+    "i": 51,
+    "name": "t5.2020.01.08_21",
+    "text": "a>small>coal>fire>burned>in>the>grate~",
+    "truth": "a>small>coal>fire>burned>in>the>grate~",
+    "errors": 0,
+    "steps": 1494,
+    "late": 1494,
+    "worst_us": 3455219,
+    "dead_events": 9,
     "recover": null
    },
    {
     "i": 52,
     "name": "t5.2020.01.08_31",
-    "text": "the>result>is>a>lighter>webric,>but>one>whichh>still>s>the>yarn~",
+    "text": "the>result>is>a>lighter>weightt>but>one>whichh>still>shows>off>the>yarn~",
     "truth": "the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~",
-    "errors": 16,
-    "steps": 2180,
-    "late": 2176,
-    "worst_us": 5059974,
-    "dead_events": 57,
+    "errors": 9,
+    "steps": 2432,
+    "late": 2424,
+    "worst_us": 5051985,
+    "dead_events": 58,
     "recover": null
    },
    {
     "i": 53,
     "name": "t5.2020.01.08_33",
-    "text": "perhaps>they>wept>his>olld>cunreney~",
+    "text": "perhaps>they>would>accept>his>olld>cunreney~",
     "truth": "perhaps>they>would>accept>his>old>currency~",
-    "errors": 11,
-    "steps": 1351,
-    "late": 1350,
-    "worst_us": 5055745,
-    "dead_events": 44,
+    "errors": 3,
+    "steps": 1603,
+    "late": 1603,
+    "worst_us": 4691831,
+    "dead_events": 54,
     "recover": null
    },
    {
     "i": 54,
     "name": "t5.2020.01.08_34",
-    "text": "alrea>grass>was>becoming>crisp>st~",
+    "text": "alread>rass>was>becoming>crisp>with>frost~",
     "truth": "already>the>grass>was>becoming>crisp>with>frost~",
-    "errors": 14,
-    "steps": 1428,
-    "late": 1421,
-    "worst_us": 5046750,
-    "dead_events": 64,
+    "errors": 6,
+    "steps": 1680,
+    "late": 1673,
+    "worst_us": 5053978,
+    "dead_events": 67,
+    "recover": null
+   },
+   {
+    "i": 55,
+    "name": "t5.2020.01.08_39",
+    "text": "it>is>the>necessary>foundation>for>growth>of>small>bee~",
+    "truth": "it>is>the>necessary>foundation>for>growth>of>small>businesses~",
+    "errors": 7,
+    "steps": 2075,
+    "late": 2065,
+    "worst_us": 5048307,
+    "dead_events": 79,
     "recover": null
    },
    {
     "i": 56,
     "name": "t5.2020.01.08_61",
-    "text": "celia>constantly>refere>to>h>drowning>accident~",
+    "text": "celia>constantly>refere>to>her>mothes>drowning>accident~",
     "truth": "celia>constantly>refers>to>her>mother's>drowning>accident~",
-    "errors": 12,
-    "steps": 1856,
-    "late": 1844,
-    "worst_us": 5053245,
-    "dead_events": 168,
+    "errors": 3,
+    "steps": 2108,
+    "late": 2108,
+    "worst_us": 3302416,
+    "dead_events": 192,
     "recover": null
    },
    {
     "i": 57,
     "name": "t5.2020.01.13_22",
-    "text": "creerick>brousht>many>very>exqpel>jewwels~",
+    "text": "crany>frederick>brousht>many>veryyite>opal>jewwels~",
     "truth": "crazy>frederick>bought>many>very>exquisite>opal>jewels~",
-    "errors": 19,
-    "steps": 1619,
-    "late": 1618,
-    "worst_us": 5055647,
-    "dead_events": 9,
+    "errors": 11,
+    "steps": 1871,
+    "late": 1856,
+    "worst_us": 5055547,
+    "dead_events": 8,
     "recover": null
    },
    {
     "i": 58,
     "name": "t5.2020.01.13_25",
-    "text": "sphinx>of>black,>udge>my>vow~",
+    "text": "sphinx>of>black>quartt,,>udge>my>vow~",
     "truth": "sphinx>of>black>quartz,>judge>my>vow~",
-    "errors": 8,
-    "steps": 1305,
-    "late": 1305,
-    "worst_us": 5059993,
-    "dead_events": 3,
+    "errors": 3,
+    "steps": 1557,
+    "late": 1557,
+    "worst_us": 3386458,
+    "dead_events": 5,
     "recover": null
    },
    {
     "i": 59,
     "name": "t5.2020.01.13_121",
-    "text": "residere>warned>to>rrepare>fffences~",
+    "text": "residents>were>warned>toare>flod>defences~",
     "truth": "residents>were>warned>to>prepare>flood>defences~",
-    "errors": 14,
-    "steps": 1693,
-    "late": 1691,
-    "worst_us": 5057840,
-    "dead_events": 34,
+    "errors": 6,
+    "steps": 1945,
+    "late": 1936,
+    "worst_us": 5046299,
+    "dead_events": 41,
+    "recover": null
+   },
+   {
+    "i": 60,
+    "name": "t5.2020.01.15_22",
+    "text": "imagine>a>star>with>a>mass>ten>times>that>of>the>son~",
+    "truth": "imagine>a>star>with>a>mass>ten>times>that>of>the>sun~",
+    "errors": 1,
+    "steps": 2357,
+    "late": 2357,
+    "worst_us": 4861616,
+    "dead_events": 18,
     "recover": null
    },
    {
     "i": 61,
     "name": "t5.2020.01.15_25",
-    "text": "the>alder>boys>an>not>de>however~",
+    "text": "the>boys>ane>hot>deterrd,,>however~",
     "truth": "the>elder>boys>are>not>deterred,>however~",
     "errors": 10,
     "steps": 1433,
-    "late": 1422,
-    "worst_us": 5049339,
-    "dead_events": 19,
+    "late": 1428,
+    "worst_us": 5056547,
+    "dead_events": 21,
     "recover": null
    },
    {
     "i": 62,
     "name": "t5.2020.01.15_121",
-    "text": "you>hever>used>ar,>you>know~",
+    "text": "you>hever>used>to>swear,>you>know~",
     "truth": "you>never>used>to>swear,>you>know~",
-    "errors": 7,
-    "steps": 1265,
-    "late": 1263,
-    "worst_us": 5069368,
-    "dead_events": 32,
+    "errors": 1,
+    "steps": 1517,
+    "late": 1517,
+    "worst_us": 4040558,
+    "dead_events": 46,
     "recover": null
    }
   ]
@@ -1407,7 +1479,7 @@
   "sentences": 63,
   "steps": 155171,
   "late": 0,
-  "worst_us": 15467,
+  "worst_us": 15037,
   "errors": 117,
   "chars": 3484,
   "cer": 0.0336,
@@ -1421,7 +1493,7 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 5425,
+    "worst_us": 12070,
     "dead_events": 15,
     "recover": null
    },
@@ -1433,7 +1505,7 @@
     "errors": 0,
     "steps": 3636,
     "late": 0,
-    "worst_us": 5296,
+    "worst_us": 10793,
     "dead_events": 87,
     "recover": null
    },
@@ -1445,7 +1517,7 @@
     "errors": 3,
     "steps": 3521,
     "late": 0,
-    "worst_us": 5472,
+    "worst_us": 10491,
     "dead_events": 28,
     "recover": null
    },
@@ -1457,7 +1529,7 @@
     "errors": 6,
     "steps": 5049,
     "late": 0,
-    "worst_us": 6264,
+    "worst_us": 12699,
     "dead_events": 77,
     "recover": null
    },
@@ -1469,7 +1541,7 @@
     "errors": 3,
     "steps": 3824,
     "late": 0,
-    "worst_us": 6404,
+    "worst_us": 11282,
     "dead_events": 53,
     "recover": null
    },
@@ -1481,7 +1553,7 @@
     "errors": 3,
     "steps": 3948,
     "late": 0,
-    "worst_us": 6481,
+    "worst_us": 11066,
     "dead_events": 109,
     "recover": null
    },
@@ -1493,7 +1565,7 @@
     "errors": 0,
     "steps": 3431,
     "late": 0,
-    "worst_us": 8006,
+    "worst_us": 11106,
     "dead_events": 96,
     "recover": null
    },
@@ -1505,7 +1577,7 @@
     "errors": 0,
     "steps": 1807,
     "late": 0,
-    "worst_us": 6567,
+    "worst_us": 11594,
     "dead_events": 18,
     "recover": null
    },
@@ -1517,7 +1589,7 @@
     "errors": 7,
     "steps": 4281,
     "late": 0,
-    "worst_us": 6642,
+    "worst_us": 10363,
     "dead_events": 48,
     "recover": null
    },
@@ -1529,7 +1601,7 @@
     "errors": 4,
     "steps": 3008,
     "late": 0,
-    "worst_us": 6667,
+    "worst_us": 10388,
     "dead_events": 52,
     "recover": null
    },
@@ -1541,7 +1613,7 @@
     "errors": 1,
     "steps": 3188,
     "late": 0,
-    "worst_us": 6837,
+    "worst_us": 10719,
     "dead_events": 26,
     "recover": null
    },
@@ -1553,7 +1625,7 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 6488,
+    "worst_us": 6133,
     "dead_events": 15,
     "recover": null
    },
@@ -1565,7 +1637,7 @@
     "errors": 1,
     "steps": 4241,
     "late": 0,
-    "worst_us": 6275,
+    "worst_us": 13597,
     "dead_events": 46,
     "recover": null
    },
@@ -1577,7 +1649,7 @@
     "errors": 1,
     "steps": 2161,
     "late": 0,
-    "worst_us": 6045,
+    "worst_us": 8338,
     "dead_events": 23,
     "recover": null
    },
@@ -1589,7 +1661,7 @@
     "errors": 1,
     "steps": 930,
     "late": 0,
-    "worst_us": 8878,
+    "worst_us": 8804,
     "dead_events": 6,
     "recover": null
    },
@@ -1601,7 +1673,7 @@
     "errors": 2,
     "steps": 3235,
     "late": 0,
-    "worst_us": 6908,
+    "worst_us": 7094,
     "dead_events": 26,
     "recover": null
    },
@@ -1613,7 +1685,7 @@
     "errors": 9,
     "steps": 4496,
     "late": 0,
-    "worst_us": 10383,
+    "worst_us": 10419,
     "dead_events": 90,
     "recover": null
    },
@@ -1625,7 +1697,7 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 11650,
+    "worst_us": 12654,
     "dead_events": 17,
     "recover": null
    },
@@ -1637,7 +1709,7 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 10132,
+    "worst_us": 10821,
     "dead_events": 7,
     "recover": null
    },
@@ -1649,7 +1721,7 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 15047,
+    "worst_us": 10887,
     "dead_events": 23,
     "recover": null
    },
@@ -1661,7 +1733,7 @@
     "errors": 4,
     "steps": 2865,
     "late": 0,
-    "worst_us": 13136,
+    "worst_us": 11441,
     "dead_events": 29,
     "recover": null
    },
@@ -1673,7 +1745,7 @@
     "errors": 1,
     "steps": 4266,
     "late": 0,
-    "worst_us": 12833,
+    "worst_us": 11244,
     "dead_events": 48,
     "recover": null
    },
@@ -1685,7 +1757,7 @@
     "errors": 1,
     "steps": 2532,
     "late": 0,
-    "worst_us": 11053,
+    "worst_us": 6266,
     "dead_events": 47,
     "recover": null
    },
@@ -1697,7 +1769,7 @@
     "errors": 0,
     "steps": 2472,
     "late": 0,
-    "worst_us": 10064,
+    "worst_us": 5979,
     "dead_events": 298,
     "recover": null
    },
@@ -1709,7 +1781,7 @@
     "errors": 2,
     "steps": 1548,
     "late": 0,
-    "worst_us": 12390,
+    "worst_us": 5950,
     "dead_events": 14,
     "recover": null
    },
@@ -1721,7 +1793,7 @@
     "errors": 1,
     "steps": 2475,
     "late": 0,
-    "worst_us": 11082,
+    "worst_us": 5932,
     "dead_events": 14,
     "recover": null
    },
@@ -1733,7 +1805,7 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 11192,
+    "worst_us": 6196,
     "dead_events": 33,
     "recover": null
    },
@@ -1745,7 +1817,7 @@
     "errors": 0,
     "steps": 2394,
     "late": 0,
-    "worst_us": 11010,
+    "worst_us": 5948,
     "dead_events": 38,
     "recover": null
    },
@@ -1757,7 +1829,7 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 12337,
+    "worst_us": 6034,
     "dead_events": 37,
     "recover": null
    },
@@ -1769,7 +1841,7 @@
     "errors": 3,
     "steps": 1886,
     "late": 0,
-    "worst_us": 6900,
+    "worst_us": 6241,
     "dead_events": 41,
     "recover": null
    },
@@ -1781,7 +1853,7 @@
     "errors": 1,
     "steps": 2350,
     "late": 0,
-    "worst_us": 11917,
+    "worst_us": 6052,
     "dead_events": 263,
     "recover": null
    },
@@ -1793,7 +1865,7 @@
     "errors": 0,
     "steps": 2263,
     "late": 0,
-    "worst_us": 11956,
+    "worst_us": 11624,
     "dead_events": 22,
     "recover": null
    },
@@ -1805,7 +1877,7 @@
     "errors": 0,
     "steps": 2801,
     "late": 0,
-    "worst_us": 11065,
+    "worst_us": 11805,
     "dead_events": 39,
     "recover": null
    },
@@ -1817,7 +1889,7 @@
     "errors": 5,
     "steps": 3936,
     "late": 0,
-    "worst_us": 10884,
+    "worst_us": 11972,
     "dead_events": 102,
     "recover": null
    },
@@ -1829,7 +1901,7 @@
     "errors": 0,
     "steps": 2151,
     "late": 0,
-    "worst_us": 11641,
+    "worst_us": 12715,
     "dead_events": 66,
     "recover": null
    },
@@ -1841,7 +1913,7 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 10400,
+    "worst_us": 14397,
     "dead_events": 70,
     "recover": null
    },
@@ -1853,7 +1925,7 @@
     "errors": 1,
     "steps": 2387,
     "late": 0,
-    "worst_us": 15467,
+    "worst_us": 13029,
     "dead_events": 95,
     "recover": null
    },
@@ -1865,7 +1937,7 @@
     "errors": 1,
     "steps": 3639,
     "late": 0,
-    "worst_us": 9442,
+    "worst_us": 11461,
     "dead_events": 506,
     "recover": null
    },
@@ -1877,7 +1949,7 @@
     "errors": 1,
     "steps": 1466,
     "late": 0,
-    "worst_us": 7017,
+    "worst_us": 6034,
     "dead_events": 26,
     "recover": null
    },
@@ -1889,7 +1961,7 @@
     "errors": 1,
     "steps": 2212,
     "late": 0,
-    "worst_us": 8867,
+    "worst_us": 6546,
     "dead_events": 15,
     "recover": null
    },
@@ -1901,7 +1973,7 @@
     "errors": 0,
     "steps": 2650,
     "late": 0,
-    "worst_us": 12090,
+    "worst_us": 6294,
     "dead_events": 44,
     "recover": null
    },
@@ -1913,7 +1985,7 @@
     "errors": 2,
     "steps": 2332,
     "late": 0,
-    "worst_us": 11678,
+    "worst_us": 6249,
     "dead_events": 35,
     "recover": null
    },
@@ -1925,7 +1997,7 @@
     "errors": 0,
     "steps": 1698,
     "late": 0,
-    "worst_us": 9607,
+    "worst_us": 6049,
     "dead_events": 32,
     "recover": null
    },
@@ -1937,7 +2009,7 @@
     "errors": 1,
     "steps": 2642,
     "late": 0,
-    "worst_us": 10865,
+    "worst_us": 6130,
     "dead_events": 67,
     "recover": null
    },
@@ -1949,7 +2021,7 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 10735,
+    "worst_us": 8290,
     "dead_events": 88,
     "recover": null
    },
@@ -1961,7 +2033,7 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 10914,
+    "worst_us": 11722,
     "dead_events": 14,
     "recover": null
    },
@@ -1973,7 +2045,7 @@
     "errors": 4,
     "steps": 3196,
     "late": 0,
-    "worst_us": 11596,
+    "worst_us": 13537,
     "dead_events": 31,
     "recover": null
    },
@@ -1985,7 +2057,7 @@
     "errors": 2,
     "steps": 1871,
     "late": 0,
-    "worst_us": 11087,
+    "worst_us": 14314,
     "dead_events": 41,
     "recover": null
    },
@@ -1997,7 +2069,7 @@
     "errors": 1,
     "steps": 909,
     "late": 0,
-    "worst_us": 11772,
+    "worst_us": 10694,
     "dead_events": 43,
     "recover": null
    },
@@ -2009,7 +2081,7 @@
     "errors": 2,
     "steps": 2217,
     "late": 0,
-    "worst_us": 10456,
+    "worst_us": 11975,
     "dead_events": 413,
     "recover": null
    },
@@ -2021,7 +2093,7 @@
     "errors": 4,
     "steps": 2445,
     "late": 0,
-    "worst_us": 12080,
+    "worst_us": 15037,
     "dead_events": 35,
     "recover": null
    },
@@ -2033,7 +2105,7 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 11641,
+    "worst_us": 10008,
     "dead_events": 9,
     "recover": null
    },
@@ -2045,7 +2117,7 @@
     "errors": 3,
     "steps": 2684,
     "late": 0,
-    "worst_us": 10739,
+    "worst_us": 11960,
     "dead_events": 63,
     "recover": null
    },
@@ -2057,7 +2129,7 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 13183,
+    "worst_us": 11208,
     "dead_events": 54,
     "recover": null
    },
@@ -2069,7 +2141,7 @@
     "errors": 0,
     "steps": 1932,
     "late": 0,
-    "worst_us": 10718,
+    "worst_us": 12682,
     "dead_events": 76,
     "recover": null
    },
@@ -2081,7 +2153,7 @@
     "errors": 0,
     "steps": 2327,
     "late": 0,
-    "worst_us": 11905,
+    "worst_us": 6301,
     "dead_events": 90,
     "recover": null
    },
@@ -2093,7 +2165,7 @@
     "errors": 3,
     "steps": 2108,
     "late": 0,
-    "worst_us": 12395,
+    "worst_us": 6332,
     "dead_events": 192,
     "recover": null
    },
@@ -2105,7 +2177,7 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 12611,
+    "worst_us": 6002,
     "dead_events": 9,
     "recover": null
    },
@@ -2117,7 +2189,7 @@
     "errors": 3,
     "steps": 1557,
     "late": 0,
-    "worst_us": 10792,
+    "worst_us": 14275,
     "dead_events": 5,
     "recover": null
    },
@@ -2129,7 +2201,7 @@
     "errors": 1,
     "steps": 2197,
     "late": 0,
-    "worst_us": 9726,
+    "worst_us": 11986,
     "dead_events": 49,
     "recover": null
    },
@@ -2141,7 +2213,7 @@
     "errors": 1,
     "steps": 2357,
     "late": 0,
-    "worst_us": 11748,
+    "worst_us": 15020,
     "dead_events": 18,
     "recover": null
    },
@@ -2153,7 +2225,7 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 6384,
+    "worst_us": 12889,
     "dead_events": 24,
     "recover": null
    },
@@ -2165,7 +2237,7 @@
     "errors": 1,
     "steps": 1517,
     "late": 0,
-    "worst_us": 6244,
+    "worst_us": 12807,
     "dead_events": 46,
     "recover": null
    }
@@ -2174,8 +2246,8 @@
  "D": {
   "sentences": 63,
   "steps": 155171,
-  "late": 2,
-  "worst_us": 22955,
+  "late": 0,
+  "worst_us": 13371,
   "errors": 225,
   "chars": 3484,
   "cer": 0.0646,
@@ -2189,7 +2261,7 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 9301,
+    "worst_us": 4884,
     "dead_events": 27,
     "recover": null
    },
@@ -2201,7 +2273,7 @@
     "errors": 1,
     "steps": 3636,
     "late": 0,
-    "worst_us": 10628,
+    "worst_us": 11925,
     "dead_events": 99,
     "recover": null
    },
@@ -2213,7 +2285,7 @@
     "errors": 4,
     "steps": 3521,
     "late": 0,
-    "worst_us": 5921,
+    "worst_us": 5191,
     "dead_events": 40,
     "recover": null
    },
@@ -2225,7 +2297,7 @@
     "errors": 8,
     "steps": 5049,
     "late": 0,
-    "worst_us": 5951,
+    "worst_us": 13371,
     "dead_events": 89,
     "recover": null
    },
@@ -2237,7 +2309,7 @@
     "errors": 3,
     "steps": 3824,
     "late": 0,
-    "worst_us": 5910,
+    "worst_us": 12326,
     "dead_events": 65,
     "recover": null
    },
@@ -2249,7 +2321,7 @@
     "errors": 4,
     "steps": 3948,
     "late": 0,
-    "worst_us": 6166,
+    "worst_us": 10255,
     "dead_events": 121,
     "recover": null
    },
@@ -2261,7 +2333,7 @@
     "errors": 1,
     "steps": 3431,
     "late": 0,
-    "worst_us": 7840,
+    "worst_us": 5027,
     "dead_events": 108,
     "recover": null
    },
@@ -2273,7 +2345,7 @@
     "errors": 5,
     "steps": 1807,
     "late": 0,
-    "worst_us": 6025,
+    "worst_us": 5148,
     "dead_events": 30,
     "recover": null
    },
@@ -2285,7 +2357,7 @@
     "errors": 37,
     "steps": 4281,
     "late": 0,
-    "worst_us": 7046,
+    "worst_us": 5147,
     "dead_events": 60,
     "recover": null
    },
@@ -2297,7 +2369,7 @@
     "errors": 33,
     "steps": 3008,
     "late": 0,
-    "worst_us": 10146,
+    "worst_us": 4951,
     "dead_events": 64,
     "recover": null
    },
@@ -2309,7 +2381,7 @@
     "errors": 1,
     "steps": 3188,
     "late": 0,
-    "worst_us": 8526,
+    "worst_us": 5400,
     "dead_events": 38,
     "recover": null
    },
@@ -2321,7 +2393,7 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 10444,
+    "worst_us": 4998,
     "dead_events": 27,
     "recover": null
    },
@@ -2333,7 +2405,7 @@
     "errors": 5,
     "steps": 4241,
     "late": 0,
-    "worst_us": 9506,
+    "worst_us": 5396,
     "dead_events": 56,
     "recover": null
    },
@@ -2345,7 +2417,7 @@
     "errors": 0,
     "steps": 2161,
     "late": 0,
-    "worst_us": 8689,
+    "worst_us": 5262,
     "dead_events": 35,
     "recover": null
    },
@@ -2357,7 +2429,7 @@
     "errors": 1,
     "steps": 930,
     "late": 0,
-    "worst_us": 9873,
+    "worst_us": 4920,
     "dead_events": 18,
     "recover": null
    },
@@ -2369,7 +2441,7 @@
     "errors": 3,
     "steps": 3235,
     "late": 0,
-    "worst_us": 13155,
+    "worst_us": 10258,
     "dead_events": 36,
     "recover": null
    },
@@ -2381,7 +2453,7 @@
     "errors": 12,
     "steps": 4496,
     "late": 0,
-    "worst_us": 9969,
+    "worst_us": 5368,
     "dead_events": 102,
     "recover": null
    },
@@ -2393,7 +2465,7 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 5967,
+    "worst_us": 5076,
     "dead_events": 29,
     "recover": null
    },
@@ -2405,7 +2477,7 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 6239,
+    "worst_us": 8103,
     "dead_events": 19,
     "recover": null
    },
@@ -2417,7 +2489,7 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 6837,
+    "worst_us": 7156,
     "dead_events": 35,
     "recover": null
    },
@@ -2429,7 +2501,7 @@
     "errors": 4,
     "steps": 2865,
     "late": 0,
-    "worst_us": 6219,
+    "worst_us": 8281,
     "dead_events": 41,
     "recover": null
    },
@@ -2441,7 +2513,7 @@
     "errors": 3,
     "steps": 4266,
     "late": 0,
-    "worst_us": 9916,
+    "worst_us": 8778,
     "dead_events": 60,
     "recover": null
    },
@@ -2453,7 +2525,7 @@
     "errors": 2,
     "steps": 2532,
     "late": 0,
-    "worst_us": 7241,
+    "worst_us": 10708,
     "dead_events": 59,
     "recover": null
    },
@@ -2465,7 +2537,7 @@
     "errors": 0,
     "steps": 2472,
     "late": 0,
-    "worst_us": 6090,
+    "worst_us": 7377,
     "dead_events": 302,
     "recover": null
    },
@@ -2477,7 +2549,7 @@
     "errors": 2,
     "steps": 1548,
     "late": 0,
-    "worst_us": 6000,
+    "worst_us": 10323,
     "dead_events": 26,
     "recover": null
    },
@@ -2489,7 +2561,7 @@
     "errors": 1,
     "steps": 2475,
     "late": 0,
-    "worst_us": 10591,
+    "worst_us": 10805,
     "dead_events": 26,
     "recover": null
    },
@@ -2501,7 +2573,7 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 10278,
+    "worst_us": 5742,
     "dead_events": 44,
     "recover": null
    },
@@ -2513,7 +2585,7 @@
     "errors": 0,
     "steps": 2394,
     "late": 0,
-    "worst_us": 13003,
+    "worst_us": 12240,
     "dead_events": 50,
     "recover": null
    },
@@ -2525,7 +2597,7 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 9624,
+    "worst_us": 12707,
     "dead_events": 49,
     "recover": null
    },
@@ -2537,7 +2609,7 @@
     "errors": 2,
     "steps": 1886,
     "late": 0,
-    "worst_us": 9768,
+    "worst_us": 8405,
     "dead_events": 52,
     "recover": null
    },
@@ -2549,7 +2621,7 @@
     "errors": 1,
     "steps": 2350,
     "late": 0,
-    "worst_us": 12649,
+    "worst_us": 6002,
     "dead_events": 263,
     "recover": null
    },
@@ -2560,8 +2632,8 @@
     "truth": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
     "errors": 0,
     "steps": 2263,
-    "late": 2,
-    "worst_us": 22955,
+    "late": 0,
+    "worst_us": 5866,
     "dead_events": 34,
     "recover": null
    },
@@ -2573,7 +2645,7 @@
     "errors": 1,
     "steps": 2801,
     "late": 0,
-    "worst_us": 19119,
+    "worst_us": 6218,
     "dead_events": 51,
     "recover": null
    },
@@ -2585,7 +2657,7 @@
     "errors": 7,
     "steps": 3936,
     "late": 0,
-    "worst_us": 19670,
+    "worst_us": 6258,
     "dead_events": 114,
     "recover": null
    },
@@ -2597,7 +2669,7 @@
     "errors": 2,
     "steps": 2151,
     "late": 0,
-    "worst_us": 17886,
+    "worst_us": 6177,
     "dead_events": 78,
     "recover": null
    },
@@ -2609,7 +2681,7 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 18115,
+    "worst_us": 6608,
     "dead_events": 82,
     "recover": null
    },
@@ -2621,7 +2693,7 @@
     "errors": 2,
     "steps": 2387,
     "late": 0,
-    "worst_us": 19024,
+    "worst_us": 6208,
     "dead_events": 107,
     "recover": null
    },
@@ -2633,7 +2705,7 @@
     "errors": 5,
     "steps": 3639,
     "late": 0,
-    "worst_us": 19707,
+    "worst_us": 5854,
     "dead_events": 517,
     "recover": null
    },
@@ -2645,7 +2717,7 @@
     "errors": 1,
     "steps": 1466,
     "late": 0,
-    "worst_us": 19373,
+    "worst_us": 6057,
     "dead_events": 38,
     "recover": null
    },
@@ -2657,7 +2729,7 @@
     "errors": 1,
     "steps": 2212,
     "late": 0,
-    "worst_us": 18590,
+    "worst_us": 5951,
     "dead_events": 27,
     "recover": null
    },
@@ -2669,7 +2741,7 @@
     "errors": 2,
     "steps": 2650,
     "late": 0,
-    "worst_us": 18790,
+    "worst_us": 6019,
     "dead_events": 56,
     "recover": null
    },
@@ -2681,7 +2753,7 @@
     "errors": 2,
     "steps": 2332,
     "late": 0,
-    "worst_us": 18053,
+    "worst_us": 6184,
     "dead_events": 47,
     "recover": null
    },
@@ -2693,7 +2765,7 @@
     "errors": 0,
     "steps": 1698,
     "late": 0,
-    "worst_us": 18531,
+    "worst_us": 5808,
     "dead_events": 44,
     "recover": null
    },
@@ -2705,7 +2777,7 @@
     "errors": 1,
     "steps": 2642,
     "late": 0,
-    "worst_us": 17457,
+    "worst_us": 5996,
     "dead_events": 79,
     "recover": null
    },
@@ -2717,7 +2789,7 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 19567,
+    "worst_us": 6215,
     "dead_events": 100,
     "recover": null
    },
@@ -2729,7 +2801,7 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 18107,
+    "worst_us": 5853,
     "dead_events": 26,
     "recover": null
    },
@@ -2741,7 +2813,7 @@
     "errors": 5,
     "steps": 3196,
     "late": 0,
-    "worst_us": 17846,
+    "worst_us": 7673,
     "dead_events": 43,
     "recover": null
    },
@@ -2753,7 +2825,7 @@
     "errors": 3,
     "steps": 1871,
     "late": 0,
-    "worst_us": 19467,
+    "worst_us": 6194,
     "dead_events": 53,
     "recover": null
    },
@@ -2765,7 +2837,7 @@
     "errors": 3,
     "steps": 909,
     "late": 0,
-    "worst_us": 17947,
+    "worst_us": 5959,
     "dead_events": 55,
     "recover": null
    },
@@ -2777,7 +2849,7 @@
     "errors": 1,
     "steps": 2217,
     "late": 0,
-    "worst_us": 19977,
+    "worst_us": 6058,
     "dead_events": 385,
     "recover": null
    },
@@ -2789,7 +2861,7 @@
     "errors": 5,
     "steps": 2445,
     "late": 0,
-    "worst_us": 18697,
+    "worst_us": 6100,
     "dead_events": 47,
     "recover": null
    },
@@ -2801,7 +2873,7 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 18479,
+    "worst_us": 5873,
     "dead_events": 21,
     "recover": null
    },
@@ -2813,7 +2885,7 @@
     "errors": 5,
     "steps": 2684,
     "late": 0,
-    "worst_us": 17554,
+    "worst_us": 5907,
     "dead_events": 75,
     "recover": null
    },
@@ -2825,7 +2897,7 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 18303,
+    "worst_us": 6175,
     "dead_events": 66,
     "recover": null
    },
@@ -2837,7 +2909,7 @@
     "errors": 1,
     "steps": 1932,
     "late": 0,
-    "worst_us": 18602,
+    "worst_us": 5968,
     "dead_events": 88,
     "recover": null
    },
@@ -2849,7 +2921,7 @@
     "errors": 3,
     "steps": 2327,
     "late": 0,
-    "worst_us": 18730,
+    "worst_us": 5960,
     "dead_events": 102,
     "recover": null
    },
@@ -2861,7 +2933,7 @@
     "errors": 3,
     "steps": 2108,
     "late": 0,
-    "worst_us": 19132,
+    "worst_us": 6430,
     "dead_events": 198,
     "recover": null
    },
@@ -2873,7 +2945,7 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 17334,
+    "worst_us": 6058,
     "dead_events": 21,
     "recover": null
    },
@@ -2885,7 +2957,7 @@
     "errors": 4,
     "steps": 1557,
     "late": 0,
-    "worst_us": 17521,
+    "worst_us": 6178,
     "dead_events": 17,
     "recover": null
    },
@@ -2897,7 +2969,7 @@
     "errors": 4,
     "steps": 2197,
     "late": 0,
-    "worst_us": 17404,
+    "worst_us": 6016,
     "dead_events": 61,
     "recover": null
    },
@@ -2909,7 +2981,7 @@
     "errors": 0,
     "steps": 2357,
     "late": 0,
-    "worst_us": 17843,
+    "worst_us": 5779,
     "dead_events": 30,
     "recover": null
    },
@@ -2921,7 +2993,7 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 17881,
+    "worst_us": 6091,
     "dead_events": 36,
     "recover": null
    },
@@ -2933,7 +3005,7 @@
     "errors": 5,
     "steps": 1517,
     "late": 0,
-    "worst_us": 19320,
+    "worst_us": 5872,
     "dead_events": 57,
     "recover": null
    }
@@ -2943,7 +3015,7 @@
   "sentences": 63,
   "steps": 155171,
   "late": 0,
-  "worst_us": 17657,
+  "worst_us": 13700,
   "errors": 294,
   "chars": 3484,
   "cer": 0.0844,
@@ -2957,7 +3029,7 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 9978,
+    "worst_us": 6146,
     "dead_events": 0,
     "recover": null
    },
@@ -2969,7 +3041,7 @@
     "errors": 1,
     "steps": 3636,
     "late": 0,
-    "worst_us": 11943,
+    "worst_us": 11060,
     "dead_events": 0,
     "recover": null
    },
@@ -2981,7 +3053,7 @@
     "errors": 5,
     "steps": 3521,
     "late": 0,
-    "worst_us": 5468,
+    "worst_us": 5799,
     "dead_events": 0,
     "recover": null
    },
@@ -2993,7 +3065,7 @@
     "errors": 8,
     "steps": 5049,
     "late": 0,
-    "worst_us": 5800,
+    "worst_us": 12174,
     "dead_events": 0,
     "recover": null
    },
@@ -3005,7 +3077,7 @@
     "errors": 4,
     "steps": 3824,
     "late": 0,
-    "worst_us": 5806,
+    "worst_us": 11406,
     "dead_events": 0,
     "recover": null
    },
@@ -3017,7 +3089,7 @@
     "errors": 4,
     "steps": 3948,
     "late": 0,
-    "worst_us": 5319,
+    "worst_us": 12468,
     "dead_events": 0,
     "recover": null
    },
@@ -3029,7 +3101,7 @@
     "errors": 5,
     "steps": 3431,
     "late": 0,
-    "worst_us": 6437,
+    "worst_us": 7251,
     "dead_events": 0,
     "recover": null
    },
@@ -3041,7 +3113,7 @@
     "errors": 15,
     "steps": 1807,
     "late": 0,
-    "worst_us": 5602,
+    "worst_us": 6052,
     "dead_events": 0,
     "recover": null
    },
@@ -3053,7 +3125,7 @@
     "errors": 53,
     "steps": 4281,
     "late": 0,
-    "worst_us": 6118,
+    "worst_us": 6014,
     "dead_events": 0,
     "recover": null
    },
@@ -3065,7 +3137,7 @@
     "errors": 37,
     "steps": 3008,
     "late": 0,
-    "worst_us": 9943,
+    "worst_us": 6371,
     "dead_events": 0,
     "recover": null
    },
@@ -3077,7 +3149,7 @@
     "errors": 2,
     "steps": 3188,
     "late": 0,
-    "worst_us": 8532,
+    "worst_us": 5961,
     "dead_events": 0,
     "recover": null
    },
@@ -3089,7 +3161,7 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 9683,
+    "worst_us": 6065,
     "dead_events": 0,
     "recover": null
    },
@@ -3101,7 +3173,7 @@
     "errors": 7,
     "steps": 4241,
     "late": 0,
-    "worst_us": 9392,
+    "worst_us": 6167,
     "dead_events": 0,
     "recover": null
    },
@@ -3113,7 +3185,7 @@
     "errors": 0,
     "steps": 2161,
     "late": 0,
-    "worst_us": 14048,
+    "worst_us": 5960,
     "dead_events": 0,
     "recover": null
    },
@@ -3125,7 +3197,7 @@
     "errors": 2,
     "steps": 930,
     "late": 0,
-    "worst_us": 9677,
+    "worst_us": 5856,
     "dead_events": 0,
     "recover": null
    },
@@ -3137,7 +3209,7 @@
     "errors": 4,
     "steps": 3235,
     "late": 0,
-    "worst_us": 8398,
+    "worst_us": 10647,
     "dead_events": 0,
     "recover": null
    },
@@ -3149,7 +3221,7 @@
     "errors": 11,
     "steps": 4496,
     "late": 0,
-    "worst_us": 8245,
+    "worst_us": 6310,
     "dead_events": 0,
     "recover": null
    },
@@ -3161,7 +3233,7 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 5954,
+    "worst_us": 5891,
     "dead_events": 0,
     "recover": null
    },
@@ -3173,7 +3245,7 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 5661,
+    "worst_us": 9012,
     "dead_events": 0,
     "recover": null
    },
@@ -3185,7 +3257,7 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 5568,
+    "worst_us": 8123,
     "dead_events": 0,
     "recover": null
    },
@@ -3197,7 +3269,7 @@
     "errors": 3,
     "steps": 2865,
     "late": 0,
-    "worst_us": 5571,
+    "worst_us": 9234,
     "dead_events": 0,
     "recover": null
    },
@@ -3209,7 +3281,7 @@
     "errors": 3,
     "steps": 4266,
     "late": 0,
-    "worst_us": 10984,
+    "worst_us": 11245,
     "dead_events": 0,
     "recover": null
    },
@@ -3221,7 +3293,7 @@
     "errors": 2,
     "steps": 2532,
     "late": 0,
-    "worst_us": 5573,
+    "worst_us": 11866,
     "dead_events": 0,
     "recover": null
    },
@@ -3233,7 +3305,7 @@
     "errors": 1,
     "steps": 2472,
     "late": 0,
-    "worst_us": 5424,
+    "worst_us": 6246,
     "dead_events": 0,
     "recover": null
    },
@@ -3245,7 +3317,7 @@
     "errors": 3,
     "steps": 1548,
     "late": 0,
-    "worst_us": 7952,
+    "worst_us": 9734,
     "dead_events": 0,
     "recover": null
    },
@@ -3257,7 +3329,7 @@
     "errors": 3,
     "steps": 2475,
     "late": 0,
-    "worst_us": 10502,
+    "worst_us": 11541,
     "dead_events": 0,
     "recover": null
    },
@@ -3269,7 +3341,7 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 9221,
+    "worst_us": 5924,
     "dead_events": 0,
     "recover": null
    },
@@ -3281,7 +3353,7 @@
     "errors": 3,
     "steps": 2394,
     "late": 0,
-    "worst_us": 11718,
+    "worst_us": 13700,
     "dead_events": 0,
     "recover": null
    },
@@ -3293,7 +3365,7 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 9253,
+    "worst_us": 13627,
     "dead_events": 0,
     "recover": null
    },
@@ -3305,7 +3377,7 @@
     "errors": 3,
     "steps": 1886,
     "late": 0,
-    "worst_us": 10839,
+    "worst_us": 9931,
     "dead_events": 0,
     "recover": null
    },
@@ -3317,7 +3389,7 @@
     "errors": 3,
     "steps": 2350,
     "late": 0,
-    "worst_us": 10853,
+    "worst_us": 6183,
     "dead_events": 0,
     "recover": null
    },
@@ -3329,7 +3401,7 @@
     "errors": 1,
     "steps": 2263,
     "late": 0,
-    "worst_us": 13988,
+    "worst_us": 6104,
     "dead_events": 0,
     "recover": null
    },
@@ -3341,7 +3413,7 @@
     "errors": 0,
     "steps": 2801,
     "late": 0,
-    "worst_us": 10357,
+    "worst_us": 5959,
     "dead_events": 0,
     "recover": null
    },
@@ -3353,7 +3425,7 @@
     "errors": 6,
     "steps": 3936,
     "late": 0,
-    "worst_us": 10845,
+    "worst_us": 6259,
     "dead_events": 0,
     "recover": null
    },
@@ -3365,7 +3437,7 @@
     "errors": 5,
     "steps": 2151,
     "late": 0,
-    "worst_us": 9505,
+    "worst_us": 6473,
     "dead_events": 0,
     "recover": null
    },
@@ -3377,7 +3449,7 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 11810,
+    "worst_us": 5935,
     "dead_events": 0,
     "recover": null
    },
@@ -3389,7 +3461,7 @@
     "errors": 4,
     "steps": 2387,
     "late": 0,
-    "worst_us": 9891,
+    "worst_us": 6195,
     "dead_events": 0,
     "recover": null
    },
@@ -3401,7 +3473,7 @@
     "errors": 6,
     "steps": 3639,
     "late": 0,
-    "worst_us": 11573,
+    "worst_us": 5996,
     "dead_events": 0,
     "recover": null
    },
@@ -3413,7 +3485,7 @@
     "errors": 2,
     "steps": 1466,
     "late": 0,
-    "worst_us": 9731,
+    "worst_us": 6184,
     "dead_events": 0,
     "recover": null
    },
@@ -3425,7 +3497,7 @@
     "errors": 3,
     "steps": 2212,
     "late": 0,
-    "worst_us": 9645,
+    "worst_us": 6352,
     "dead_events": 0,
     "recover": null
    },
@@ -3437,7 +3509,7 @@
     "errors": 3,
     "steps": 2650,
     "late": 0,
-    "worst_us": 10415,
+    "worst_us": 6294,
     "dead_events": 0,
     "recover": null
    },
@@ -3449,7 +3521,7 @@
     "errors": 3,
     "steps": 2332,
     "late": 0,
-    "worst_us": 8847,
+    "worst_us": 6035,
     "dead_events": 0,
     "recover": null
    },
@@ -3461,7 +3533,7 @@
     "errors": 1,
     "steps": 1698,
     "late": 0,
-    "worst_us": 11328,
+    "worst_us": 6230,
     "dead_events": 0,
     "recover": null
    },
@@ -3473,7 +3545,7 @@
     "errors": 4,
     "steps": 2642,
     "late": 0,
-    "worst_us": 10648,
+    "worst_us": 6129,
     "dead_events": 0,
     "recover": null
    },
@@ -3485,7 +3557,7 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 15805,
+    "worst_us": 6006,
     "dead_events": 0,
     "recover": null
    },
@@ -3497,7 +3569,7 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 14365,
+    "worst_us": 6363,
     "dead_events": 0,
     "recover": null
    },
@@ -3509,7 +3581,7 @@
     "errors": 6,
     "steps": 3196,
     "late": 0,
-    "worst_us": 17657,
+    "worst_us": 6902,
     "dead_events": 0,
     "recover": null
    },
@@ -3521,7 +3593,7 @@
     "errors": 1,
     "steps": 1871,
     "late": 0,
-    "worst_us": 12092,
+    "worst_us": 6110,
     "dead_events": 0,
     "recover": null
    },
@@ -3533,7 +3605,7 @@
     "errors": 5,
     "steps": 909,
     "late": 0,
-    "worst_us": 13814,
+    "worst_us": 5914,
     "dead_events": 0,
     "recover": null
    },
@@ -3545,7 +3617,7 @@
     "errors": 4,
     "steps": 2217,
     "late": 0,
-    "worst_us": 13168,
+    "worst_us": 6109,
     "dead_events": 0,
     "recover": null
    },
@@ -3557,7 +3629,7 @@
     "errors": 7,
     "steps": 2445,
     "late": 0,
-    "worst_us": 13210,
+    "worst_us": 6557,
     "dead_events": 0,
     "recover": null
    },
@@ -3569,7 +3641,7 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 11899,
+    "worst_us": 6380,
     "dead_events": 0,
     "recover": null
    },
@@ -3581,7 +3653,7 @@
     "errors": 3,
     "steps": 2684,
     "late": 0,
-    "worst_us": 12371,
+    "worst_us": 6505,
     "dead_events": 0,
     "recover": null
    },
@@ -3593,7 +3665,7 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 14840,
+    "worst_us": 6339,
     "dead_events": 0,
     "recover": null
    },
@@ -3605,7 +3677,7 @@
     "errors": 2,
     "steps": 1932,
     "late": 0,
-    "worst_us": 14531,
+    "worst_us": 6097,
     "dead_events": 0,
     "recover": null
    },
@@ -3617,7 +3689,7 @@
     "errors": 3,
     "steps": 2327,
     "late": 0,
-    "worst_us": 12684,
+    "worst_us": 6406,
     "dead_events": 0,
     "recover": null
    },
@@ -3629,7 +3701,7 @@
     "errors": 4,
     "steps": 2108,
     "late": 0,
-    "worst_us": 12831,
+    "worst_us": 6296,
     "dead_events": 0,
     "recover": null
    },
@@ -3641,7 +3713,7 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 11718,
+    "worst_us": 6261,
     "dead_events": 0,
     "recover": null
    },
@@ -3653,7 +3725,7 @@
     "errors": 4,
     "steps": 1557,
     "late": 0,
-    "worst_us": 12979,
+    "worst_us": 6542,
     "dead_events": 0,
     "recover": null
    },
@@ -3665,7 +3737,7 @@
     "errors": 3,
     "steps": 2197,
     "late": 0,
-    "worst_us": 12923,
+    "worst_us": 6212,
     "dead_events": 0,
     "recover": null
    },
@@ -3677,7 +3749,7 @@
     "errors": 0,
     "steps": 2357,
     "late": 0,
-    "worst_us": 15138,
+    "worst_us": 5386,
     "dead_events": 0,
     "recover": null
    },
@@ -3689,7 +3761,7 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 13463,
+    "worst_us": 4848,
     "dead_events": 0,
     "recover": null
    },
@@ -3701,7 +3773,7 @@
     "errors": 6,
     "steps": 1517,
     "late": 0,
-    "worst_us": 15328,
+    "worst_us": 5093,
     "dead_events": 0,
     "recover": null
    }
@@ -3711,7 +3783,7 @@
   "sentences": 63,
   "steps": 155171,
   "late": 0,
-  "worst_us": 17829,
+  "worst_us": 12846,
   "errors": 117,
   "chars": 3484,
   "cer": 0.0336,
@@ -3725,12 +3797,12 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 5136,
+    "worst_us": 10528,
     "dead_events": 15,
     "recover": {
      "mode": 1,
-     "restart_us": 7120,
-     "ontime_us": 10549,
+     "restart_us": 2061,
+     "ontime_us": 11688,
      "late": 0
     }
    },
@@ -3742,12 +3814,12 @@
     "errors": 0,
     "steps": 3636,
     "late": 0,
-    "worst_us": 9803,
+    "worst_us": 9301,
     "dead_events": 87,
     "recover": {
      "mode": 1,
-     "restart_us": 5648,
-     "ontime_us": 8995,
+     "restart_us": 531,
+     "ontime_us": 5482,
      "late": 0
     }
    },
@@ -3759,12 +3831,12 @@
     "errors": 3,
     "steps": 3521,
     "late": 0,
-    "worst_us": 5216,
+    "worst_us": 9254,
     "dead_events": 28,
     "recover": {
      "mode": 1,
-     "restart_us": 4484,
-     "ontime_us": 10697,
+     "restart_us": 807,
+     "ontime_us": 11878,
      "late": 0
     }
    },
@@ -3776,12 +3848,12 @@
     "errors": 6,
     "steps": 5049,
     "late": 0,
-    "worst_us": 5076,
+    "worst_us": 9776,
     "dead_events": 77,
     "recover": {
      "mode": 1,
-     "restart_us": 4635,
-     "ontime_us": 10687,
+     "restart_us": 904,
+     "ontime_us": 13031,
      "late": 0
     }
    },
@@ -3793,12 +3865,12 @@
     "errors": 3,
     "steps": 3824,
     "late": 0,
-    "worst_us": 6618,
+    "worst_us": 9471,
     "dead_events": 53,
     "recover": {
      "mode": 1,
-     "restart_us": 4479,
-     "ontime_us": 5877,
+     "restart_us": 1122,
+     "ontime_us": 2491,
      "late": 0
     }
    },
@@ -3810,12 +3882,12 @@
     "errors": 3,
     "steps": 3948,
     "late": 0,
-    "worst_us": 9161,
+    "worst_us": 10425,
     "dead_events": 109,
     "recover": {
      "mode": 1,
-     "restart_us": 7440,
-     "ontime_us": 8436,
+     "restart_us": 1876,
+     "ontime_us": 5836,
      "late": 0
     }
    },
@@ -3827,12 +3899,12 @@
     "errors": 0,
     "steps": 3431,
     "late": 0,
-    "worst_us": 7702,
+    "worst_us": 9618,
     "dead_events": 96,
     "recover": {
      "mode": 1,
-     "restart_us": 5662,
-     "ontime_us": 10618,
+     "restart_us": 735,
+     "ontime_us": 14020,
      "late": 0
     }
    },
@@ -3844,12 +3916,12 @@
     "errors": 0,
     "steps": 1807,
     "late": 0,
-    "worst_us": 4982,
+    "worst_us": 12846,
     "dead_events": 18,
     "recover": {
      "mode": 1,
-     "restart_us": 5663,
-     "ontime_us": 10806,
+     "restart_us": 1629,
+     "ontime_us": 12030,
      "late": 0
     }
    },
@@ -3861,12 +3933,12 @@
     "errors": 7,
     "steps": 4281,
     "late": 0,
-    "worst_us": 5220,
+    "worst_us": 9143,
     "dead_events": 48,
     "recover": {
      "mode": 1,
-     "restart_us": 6515,
-     "ontime_us": 11386,
+     "restart_us": 787,
+     "ontime_us": 10871,
      "late": 0
     }
    },
@@ -3878,12 +3950,12 @@
     "errors": 4,
     "steps": 3008,
     "late": 0,
-    "worst_us": 7199,
+    "worst_us": 9573,
     "dead_events": 52,
     "recover": {
      "mode": 1,
-     "restart_us": 5322,
-     "ontime_us": 6423,
+     "restart_us": 1005,
+     "ontime_us": 5852,
      "late": 0
     }
    },
@@ -3895,12 +3967,12 @@
     "errors": 1,
     "steps": 3188,
     "late": 0,
-    "worst_us": 8350,
+    "worst_us": 7923,
     "dead_events": 26,
     "recover": {
      "mode": 1,
-     "restart_us": 6052,
-     "ontime_us": 7646,
+     "restart_us": 1042,
+     "ontime_us": 3513,
      "late": 0
     }
    },
@@ -3912,12 +3984,12 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 17829,
+    "worst_us": 5071,
     "dead_events": 15,
     "recover": {
      "mode": 1,
-     "restart_us": 16040,
-     "ontime_us": 17101,
+     "restart_us": 465,
+     "ontime_us": 1154,
      "late": 0
     }
    },
@@ -3929,12 +4001,12 @@
     "errors": 1,
     "steps": 4241,
     "late": 0,
-    "worst_us": 5147,
+    "worst_us": 10840,
     "dead_events": 46,
     "recover": {
      "mode": 1,
-     "restart_us": 4605,
-     "ontime_us": 10676,
+     "restart_us": 775,
+     "ontime_us": 11269,
      "late": 0
     }
    },
@@ -3946,12 +4018,12 @@
     "errors": 1,
     "steps": 2161,
     "late": 0,
-    "worst_us": 4973,
+    "worst_us": 5825,
     "dead_events": 23,
     "recover": {
      "mode": 1,
-     "restart_us": 5411,
-     "ontime_us": 11550,
+     "restart_us": 841,
+     "ontime_us": 12243,
      "late": 0
     }
    },
@@ -3963,12 +4035,12 @@
     "errors": 1,
     "steps": 930,
     "late": 0,
-    "worst_us": 9202,
+    "worst_us": 5786,
     "dead_events": 6,
     "recover": {
      "mode": 1,
-     "restart_us": 7333,
-     "ontime_us": 8421,
+     "restart_us": 675,
+     "ontime_us": 2465,
      "late": 0
     }
    },
@@ -3980,12 +4052,12 @@
     "errors": 2,
     "steps": 3235,
     "late": 0,
-    "worst_us": 5222,
+    "worst_us": 5633,
     "dead_events": 26,
     "recover": {
      "mode": 1,
-     "restart_us": 3535,
-     "ontime_us": 12276,
+     "restart_us": 1221,
+     "ontime_us": 13133,
      "late": 0
     }
    },
@@ -3997,12 +4069,12 @@
     "errors": 9,
     "steps": 4496,
     "late": 0,
-    "worst_us": 16036,
+    "worst_us": 7896,
     "dead_events": 90,
     "recover": {
      "mode": 1,
-     "restart_us": 6404,
-     "ontime_us": 15313,
+     "restart_us": 651,
+     "ontime_us": 2840,
      "late": 0
     }
    },
@@ -4014,12 +4086,12 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 13072,
+    "worst_us": 10083,
     "dead_events": 17,
     "recover": {
      "mode": 1,
-     "restart_us": 5749,
-     "ontime_us": 11302,
+     "restart_us": 600,
+     "ontime_us": 11487,
      "late": 0
     }
    },
@@ -4031,12 +4103,12 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 12342,
+    "worst_us": 9727,
     "dead_events": 7,
     "recover": {
      "mode": 1,
-     "restart_us": 7646,
-     "ontime_us": 9515,
+     "restart_us": 1154,
+     "ontime_us": 2673,
      "late": 0
     }
    },
@@ -4048,12 +4120,12 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 10886,
+    "worst_us": 9542,
     "dead_events": 23,
     "recover": {
      "mode": 1,
-     "restart_us": 4923,
-     "ontime_us": 7494,
+     "restart_us": 2663,
+     "ontime_us": 4086,
      "late": 0
     }
    },
@@ -4065,12 +4137,12 @@
     "errors": 4,
     "steps": 2865,
     "late": 0,
-    "worst_us": 10108,
+    "worst_us": 10076,
     "dead_events": 29,
     "recover": {
      "mode": 1,
-     "restart_us": 5526,
-     "ontime_us": 12319,
+     "restart_us": 1059,
+     "ontime_us": 12074,
      "late": 0
     }
    },
@@ -4082,12 +4154,12 @@
     "errors": 1,
     "steps": 4266,
     "late": 0,
-    "worst_us": 12875,
+    "worst_us": 8721,
     "dead_events": 48,
     "recover": {
      "mode": 1,
-     "restart_us": 6851,
-     "ontime_us": 12183,
+     "restart_us": 1160,
+     "ontime_us": 7334,
      "late": 0
     }
    },
@@ -4099,12 +4171,12 @@
     "errors": 1,
     "steps": 2532,
     "late": 0,
-    "worst_us": 11154,
+    "worst_us": 5000,
     "dead_events": 47,
     "recover": {
      "mode": 1,
-     "restart_us": 5728,
-     "ontime_us": 10440,
+     "restart_us": 1025,
+     "ontime_us": 2596,
      "late": 0
     }
    },
@@ -4116,12 +4188,12 @@
     "errors": 0,
     "steps": 2472,
     "late": 0,
-    "worst_us": 9437,
+    "worst_us": 4826,
     "dead_events": 298,
     "recover": {
      "mode": 1,
-     "restart_us": 5314,
-     "ontime_us": 8722,
+     "restart_us": 689,
+     "ontime_us": 1635,
      "late": 0
     }
    },
@@ -4133,12 +4205,12 @@
     "errors": 2,
     "steps": 1548,
     "late": 0,
-    "worst_us": 10410,
+    "worst_us": 4608,
     "dead_events": 14,
     "recover": {
      "mode": 1,
-     "restart_us": 7849,
-     "ontime_us": 9670,
+     "restart_us": 740,
+     "ontime_us": 2622,
      "late": 0
     }
    },
@@ -4150,12 +4222,12 @@
     "errors": 1,
     "steps": 2475,
     "late": 0,
-    "worst_us": 9560,
+    "worst_us": 4720,
     "dead_events": 14,
     "recover": {
      "mode": 1,
-     "restart_us": 5357,
-     "ontime_us": 12223,
+     "restart_us": 716,
+     "ontime_us": 13311,
      "late": 0
     }
    },
@@ -4167,12 +4239,12 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 9926,
+    "worst_us": 4664,
     "dead_events": 33,
     "recover": {
      "mode": 1,
-     "restart_us": 7533,
-     "ontime_us": 11257,
+     "restart_us": 686,
+     "ontime_us": 11581,
      "late": 0
     }
    },
@@ -4184,12 +4256,12 @@
     "errors": 0,
     "steps": 2394,
     "late": 0,
-    "worst_us": 10617,
+    "worst_us": 4643,
     "dead_events": 38,
     "recover": {
      "mode": 1,
-     "restart_us": 7565,
-     "ontime_us": 9958,
+     "restart_us": 755,
+     "ontime_us": 2930,
      "late": 0
     }
    },
@@ -4201,12 +4273,12 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 10885,
+    "worst_us": 4684,
     "dead_events": 37,
     "recover": {
      "mode": 1,
-     "restart_us": 5243,
-     "ontime_us": 16696,
+     "restart_us": 832,
+     "ontime_us": 13078,
      "late": 0
     }
    },
@@ -4218,12 +4290,12 @@
     "errors": 3,
     "steps": 1886,
     "late": 0,
-    "worst_us": 10683,
+    "worst_us": 5093,
     "dead_events": 41,
     "recover": {
      "mode": 1,
-     "restart_us": 6945,
-     "ontime_us": 10028,
+     "restart_us": 437,
+     "ontime_us": 4710,
      "late": 0
     }
    },
@@ -4235,12 +4307,12 @@
     "errors": 1,
     "steps": 2350,
     "late": 0,
-    "worst_us": 12883,
+    "worst_us": 4697,
     "dead_events": 263,
     "recover": {
      "mode": 1,
-     "restart_us": 4788,
-     "ontime_us": 6753,
+     "restart_us": 913,
+     "ontime_us": 2640,
      "late": 0
     }
    },
@@ -4252,12 +4324,12 @@
     "errors": 0,
     "steps": 2263,
     "late": 0,
-    "worst_us": 9775,
+    "worst_us": 9828,
     "dead_events": 22,
     "recover": {
      "mode": 1,
-     "restart_us": 8013,
-     "ontime_us": 12197,
+     "restart_us": 685,
+     "ontime_us": 11331,
      "late": 0
     }
    },
@@ -4269,12 +4341,12 @@
     "errors": 0,
     "steps": 2801,
     "late": 0,
-    "worst_us": 10158,
+    "worst_us": 9306,
     "dead_events": 39,
     "recover": {
      "mode": 1,
-     "restart_us": 4472,
-     "ontime_us": 12253,
+     "restart_us": 2597,
+     "ontime_us": 11670,
      "late": 0
     }
    },
@@ -4286,12 +4358,12 @@
     "errors": 5,
     "steps": 3936,
     "late": 0,
-    "worst_us": 17183,
+    "worst_us": 9710,
     "dead_events": 102,
     "recover": {
      "mode": 1,
-     "restart_us": 7165,
-     "ontime_us": 16430,
+     "restart_us": 1319,
+     "ontime_us": 7203,
      "late": 0
     }
    },
@@ -4303,12 +4375,12 @@
     "errors": 0,
     "steps": 2151,
     "late": 0,
-    "worst_us": 9338,
+    "worst_us": 9271,
     "dead_events": 66,
     "recover": {
      "mode": 1,
-     "restart_us": 8675,
-     "ontime_us": 11852,
+     "restart_us": 1734,
+     "ontime_us": 12155,
      "late": 0
     }
    },
@@ -4320,12 +4392,12 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 9266,
+    "worst_us": 9477,
     "dead_events": 70,
     "recover": {
      "mode": 1,
-     "restart_us": 6678,
-     "ontime_us": 13597,
+     "restart_us": 1500,
+     "ontime_us": 14218,
      "late": 0
     }
    },
@@ -4337,12 +4409,12 @@
     "errors": 1,
     "steps": 2387,
     "late": 0,
-    "worst_us": 8617,
+    "worst_us": 10010,
     "dead_events": 95,
     "recover": {
      "mode": 1,
-     "restart_us": 6156,
-     "ontime_us": 12324,
+     "restart_us": 988,
+     "ontime_us": 14146,
      "late": 0
     }
    },
@@ -4354,12 +4426,12 @@
     "errors": 1,
     "steps": 3639,
     "late": 0,
-    "worst_us": 10239,
+    "worst_us": 9069,
     "dead_events": 506,
     "recover": {
      "mode": 1,
-     "restart_us": 6582,
-     "ontime_us": 11646,
+     "restart_us": 744,
+     "ontime_us": 11432,
      "late": 0
     }
    },
@@ -4371,12 +4443,12 @@
     "errors": 1,
     "steps": 1466,
     "late": 0,
-    "worst_us": 10702,
+    "worst_us": 4728,
     "dead_events": 26,
     "recover": {
      "mode": 1,
-     "restart_us": 7679,
-     "ontime_us": 10064,
+     "restart_us": 734,
+     "ontime_us": 3891,
      "late": 0
     }
    },
@@ -4388,12 +4460,12 @@
     "errors": 1,
     "steps": 2212,
     "late": 0,
-    "worst_us": 7250,
+    "worst_us": 4542,
     "dead_events": 15,
     "recover": {
      "mode": 1,
-     "restart_us": 5487,
-     "ontime_us": 6591,
+     "restart_us": 846,
+     "ontime_us": 2778,
      "late": 0
     }
    },
@@ -4405,12 +4477,12 @@
     "errors": 0,
     "steps": 2650,
     "late": 0,
-    "worst_us": 11202,
+    "worst_us": 4828,
     "dead_events": 44,
     "recover": {
      "mode": 1,
-     "restart_us": 6015,
-     "ontime_us": 10512,
+     "restart_us": 1104,
+     "ontime_us": 2238,
      "late": 0
     }
    },
@@ -4422,12 +4494,12 @@
     "errors": 2,
     "steps": 2332,
     "late": 0,
-    "worst_us": 12497,
+    "worst_us": 4674,
     "dead_events": 35,
     "recover": {
      "mode": 1,
-     "restart_us": 7826,
-     "ontime_us": 11737,
+     "restart_us": 877,
+     "ontime_us": 1760,
      "late": 0
     }
    },
@@ -4439,12 +4511,12 @@
     "errors": 0,
     "steps": 1698,
     "late": 0,
-    "worst_us": 9689,
+    "worst_us": 4819,
     "dead_events": 32,
     "recover": {
      "mode": 1,
-     "restart_us": 7209,
-     "ontime_us": 9066,
+     "restart_us": 772,
+     "ontime_us": 1667,
      "late": 0
     }
    },
@@ -4456,12 +4528,12 @@
     "errors": 1,
     "steps": 2642,
     "late": 0,
-    "worst_us": 9986,
+    "worst_us": 4746,
     "dead_events": 67,
     "recover": {
      "mode": 1,
-     "restart_us": 5501,
-     "ontime_us": 7236,
+     "restart_us": 886,
+     "ontime_us": 1943,
      "late": 0
     }
    },
@@ -4473,12 +4545,12 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 9976,
+    "worst_us": 5908,
     "dead_events": 88,
     "recover": {
      "mode": 1,
-     "restart_us": 5889,
-     "ontime_us": 11346,
+     "restart_us": 436,
+     "ontime_us": 11618,
      "late": 0
     }
    },
@@ -4490,12 +4562,12 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 11046,
+    "worst_us": 9598,
     "dead_events": 14,
     "recover": {
      "mode": 1,
-     "restart_us": 6538,
-     "ontime_us": 10364,
+     "restart_us": 441,
+     "ontime_us": 3416,
      "late": 0
     }
    },
@@ -4507,12 +4579,12 @@
     "errors": 4,
     "steps": 3196,
     "late": 0,
-    "worst_us": 15198,
+    "worst_us": 9805,
     "dead_events": 31,
     "recover": {
      "mode": 1,
-     "restart_us": 6630,
-     "ontime_us": 14409,
+     "restart_us": 1367,
+     "ontime_us": 5177,
      "late": 0
     }
    },
@@ -4524,12 +4596,12 @@
     "errors": 2,
     "steps": 1871,
     "late": 0,
-    "worst_us": 11304,
+    "worst_us": 11098,
     "dead_events": 41,
     "recover": {
      "mode": 1,
-     "restart_us": 5887,
-     "ontime_us": 13290,
+     "restart_us": 1090,
+     "ontime_us": 14751,
      "late": 0
     }
    },
@@ -4541,12 +4613,12 @@
     "errors": 1,
     "steps": 909,
     "late": 0,
-    "worst_us": 9888,
+    "worst_us": 8794,
     "dead_events": 43,
     "recover": {
      "mode": 1,
-     "restart_us": 4750,
-     "ontime_us": 12820,
+     "restart_us": 1508,
+     "ontime_us": 12867,
      "late": 0
     }
    },
@@ -4558,12 +4630,12 @@
     "errors": 2,
     "steps": 2217,
     "late": 0,
-    "worst_us": 9439,
+    "worst_us": 11390,
     "dead_events": 413,
     "recover": {
      "mode": 1,
-     "restart_us": 7281,
-     "ontime_us": 12461,
+     "restart_us": 692,
+     "ontime_us": 11423,
      "late": 0
     }
    },
@@ -4575,12 +4647,12 @@
     "errors": 4,
     "steps": 2445,
     "late": 0,
-    "worst_us": 9858,
+    "worst_us": 11340,
     "dead_events": 35,
     "recover": {
      "mode": 1,
-     "restart_us": 7762,
-     "ontime_us": 14047,
+     "restart_us": 963,
+     "ontime_us": 13088,
      "late": 0
     }
    },
@@ -4592,12 +4664,12 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 8674,
+    "worst_us": 10954,
     "dead_events": 9,
     "recover": {
      "mode": 1,
-     "restart_us": 4806,
-     "ontime_us": 6552,
+     "restart_us": 666,
+     "ontime_us": 1775,
      "late": 0
     }
    },
@@ -4609,12 +4681,12 @@
     "errors": 3,
     "steps": 2684,
     "late": 0,
-    "worst_us": 11132,
+    "worst_us": 9963,
     "dead_events": 63,
     "recover": {
      "mode": 1,
-     "restart_us": 8989,
-     "ontime_us": 10469,
+     "restart_us": 752,
+     "ontime_us": 2740,
      "late": 0
     }
    },
@@ -4626,12 +4698,12 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 9718,
+    "worst_us": 10168,
     "dead_events": 54,
     "recover": {
      "mode": 1,
-     "restart_us": 8866,
-     "ontime_us": 11918,
+     "restart_us": 716,
+     "ontime_us": 10964,
      "late": 0
     }
    },
@@ -4643,12 +4715,12 @@
     "errors": 0,
     "steps": 1932,
     "late": 0,
-    "worst_us": 12498,
+    "worst_us": 9971,
     "dead_events": 76,
     "recover": {
      "mode": 1,
-     "restart_us": 8447,
-     "ontime_us": 11868,
+     "restart_us": 1226,
+     "ontime_us": 3020,
      "late": 0
     }
    },
@@ -4660,12 +4732,12 @@
     "errors": 0,
     "steps": 2327,
     "late": 0,
-    "worst_us": 10539,
+    "worst_us": 5198,
     "dead_events": 90,
     "recover": {
      "mode": 1,
-     "restart_us": 7846,
-     "ontime_us": 13656,
+     "restart_us": 854,
+     "ontime_us": 11458,
      "late": 0
     }
    },
@@ -4677,12 +4749,12 @@
     "errors": 3,
     "steps": 2108,
     "late": 0,
-    "worst_us": 9895,
+    "worst_us": 4708,
     "dead_events": 192,
     "recover": {
      "mode": 1,
-     "restart_us": 5275,
-     "ontime_us": 9249,
+     "restart_us": 728,
+     "ontime_us": 2148,
      "late": 0
     }
    },
@@ -4694,12 +4766,12 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 10967,
+    "worst_us": 4803,
     "dead_events": 9,
     "recover": {
      "mode": 1,
-     "restart_us": 4889,
-     "ontime_us": 13013,
+     "restart_us": 566,
+     "ontime_us": 10589,
      "late": 0
     }
    },
@@ -4711,12 +4783,12 @@
     "errors": 3,
     "steps": 1557,
     "late": 0,
-    "worst_us": 8867,
+    "worst_us": 10544,
     "dead_events": 5,
     "recover": {
      "mode": 1,
-     "restart_us": 5997,
-     "ontime_us": 10925,
+     "restart_us": 1880,
+     "ontime_us": 11899,
      "late": 0
     }
    },
@@ -4728,12 +4800,12 @@
     "errors": 1,
     "steps": 2197,
     "late": 0,
-    "worst_us": 8621,
+    "worst_us": 10069,
     "dead_events": 49,
     "recover": {
      "mode": 1,
-     "restart_us": 6341,
-     "ontime_us": 12150,
+     "restart_us": 956,
+     "ontime_us": 12158,
      "late": 0
     }
    },
@@ -4745,12 +4817,12 @@
     "errors": 1,
     "steps": 2357,
     "late": 0,
-    "worst_us": 9232,
+    "worst_us": 9823,
     "dead_events": 18,
     "recover": {
      "mode": 1,
-     "restart_us": 6518,
-     "ontime_us": 12064,
+     "restart_us": 447,
+     "ontime_us": 11614,
      "late": 0
     }
    },
@@ -4762,12 +4834,12 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 5564,
+    "worst_us": 10540,
     "dead_events": 24,
     "recover": {
      "mode": 1,
-     "restart_us": 5629,
-     "ontime_us": 11661,
+     "restart_us": 527,
+     "ontime_us": 14875,
      "late": 0
     }
    },
@@ -4779,12 +4851,12 @@
     "errors": 1,
     "steps": 1517,
     "late": 0,
-    "worst_us": 5170,
+    "worst_us": 9365,
     "dead_events": 46,
     "recover": {
      "mode": 1,
-     "restart_us": 4420,
-     "ontime_us": 11805,
+     "restart_us": 871,
+     "ontime_us": 12540,
      "late": 0
     }
    }
@@ -4792,14 +4864,14 @@
   "recovery": {
    "n": 63,
    "restart_us": {
-    "min": 3535,
-    "median": 6052,
-    "max": 16040
+    "min": 436,
+    "median": 846,
+    "max": 2663
    },
    "ontime_us": {
-    "min": 5877,
-    "median": 11302,
-    "max": 17101
+    "min": 1154,
+    "median": 10871,
+    "max": 14875
    },
    "late": 0,
    "late_max": 0
@@ -4808,8 +4880,8 @@
  "G": {
   "sentences": 63,
   "steps": 155171,
-  "late": 167,
-  "worst_us": 71046,
+  "late": 0,
+  "worst_us": 13197,
   "errors": 117,
   "chars": 3484,
   "cer": 0.0336,
@@ -4822,14 +4894,14 @@
     "truth": "you>want>me>to>sing?",
     "errors": 1,
     "steps": 1117,
-    "late": 3,
-    "worst_us": 60251,
+    "late": 0,
+    "worst_us": 13197,
     "dead_events": 15,
     "recover": {
      "mode": 2,
-     "restart_us": 68037,
-     "ontime_us": 70952,
-     "late": 3
+     "restart_us": 4299,
+     "ontime_us": 12380,
+     "late": 0
     }
    },
    {
@@ -4839,14 +4911,14 @@
     "truth": "have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?",
     "errors": 0,
     "steps": 3636,
-    "late": 2,
-    "worst_us": 56472,
+    "late": 0,
+    "worst_us": 10691,
     "dead_events": 87,
     "recover": {
      "mode": 2,
-     "restart_us": 50741,
-     "ontime_us": 56750,
-     "late": 2
+     "restart_us": 4349,
+     "ontime_us": 7323,
+     "late": 0
     }
    },
    {
@@ -4856,14 +4928,14 @@
     "truth": "the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~",
     "errors": 3,
     "steps": 3521,
-    "late": 2,
-    "worst_us": 52127,
+    "late": 0,
+    "worst_us": 11949,
     "dead_events": 28,
     "recover": {
      "mode": 2,
-     "restart_us": 59631,
-     "ontime_us": 67061,
-     "late": 2
+     "restart_us": 4751,
+     "ontime_us": 12975,
+     "late": 0
     }
    },
    {
@@ -4873,14 +4945,14 @@
     "truth": "because>less>than>a>quarter>mile>from>where>i'm>standing>right>now>is>where>alla's>body>was>dumped~",
     "errors": 6,
     "steps": 5049,
-    "late": 2,
-    "worst_us": 56514,
+    "late": 0,
+    "worst_us": 11975,
     "dead_events": 77,
     "recover": {
      "mode": 2,
-     "restart_us": 64786,
-     "ontime_us": 66716,
-     "late": 2
+     "restart_us": 5040,
+     "ontime_us": 13028,
+     "late": 0
     }
    },
    {
@@ -4890,14 +4962,14 @@
     "truth": "there>are>moments>when>gentle>background>singing>brings>the>song>close>to>gospel~",
     "errors": 3,
     "steps": 3824,
-    "late": 3,
-    "worst_us": 60617,
+    "late": 0,
+    "worst_us": 8869,
     "dead_events": 53,
     "recover": {
      "mode": 2,
-     "restart_us": 58786,
-     "ontime_us": 65573,
-     "late": 3
+     "restart_us": 4848,
+     "ontime_us": 7390,
+     "late": 0
     }
    },
    {
@@ -4907,14 +4979,14 @@
     "truth": "so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~",
     "errors": 3,
     "steps": 3948,
-    "late": 2,
-    "worst_us": 54281,
+    "late": 0,
+    "worst_us": 10293,
     "dead_events": 109,
     "recover": {
      "mode": 2,
-     "restart_us": 51576,
-     "ontime_us": 55811,
-     "late": 2
+     "restart_us": 5204,
+     "ontime_us": 7727,
+     "late": 0
     }
    },
    {
@@ -4924,14 +4996,14 @@
     "truth": "i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~",
     "errors": 0,
     "steps": 3431,
-    "late": 2,
-    "worst_us": 54097,
+    "late": 0,
+    "worst_us": 10527,
     "dead_events": 96,
     "recover": {
      "mode": 2,
-     "restart_us": 61632,
-     "ontime_us": 65750,
-     "late": 2
+     "restart_us": 5483,
+     "ontime_us": 14313,
+     "late": 0
     }
    },
    {
@@ -4941,14 +5013,14 @@
     "truth": "what>rent>do>you>pay>for>your>housing?",
     "errors": 0,
     "steps": 1807,
-    "late": 2,
-    "worst_us": 53829,
+    "late": 0,
+    "worst_us": 9367,
     "dead_events": 18,
     "recover": {
      "mode": 2,
-     "restart_us": 61404,
-     "ontime_us": 65894,
-     "late": 2
+     "restart_us": 3763,
+     "ontime_us": 11363,
+     "late": 0
     }
    },
    {
@@ -4958,14 +5030,14 @@
     "truth": "plainly,>there>is>a>clear>and>present>need>to>secure>information>in>the>public>and>private>sectors~",
     "errors": 7,
     "steps": 4281,
-    "late": 3,
-    "worst_us": 57764,
+    "late": 0,
+    "worst_us": 10514,
     "dead_events": 48,
     "recover": {
      "mode": 2,
-     "restart_us": 64684,
-     "ontime_us": 71255,
-     "late": 3
+     "restart_us": 4013,
+     "ontime_us": 11962,
+     "late": 0
     }
    },
    {
@@ -4975,14 +5047,14 @@
     "truth": "i>thought>i>could>fix>it>but>got>trapped>by>my>ego>and>refusal>to>fail~",
     "errors": 4,
     "steps": 3008,
-    "late": 3,
-    "worst_us": 59245,
+    "late": 0,
+    "worst_us": 11268,
     "dead_events": 52,
     "recover": {
      "mode": 2,
-     "restart_us": 57046,
-     "ontime_us": 61087,
-     "late": 3
+     "restart_us": 4086,
+     "ontime_us": 5615,
+     "late": 0
     }
    },
    {
@@ -4992,14 +5064,14 @@
     "truth": "then>it>wobbled>under>her>weight>and>tilted>forwards~",
     "errors": 1,
     "steps": 3188,
-    "late": 2,
-    "worst_us": 57412,
+    "late": 0,
+    "worst_us": 9881,
     "dead_events": 26,
     "recover": {
      "mode": 2,
-     "restart_us": 53980,
-     "ontime_us": 57673,
-     "late": 2
+     "restart_us": 3786,
+     "ontime_us": 6230,
+     "late": 0
     }
    },
    {
@@ -5009,14 +5081,14 @@
     "truth": "and>my>brother's>in>hong>kong>all>that>week~",
     "errors": 4,
     "steps": 2172,
-    "late": 2,
-    "worst_us": 55277,
+    "late": 0,
+    "worst_us": 6656,
     "dead_events": 15,
     "recover": {
      "mode": 2,
-     "restart_us": 52826,
-     "ontime_us": 57173,
-     "late": 2
+     "restart_us": 3654,
+     "ontime_us": 5182,
+     "late": 0
     }
    },
    {
@@ -5026,14 +5098,14 @@
     "truth": "then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~",
     "errors": 1,
     "steps": 4241,
-    "late": 2,
-    "worst_us": 56448,
+    "late": 0,
+    "worst_us": 10741,
     "dead_events": 46,
     "recover": {
      "mode": 2,
-     "restart_us": 63752,
-     "ontime_us": 68049,
-     "late": 2
+     "restart_us": 5122,
+     "ontime_us": 13942,
+     "late": 0
     }
    },
    {
@@ -5043,14 +5115,14 @@
     "truth": "he>didn't>like>being>tied>up>to>the>women~",
     "errors": 1,
     "steps": 2161,
-    "late": 2,
-    "worst_us": 55996,
+    "late": 0,
+    "worst_us": 7027,
     "dead_events": 23,
     "recover": {
      "mode": 2,
-     "restart_us": 63765,
-     "ontime_us": 66920,
-     "late": 2
+     "restart_us": 3536,
+     "ontime_us": 11724,
+     "late": 0
     }
    },
    {
@@ -5060,14 +5132,14 @@
     "truth": "you>can>rent>money~",
     "errors": 1,
     "steps": 930,
-    "late": 2,
-    "worst_us": 57684,
+    "late": 0,
+    "worst_us": 6468,
     "dead_events": 6,
     "recover": {
      "mode": 2,
-     "restart_us": 55789,
-     "ontime_us": 57767,
-     "late": 2
+     "restart_us": 3901,
+     "ontime_us": 5433,
+     "late": 0
     }
    },
    {
@@ -5077,14 +5149,14 @@
     "truth": "the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~",
     "errors": 2,
     "steps": 3235,
-    "late": 3,
-    "worst_us": 65809,
+    "late": 0,
+    "worst_us": 6263,
     "dead_events": 26,
     "recover": {
      "mode": 2,
-     "restart_us": 72871,
-     "ontime_us": 76121,
-     "late": 3
+     "restart_us": 3648,
+     "ontime_us": 13321,
+     "late": 0
     }
    },
    {
@@ -5094,14 +5166,14 @@
     "truth": "his>pot>was>in>his>hand>still,>it>preceded>him>like>the>torch>of>justice~",
     "errors": 9,
     "steps": 4496,
-    "late": 3,
-    "worst_us": 63305,
+    "late": 0,
+    "worst_us": 9543,
     "dead_events": 90,
     "recover": {
      "mode": 2,
-     "restart_us": 58780,
-     "ontime_us": 63847,
-     "late": 3
+     "restart_us": 3698,
+     "ontime_us": 5584,
+     "late": 0
     }
    },
    {
@@ -5111,14 +5183,14 @@
     "truth": "maybe>get>your>horses>to>swim>across~",
     "errors": 2,
     "steps": 1831,
-    "late": 3,
-    "worst_us": 59789,
+    "late": 0,
+    "worst_us": 10790,
     "dead_events": 17,
     "recover": {
      "mode": 2,
-     "restart_us": 66683,
-     "ontime_us": 75719,
-     "late": 3
+     "restart_us": 4971,
+     "ontime_us": 11433,
+     "late": 0
     }
    },
    {
@@ -5128,14 +5200,14 @@
     "truth": "i>thought>they>were>staying>the>night~",
     "errors": 1,
     "steps": 1778,
-    "late": 3,
-    "worst_us": 59891,
+    "late": 0,
+    "worst_us": 9733,
     "dead_events": 7,
     "recover": {
      "mode": 2,
-     "restart_us": 56961,
-     "ontime_us": 62369,
-     "late": 3
+     "restart_us": 3942,
+     "ontime_us": 6364,
+     "late": 0
     }
    },
    {
@@ -5145,14 +5217,14 @@
     "truth": "it>seemed>a>poor>thing>to>have>descended>to~",
     "errors": 1,
     "steps": 2188,
-    "late": 3,
-    "worst_us": 60214,
+    "late": 0,
+    "worst_us": 9282,
     "dead_events": 23,
     "recover": {
      "mode": 2,
-     "restart_us": 57339,
-     "ontime_us": 67160,
-     "late": 3
+     "restart_us": 3925,
+     "ontime_us": 6561,
+     "late": 0
     }
    },
    {
@@ -5162,14 +5234,14 @@
     "truth": "his>sudden>talk>of>alibis>made>the>whole>thing>sound>serious~",
     "errors": 4,
     "steps": 2865,
-    "late": 2,
-    "worst_us": 53617,
+    "late": 0,
+    "worst_us": 9936,
     "dead_events": 29,
     "recover": {
      "mode": 2,
-     "restart_us": 58823,
-     "ontime_us": 63811,
-     "late": 2
+     "restart_us": 3746,
+     "ontime_us": 13071,
+     "late": 0
     }
    },
    {
@@ -5179,14 +5251,14 @@
     "truth": "is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?",
     "errors": 1,
     "steps": 4266,
-    "late": 3,
-    "worst_us": 58038,
+    "late": 0,
+    "worst_us": 10519,
     "dead_events": 48,
     "recover": {
      "mode": 2,
-     "restart_us": 53961,
-     "ontime_us": 62443,
-     "late": 3
+     "restart_us": 5008,
+     "ontime_us": 9398,
+     "late": 0
     }
    },
    {
@@ -5196,14 +5268,14 @@
     "truth": "i>accept>that>it>precludes>class>a>development~",
     "errors": 1,
     "steps": 2532,
-    "late": 3,
-    "worst_us": 57169,
+    "late": 0,
+    "worst_us": 6693,
     "dead_events": 47,
     "recover": {
      "mode": 2,
-     "restart_us": 55114,
-     "ontime_us": 63528,
-     "late": 3
+     "restart_us": 4749,
+     "ontime_us": 5598,
+     "late": 0
     }
    },
    {
@@ -5213,14 +5285,14 @@
     "truth": "at>that>moment>she>heard>rapid>footsteps~",
     "errors": 0,
     "steps": 2472,
-    "late": 3,
-    "worst_us": 66702,
+    "late": 0,
+    "worst_us": 7035,
     "dead_events": 298,
     "recover": {
      "mode": 2,
-     "restart_us": 64737,
-     "ontime_us": 72446,
-     "late": 3
+     "restart_us": 4352,
+     "ontime_us": 5928,
+     "late": 0
     }
    },
    {
@@ -5230,14 +5302,14 @@
     "truth": "but>i>have>to>hear>the>whole>tale~",
     "errors": 2,
     "steps": 1548,
-    "late": 2,
-    "worst_us": 56095,
+    "late": 0,
+    "worst_us": 7420,
     "dead_events": 14,
     "recover": {
      "mode": 2,
-     "restart_us": 54374,
-     "ontime_us": 56136,
-     "late": 2
+     "restart_us": 4710,
+     "ontime_us": 6343,
+     "late": 0
     }
    },
    {
@@ -5247,14 +5319,14 @@
     "truth": "this>fuzzy,>probabilistic>approach>is>a>sensible>one~",
     "errors": 1,
     "steps": 2475,
-    "late": 3,
-    "worst_us": 68420,
+    "late": 0,
+    "worst_us": 5423,
     "dead_events": 14,
     "recover": {
      "mode": 2,
-     "restart_us": 68001,
-     "ontime_us": 82671,
-     "late": 3
+     "restart_us": 4891,
+     "ontime_us": 13421,
+     "late": 0
     }
    },
    {
@@ -5264,14 +5336,14 @@
     "truth": "he>needed>to>develop>his>mind~",
     "errors": 0,
     "steps": 1631,
-    "late": 3,
-    "worst_us": 62430,
+    "late": 0,
+    "worst_us": 5287,
     "dead_events": 33,
     "recover": {
      "mode": 2,
-     "restart_us": 69652,
-     "ontime_us": 79815,
-     "late": 3
+     "restart_us": 4834,
+     "ontime_us": 12134,
+     "late": 0
     }
    },
    {
@@ -5281,14 +5353,14 @@
     "truth": "people>here>are>also>adopting>a>healthier>diet~",
     "errors": 0,
     "steps": 2394,
-    "late": 3,
-    "worst_us": 57681,
+    "late": 0,
+    "worst_us": 8230,
     "dead_events": 38,
     "recover": {
      "mode": 2,
-     "restart_us": 55597,
-     "ontime_us": 63391,
-     "late": 3
+     "restart_us": 5197,
+     "ontime_us": 7152,
+     "late": 0
     }
    },
    {
@@ -5298,14 +5370,14 @@
     "truth": "the>royal>navy>had>left>its>mark~",
     "errors": 0,
     "steps": 1785,
-    "late": 3,
-    "worst_us": 61869,
+    "late": 0,
+    "worst_us": 5400,
     "dead_events": 37,
     "recover": {
      "mode": 2,
-     "restart_us": 64794,
-     "ontime_us": 72476,
-     "late": 3
+     "restart_us": 4997,
+     "ontime_us": 13410,
+     "late": 0
     }
    },
    {
@@ -5315,14 +5387,14 @@
     "truth": "a>long>shower>relaxed>her>still>further~",
     "errors": 3,
     "steps": 1886,
-    "late": 2,
-    "worst_us": 55129,
+    "late": 0,
+    "worst_us": 9790,
     "dead_events": 41,
     "recover": {
      "mode": 2,
-     "restart_us": 49606,
-     "ontime_us": 56199,
-     "late": 2
+     "restart_us": 5105,
+     "ontime_us": 8731,
+     "late": 0
     }
    },
    {
@@ -5332,14 +5404,14 @@
     "truth": "thrown>in>nuts>and>carrots>and>blend~",
     "errors": 1,
     "steps": 2350,
-    "late": 2,
-    "worst_us": 55184,
+    "late": 0,
+    "worst_us": 7219,
     "dead_events": 263,
     "recover": {
      "mode": 2,
-     "restart_us": 52761,
-     "ontime_us": 55166,
-     "late": 2
+     "restart_us": 4658,
+     "ontime_us": 6116,
+     "late": 0
     }
    },
    {
@@ -5349,14 +5421,14 @@
     "truth": "he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~",
     "errors": 0,
     "steps": 2263,
-    "late": 3,
-    "worst_us": 57729,
+    "late": 0,
+    "worst_us": 9408,
     "dead_events": 22,
     "recover": {
      "mode": 2,
-     "restart_us": 64754,
-     "ontime_us": 76863,
-     "late": 3
+     "restart_us": 4386,
+     "ontime_us": 11459,
+     "late": 0
     }
    },
    {
@@ -5366,14 +5438,14 @@
     "truth": "the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~",
     "errors": 0,
     "steps": 2801,
-    "late": 3,
-    "worst_us": 59061,
+    "late": 0,
+    "worst_us": 10664,
     "dead_events": 39,
     "recover": {
      "mode": 2,
-     "restart_us": 65063,
-     "ontime_us": 75110,
-     "late": 3
+     "restart_us": 4884,
+     "ontime_us": 12296,
+     "late": 0
     }
    },
    {
@@ -5383,14 +5455,14 @@
     "truth": "why>are>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?",
     "errors": 5,
     "steps": 3936,
-    "late": 3,
-    "worst_us": 68911,
+    "late": 0,
+    "worst_us": 10452,
     "dead_events": 102,
     "recover": {
      "mode": 2,
-     "restart_us": 61389,
-     "ontime_us": 71622,
-     "late": 3
+     "restart_us": 5044,
+     "ontime_us": 9143,
+     "late": 0
     }
    },
    {
@@ -5400,14 +5472,14 @@
     "truth": "you>had>round>red>cheeks,>just>like>a>wooden>doll~",
     "errors": 0,
     "steps": 2151,
-    "late": 3,
-    "worst_us": 56462,
+    "late": 0,
+    "worst_us": 10438,
     "dead_events": 66,
     "recover": {
      "mode": 2,
-     "restart_us": 63769,
-     "ontime_us": 74243,
-     "late": 3
+     "restart_us": 6938,
+     "ontime_us": 11102,
+     "late": 0
     }
    },
    {
@@ -5417,14 +5489,14 @@
     "truth": "i>have>seven>apples,>seven>oranges>and>seven>bananas~",
     "errors": 2,
     "steps": 1933,
-    "late": 3,
-    "worst_us": 59118,
+    "late": 0,
+    "worst_us": 10195,
     "dead_events": 70,
     "recover": {
      "mode": 2,
-     "restart_us": 66671,
-     "ontime_us": 78922,
-     "late": 3
+     "restart_us": 5065,
+     "ontime_us": 13555,
+     "late": 0
     }
    },
    {
@@ -5434,14 +5506,14 @@
     "truth": "grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~",
     "errors": 1,
     "steps": 2387,
-    "late": 3,
-    "worst_us": 59718,
+    "late": 0,
+    "worst_us": 10677,
     "dead_events": 95,
     "recover": {
      "mode": 2,
-     "restart_us": 67526,
-     "ontime_us": 75571,
-     "late": 3
+     "restart_us": 4648,
+     "ontime_us": 12968,
+     "late": 0
     }
    },
    {
@@ -5451,14 +5523,14 @@
     "truth": "he>reckons>his>success>on>the>field>depends>on>learning>the>lingo~",
     "errors": 1,
     "steps": 3639,
-    "late": 2,
-    "worst_us": 55775,
+    "late": 0,
+    "worst_us": 9370,
     "dead_events": 506,
     "recover": {
      "mode": 2,
-     "restart_us": 62553,
-     "ontime_us": 67332,
-     "late": 2
+     "restart_us": 4525,
+     "ontime_us": 12131,
+     "late": 0
     }
    },
    {
@@ -5468,14 +5540,14 @@
     "truth": "i'm>not>tough>enough>to>toe>the>line~",
     "errors": 1,
     "steps": 1466,
-    "late": 3,
-    "worst_us": 58431,
+    "late": 0,
+    "worst_us": 7064,
     "dead_events": 26,
     "recover": {
      "mode": 2,
-     "restart_us": 55397,
-     "ontime_us": 62476,
-     "late": 3
+     "restart_us": 4386,
+     "ontime_us": 5939,
+     "late": 0
     }
    },
    {
@@ -5485,14 +5557,14 @@
     "truth": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
     "errors": 1,
     "steps": 2212,
-    "late": 3,
-    "worst_us": 59001,
+    "late": 0,
+    "worst_us": 7267,
     "dead_events": 15,
     "recover": {
      "mode": 2,
-     "restart_us": 57076,
-     "ontime_us": 60442,
-     "late": 3
+     "restart_us": 4746,
+     "ontime_us": 6178,
+     "late": 0
     }
    },
    {
@@ -5502,14 +5574,14 @@
     "truth": "these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~",
     "errors": 0,
     "steps": 2650,
-    "late": 3,
-    "worst_us": 58199,
+    "late": 0,
+    "worst_us": 7999,
     "dead_events": 44,
     "recover": {
      "mode": 2,
-     "restart_us": 54827,
-     "ontime_us": 67561,
-     "late": 3
+     "restart_us": 4715,
+     "ontime_us": 6909,
+     "late": 0
     }
    },
    {
@@ -5519,14 +5591,14 @@
     "truth": "the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~",
     "errors": 2,
     "steps": 2332,
-    "late": 3,
-    "worst_us": 63929,
+    "late": 0,
+    "worst_us": 7132,
     "dead_events": 35,
     "recover": {
      "mode": 2,
-     "restart_us": 59749,
-     "ontime_us": 70317,
-     "late": 3
+     "restart_us": 4616,
+     "ontime_us": 6097,
+     "late": 0
     }
    },
    {
@@ -5536,14 +5608,14 @@
     "truth": "pack>my>box>with>five>dozen>liquor>jugs~",
     "errors": 0,
     "steps": 1698,
-    "late": 2,
-    "worst_us": 58272,
+    "late": 0,
+    "worst_us": 6172,
     "dead_events": 32,
     "recover": {
      "mode": 2,
-     "restart_us": 56352,
-     "ontime_us": 58358,
-     "late": 2
+     "restart_us": 4373,
+     "ontime_us": 5067,
+     "late": 0
     }
    },
    {
@@ -5553,14 +5625,14 @@
     "truth": "state>officials>are>always>under>threat,>always>being>kidnapped~",
     "errors": 1,
     "steps": 2642,
-    "late": 3,
-    "worst_us": 59236,
+    "late": 0,
+    "worst_us": 7573,
     "dead_events": 67,
     "recover": {
      "mode": 2,
-     "restart_us": 55803,
-     "ontime_us": 61722,
-     "late": 3
+     "restart_us": 5016,
+     "ontime_us": 6499,
+     "late": 0
     }
    },
    {
@@ -5570,14 +5642,14 @@
     "truth": "that's>when>i>threw>up>on>the>carpet~",
     "errors": 1,
     "steps": 1407,
-    "late": 3,
-    "worst_us": 61408,
+    "late": 0,
+    "worst_us": 6320,
     "dead_events": 88,
     "recover": {
      "mode": 2,
-     "restart_us": 68778,
-     "ontime_us": 74583,
-     "late": 3
+     "restart_us": 4801,
+     "ontime_us": 11535,
+     "late": 0
     }
    },
    {
@@ -5587,14 +5659,14 @@
     "truth": "they>breathe>air>and>they>cannot>swim~",
     "errors": 2,
     "steps": 1386,
-    "late": 3,
-    "worst_us": 58789,
+    "late": 0,
+    "worst_us": 10091,
     "dead_events": 14,
     "recover": {
      "mode": 2,
-     "restart_us": 50778,
-     "ontime_us": 65423,
-     "late": 3
+     "restart_us": 5284,
+     "ontime_us": 7673,
+     "late": 0
     }
    },
    {
@@ -5604,14 +5676,14 @@
     "truth": "from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flowerbeds~",
     "errors": 4,
     "steps": 3196,
-    "late": 3,
-    "worst_us": 62290,
+    "late": 0,
+    "worst_us": 11347,
     "dead_events": 31,
     "recover": {
      "mode": 2,
-     "restart_us": 56682,
-     "ontime_us": 70238,
-     "late": 3
+     "restart_us": 4130,
+     "ontime_us": 7981,
+     "late": 0
     }
    },
    {
@@ -5621,14 +5693,14 @@
     "truth": "the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~",
     "errors": 2,
     "steps": 1871,
-    "late": 3,
-    "worst_us": 55037,
+    "late": 0,
+    "worst_us": 11696,
     "dead_events": 41,
     "recover": {
      "mode": 2,
-     "restart_us": 61966,
-     "ontime_us": 74339,
-     "late": 3
+     "restart_us": 3874,
+     "ontime_us": 12754,
+     "late": 0
     }
    },
    {
@@ -5638,14 +5710,14 @@
     "truth": "shame>on>us>for>not>caring~",
     "errors": 1,
     "steps": 909,
-    "late": 2,
-    "worst_us": 58197,
+    "late": 0,
+    "worst_us": 9906,
     "dead_events": 43,
     "recover": {
      "mode": 2,
-     "restart_us": 65850,
-     "ontime_us": 68444,
-     "late": 2
+     "restart_us": 3748,
+     "ontime_us": 12710,
+     "late": 0
     }
    },
    {
@@ -5655,14 +5727,14 @@
     "truth": "the>other>battalions>were>infected>by>the>panic>and>also>fled~",
     "errors": 2,
     "steps": 2217,
-    "late": 3,
-    "worst_us": 62878,
+    "late": 0,
+    "worst_us": 10973,
     "dead_events": 413,
     "recover": {
      "mode": 2,
-     "restart_us": 68856,
-     "ontime_us": 76741,
-     "late": 3
+     "restart_us": 3736,
+     "ontime_us": 11953,
+     "late": 0
     }
    },
    {
@@ -5672,14 +5744,14 @@
     "truth": "on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~",
     "errors": 4,
     "steps": 2445,
-    "late": 3,
-    "worst_us": 71046,
+    "late": 0,
+    "worst_us": 9990,
     "dead_events": 35,
     "recover": {
      "mode": 2,
-     "restart_us": 74793,
-     "ontime_us": 87429,
-     "late": 3
+     "restart_us": 4093,
+     "ontime_us": 17079,
+     "late": 0
     }
    },
    {
@@ -5689,14 +5761,14 @@
     "truth": "a>small>coal>fire>burned>in>the>grate~",
     "errors": 0,
     "steps": 1494,
-    "late": 3,
-    "worst_us": 58631,
+    "late": 0,
+    "worst_us": 10118,
     "dead_events": 9,
     "recover": {
      "mode": 2,
-     "restart_us": 53940,
-     "ontime_us": 64382,
-     "late": 3
+     "restart_us": 3609,
+     "ontime_us": 5650,
+     "late": 0
     }
    },
    {
@@ -5706,14 +5778,14 @@
     "truth": "the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~",
     "errors": 3,
     "steps": 2684,
-    "late": 3,
-    "worst_us": 59174,
+    "late": 0,
+    "worst_us": 10841,
     "dead_events": 63,
     "recover": {
      "mode": 2,
-     "restart_us": 54547,
-     "ontime_us": 67770,
-     "late": 3
+     "restart_us": 3722,
+     "ontime_us": 6061,
+     "late": 0
     }
    },
    {
@@ -5723,14 +5795,14 @@
     "truth": "perhaps>they>would>accept>his>old>currency~",
     "errors": 3,
     "steps": 1603,
-    "late": 3,
-    "worst_us": 61179,
+    "late": 0,
+    "worst_us": 10609,
     "dead_events": 54,
     "recover": {
      "mode": 2,
-     "restart_us": 66258,
-     "ontime_us": 77828,
-     "late": 3
+     "restart_us": 3735,
+     "ontime_us": 11366,
+     "late": 0
     }
    },
    {
@@ -5740,14 +5812,14 @@
     "truth": "already>the>grass>was>becoming>crisp>with>frost~",
     "errors": 0,
     "steps": 1932,
-    "late": 3,
-    "worst_us": 62181,
+    "late": 0,
+    "worst_us": 10663,
     "dead_events": 76,
     "recover": {
      "mode": 2,
-     "restart_us": 56499,
-     "ontime_us": 69351,
-     "late": 3
+     "restart_us": 3812,
+     "ontime_us": 4653,
+     "late": 0
     }
    },
    {
@@ -5757,14 +5829,14 @@
     "truth": "it>is>the>necessary>foundation>for>growth>of>small>businesses~",
     "errors": 0,
     "steps": 2327,
-    "late": 3,
-    "worst_us": 61518,
+    "late": 0,
+    "worst_us": 5453,
     "dead_events": 90,
     "recover": {
      "mode": 2,
-     "restart_us": 68218,
-     "ontime_us": 72154,
-     "late": 3
+     "restart_us": 3549,
+     "ontime_us": 11603,
+     "late": 0
     }
    },
    {
@@ -5774,14 +5846,14 @@
     "truth": "celia>constantly>refers>to>her>mother's>drowning>accident~",
     "errors": 3,
     "steps": 2108,
-    "late": 2,
-    "worst_us": 57452,
+    "late": 0,
+    "worst_us": 6384,
     "dead_events": 192,
     "recover": {
      "mode": 2,
-     "restart_us": 53238,
-     "ontime_us": 57577,
-     "late": 2
+     "restart_us": 4046,
+     "ontime_us": 5235,
+     "late": 0
     }
    },
    {
@@ -5791,14 +5863,14 @@
     "truth": "crazy>frederick>bought>many>very>exquisite>opal>jewels~",
     "errors": 4,
     "steps": 2123,
-    "late": 2,
-    "worst_us": 56334,
+    "late": 0,
+    "worst_us": 6004,
     "dead_events": 9,
     "recover": {
      "mode": 2,
-     "restart_us": 64017,
-     "ontime_us": 68311,
-     "late": 2
+     "restart_us": 3711,
+     "ontime_us": 11658,
+     "late": 0
     }
    },
    {
@@ -5808,14 +5880,14 @@
     "truth": "sphinx>of>black>quartz,>judge>my>vow~",
     "errors": 3,
     "steps": 1557,
-    "late": 3,
-    "worst_us": 60156,
+    "late": 0,
+    "worst_us": 10724,
     "dead_events": 5,
     "recover": {
      "mode": 2,
-     "restart_us": 64470,
-     "ontime_us": 76862,
-     "late": 3
+     "restart_us": 3597,
+     "ontime_us": 13634,
+     "late": 0
     }
    },
    {
@@ -5825,14 +5897,14 @@
     "truth": "residents>were>warned>to>prepare>flood>defences~",
     "errors": 1,
     "steps": 2197,
-    "late": 2,
-    "worst_us": 54616,
+    "late": 0,
+    "worst_us": 11128,
     "dead_events": 49,
     "recover": {
      "mode": 2,
-     "restart_us": 61687,
-     "ontime_us": 67209,
-     "late": 2
+     "restart_us": 5856,
+     "ontime_us": 12908,
+     "late": 0
     }
    },
    {
@@ -5842,14 +5914,14 @@
     "truth": "imagine>a>star>with>a>mass>ten>times>that>of>the>sun~",
     "errors": 1,
     "steps": 2357,
-    "late": 3,
-    "worst_us": 64866,
+    "late": 0,
+    "worst_us": 11451,
     "dead_events": 18,
     "recover": {
      "mode": 2,
-     "restart_us": 69335,
-     "ontime_us": 76902,
-     "late": 3
+     "restart_us": 3800,
+     "ontime_us": 11763,
+     "late": 0
     }
    },
    {
@@ -5859,14 +5931,14 @@
     "truth": "the>elder>boys>are>not>deterred,>however~",
     "errors": 5,
     "steps": 1685,
-    "late": 3,
-    "worst_us": 62600,
+    "late": 0,
+    "worst_us": 10522,
     "dead_events": 24,
     "recover": {
      "mode": 2,
-     "restart_us": 67774,
-     "ontime_us": 72857,
-     "late": 3
+     "restart_us": 3644,
+     "ontime_us": 15852,
+     "late": 0
     }
    },
    {
@@ -5876,38 +5948,38 @@
     "truth": "you>never>used>to>swear,>you>know~",
     "errors": 1,
     "steps": 1517,
-    "late": 2,
-    "worst_us": 58272,
+    "late": 0,
+    "worst_us": 9744,
     "dead_events": 46,
     "recover": {
      "mode": 2,
-     "restart_us": 65657,
-     "ontime_us": 68164,
-     "late": 2
+     "restart_us": 4700,
+     "ontime_us": 12212,
+     "late": 0
     }
    }
   ],
   "recovery": {
    "n": 63,
    "restart_us": {
-    "min": 49606,
-    "median": 61404,
-    "max": 74793
+    "min": 3536,
+    "median": 4386,
+    "max": 6938
    },
    "ontime_us": {
-    "min": 55166,
-    "median": 67561,
-    "max": 87429
+    "min": 4653,
+    "median": 11363,
+    "max": 17079
    },
-   "late": 167,
-   "late_max": 3
+   "late": 0,
+   "late_max": 0
   }
  },
  "H": {
   "sentences": 63,
   "steps": 155171,
-  "late": 5,
-  "worst_us": 21239,
+  "late": 0,
+  "worst_us": 14585,
   "errors": 117,
   "chars": 3484,
   "cer": 0.0336,
@@ -5921,7 +5993,7 @@
     "errors": 1,
     "steps": 1117,
     "late": 0,
-    "worst_us": 11335,
+    "worst_us": 6834,
     "dead_events": 15,
     "recover": null
    },
@@ -5933,7 +6005,7 @@
     "errors": 0,
     "steps": 3636,
     "late": 0,
-    "worst_us": 12272,
+    "worst_us": 12834,
     "dead_events": 87,
     "recover": null
    },
@@ -5945,7 +6017,7 @@
     "errors": 3,
     "steps": 3521,
     "late": 0,
-    "worst_us": 7545,
+    "worst_us": 7432,
     "dead_events": 28,
     "recover": null
    },
@@ -5957,7 +6029,7 @@
     "errors": 6,
     "steps": 5049,
     "late": 0,
-    "worst_us": 8467,
+    "worst_us": 14073,
     "dead_events": 77,
     "recover": null
    },
@@ -5969,7 +6041,7 @@
     "errors": 3,
     "steps": 3824,
     "late": 0,
-    "worst_us": 7212,
+    "worst_us": 13137,
     "dead_events": 53,
     "recover": null
    },
@@ -5981,7 +6053,7 @@
     "errors": 3,
     "steps": 3948,
     "late": 0,
-    "worst_us": 7667,
+    "worst_us": 12756,
     "dead_events": 109,
     "recover": null
    },
@@ -5993,7 +6065,7 @@
     "errors": 0,
     "steps": 3431,
     "late": 0,
-    "worst_us": 8052,
+    "worst_us": 7397,
     "dead_events": 96,
     "recover": null
    },
@@ -6005,7 +6077,7 @@
     "errors": 0,
     "steps": 1807,
     "late": 0,
-    "worst_us": 7058,
+    "worst_us": 7278,
     "dead_events": 18,
     "recover": null
    },
@@ -6017,7 +6089,7 @@
     "errors": 7,
     "steps": 4281,
     "late": 0,
-    "worst_us": 8824,
+    "worst_us": 7177,
     "dead_events": 48,
     "recover": null
    },
@@ -6029,7 +6101,7 @@
     "errors": 4,
     "steps": 3008,
     "late": 0,
-    "worst_us": 11696,
+    "worst_us": 7167,
     "dead_events": 52,
     "recover": null
    },
@@ -6041,7 +6113,7 @@
     "errors": 1,
     "steps": 3188,
     "late": 0,
-    "worst_us": 15830,
+    "worst_us": 7142,
     "dead_events": 26,
     "recover": null
    },
@@ -6053,7 +6125,7 @@
     "errors": 4,
     "steps": 2172,
     "late": 0,
-    "worst_us": 12951,
+    "worst_us": 6960,
     "dead_events": 15,
     "recover": null
    },
@@ -6065,7 +6137,7 @@
     "errors": 1,
     "steps": 4241,
     "late": 0,
-    "worst_us": 11239,
+    "worst_us": 7129,
     "dead_events": 46,
     "recover": null
    },
@@ -6077,7 +6149,7 @@
     "errors": 1,
     "steps": 2161,
     "late": 0,
-    "worst_us": 11269,
+    "worst_us": 7269,
     "dead_events": 23,
     "recover": null
    },
@@ -6089,7 +6161,7 @@
     "errors": 1,
     "steps": 930,
     "late": 0,
-    "worst_us": 11698,
+    "worst_us": 7257,
     "dead_events": 6,
     "recover": null
    },
@@ -6101,7 +6173,7 @@
     "errors": 2,
     "steps": 3235,
     "late": 0,
-    "worst_us": 12216,
+    "worst_us": 14585,
     "dead_events": 26,
     "recover": null
    },
@@ -6113,7 +6185,7 @@
     "errors": 9,
     "steps": 4496,
     "late": 0,
-    "worst_us": 11239,
+    "worst_us": 7318,
     "dead_events": 90,
     "recover": null
    },
@@ -6125,7 +6197,7 @@
     "errors": 2,
     "steps": 1831,
     "late": 0,
-    "worst_us": 7849,
+    "worst_us": 7334,
     "dead_events": 17,
     "recover": null
    },
@@ -6137,7 +6209,7 @@
     "errors": 1,
     "steps": 1778,
     "late": 0,
-    "worst_us": 6905,
+    "worst_us": 10889,
     "dead_events": 7,
     "recover": null
    },
@@ -6149,7 +6221,7 @@
     "errors": 1,
     "steps": 2188,
     "late": 0,
-    "worst_us": 7459,
+    "worst_us": 10075,
     "dead_events": 23,
     "recover": null
    },
@@ -6161,7 +6233,7 @@
     "errors": 4,
     "steps": 2865,
     "late": 0,
-    "worst_us": 7508,
+    "worst_us": 9919,
     "dead_events": 29,
     "recover": null
    },
@@ -6173,7 +6245,7 @@
     "errors": 1,
     "steps": 4266,
     "late": 0,
-    "worst_us": 11434,
+    "worst_us": 12554,
     "dead_events": 48,
     "recover": null
    },
@@ -6185,7 +6257,7 @@
     "errors": 1,
     "steps": 2532,
     "late": 0,
-    "worst_us": 7534,
+    "worst_us": 12139,
     "dead_events": 47,
     "recover": null
    },
@@ -6197,7 +6269,7 @@
     "errors": 0,
     "steps": 2472,
     "late": 0,
-    "worst_us": 6870,
+    "worst_us": 7504,
     "dead_events": 298,
     "recover": null
    },
@@ -6209,7 +6281,7 @@
     "errors": 2,
     "steps": 1548,
     "late": 0,
-    "worst_us": 8184,
+    "worst_us": 11113,
     "dead_events": 14,
     "recover": null
    },
@@ -6221,7 +6293,7 @@
     "errors": 1,
     "steps": 2475,
     "late": 0,
-    "worst_us": 12606,
+    "worst_us": 11600,
     "dead_events": 14,
     "recover": null
    },
@@ -6233,7 +6305,7 @@
     "errors": 0,
     "steps": 1631,
     "late": 0,
-    "worst_us": 11970,
+    "worst_us": 7163,
     "dead_events": 33,
     "recover": null
    },
@@ -6245,7 +6317,7 @@
     "errors": 0,
     "steps": 2394,
     "late": 0,
-    "worst_us": 15566,
+    "worst_us": 12633,
     "dead_events": 38,
     "recover": null
    },
@@ -6257,7 +6329,7 @@
     "errors": 0,
     "steps": 1785,
     "late": 0,
-    "worst_us": 10839,
+    "worst_us": 13442,
     "dead_events": 37,
     "recover": null
    },
@@ -6269,7 +6341,7 @@
     "errors": 3,
     "steps": 1886,
     "late": 0,
-    "worst_us": 13163,
+    "worst_us": 10685,
     "dead_events": 41,
     "recover": null
    },
@@ -6281,7 +6353,7 @@
     "errors": 1,
     "steps": 2350,
     "late": 0,
-    "worst_us": 14546,
+    "worst_us": 6929,
     "dead_events": 263,
     "recover": null
    },
@@ -6293,7 +6365,7 @@
     "errors": 0,
     "steps": 2263,
     "late": 0,
-    "worst_us": 18872,
+    "worst_us": 7417,
     "dead_events": 22,
     "recover": null
    },
@@ -6305,7 +6377,7 @@
     "errors": 0,
     "steps": 2801,
     "late": 0,
-    "worst_us": 17673,
+    "worst_us": 7675,
     "dead_events": 39,
     "recover": null
    },
@@ -6316,8 +6388,8 @@
     "truth": "why>are>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?",
     "errors": 5,
     "steps": 3936,
-    "late": 2,
-    "worst_us": 20170,
+    "late": 0,
+    "worst_us": 6972,
     "dead_events": 102,
     "recover": null
    },
@@ -6329,7 +6401,7 @@
     "errors": 0,
     "steps": 2151,
     "late": 0,
-    "worst_us": 17475,
+    "worst_us": 7537,
     "dead_events": 66,
     "recover": null
    },
@@ -6341,7 +6413,7 @@
     "errors": 2,
     "steps": 1933,
     "late": 0,
-    "worst_us": 16959,
+    "worst_us": 6898,
     "dead_events": 70,
     "recover": null
    },
@@ -6353,7 +6425,7 @@
     "errors": 1,
     "steps": 2387,
     "late": 0,
-    "worst_us": 17729,
+    "worst_us": 7202,
     "dead_events": 95,
     "recover": null
    },
@@ -6364,8 +6436,8 @@
     "truth": "he>reckons>his>success>on>the>field>depends>on>learning>the>lingo~",
     "errors": 1,
     "steps": 3639,
-    "late": 1,
-    "worst_us": 20180,
+    "late": 0,
+    "worst_us": 7222,
     "dead_events": 506,
     "recover": null
    },
@@ -6377,7 +6449,7 @@
     "errors": 1,
     "steps": 1466,
     "late": 0,
-    "worst_us": 17273,
+    "worst_us": 6966,
     "dead_events": 26,
     "recover": null
    },
@@ -6388,8 +6460,8 @@
     "truth": "a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~",
     "errors": 1,
     "steps": 2212,
-    "late": 1,
-    "worst_us": 21239,
+    "late": 0,
+    "worst_us": 7508,
     "dead_events": 15,
     "recover": null
    },
@@ -6401,7 +6473,7 @@
     "errors": 0,
     "steps": 2650,
     "late": 0,
-    "worst_us": 18588,
+    "worst_us": 6911,
     "dead_events": 44,
     "recover": null
    },
@@ -6413,7 +6485,7 @@
     "errors": 2,
     "steps": 2332,
     "late": 0,
-    "worst_us": 19789,
+    "worst_us": 6780,
     "dead_events": 35,
     "recover": null
    },
@@ -6425,7 +6497,7 @@
     "errors": 0,
     "steps": 1698,
     "late": 0,
-    "worst_us": 18990,
+    "worst_us": 7064,
     "dead_events": 32,
     "recover": null
    },
@@ -6437,7 +6509,7 @@
     "errors": 1,
     "steps": 2642,
     "late": 0,
-    "worst_us": 17170,
+    "worst_us": 6696,
     "dead_events": 67,
     "recover": null
    },
@@ -6449,7 +6521,7 @@
     "errors": 1,
     "steps": 1407,
     "late": 0,
-    "worst_us": 19248,
+    "worst_us": 7183,
     "dead_events": 88,
     "recover": null
    },
@@ -6461,7 +6533,7 @@
     "errors": 2,
     "steps": 1386,
     "late": 0,
-    "worst_us": 18638,
+    "worst_us": 7018,
     "dead_events": 14,
     "recover": null
    },
@@ -6473,7 +6545,7 @@
     "errors": 4,
     "steps": 3196,
     "late": 0,
-    "worst_us": 17858,
+    "worst_us": 8469,
     "dead_events": 31,
     "recover": null
    },
@@ -6485,7 +6557,7 @@
     "errors": 2,
     "steps": 1871,
     "late": 0,
-    "worst_us": 18318,
+    "worst_us": 7057,
     "dead_events": 41,
     "recover": null
    },
@@ -6497,7 +6569,7 @@
     "errors": 1,
     "steps": 909,
     "late": 0,
-    "worst_us": 16272,
+    "worst_us": 6605,
     "dead_events": 43,
     "recover": null
    },
@@ -6509,7 +6581,7 @@
     "errors": 2,
     "steps": 2217,
     "late": 0,
-    "worst_us": 17202,
+    "worst_us": 6782,
     "dead_events": 413,
     "recover": null
    },
@@ -6520,8 +6592,8 @@
     "truth": "on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~",
     "errors": 4,
     "steps": 2445,
-    "late": 1,
-    "worst_us": 20291,
+    "late": 0,
+    "worst_us": 7023,
     "dead_events": 35,
     "recover": null
    },
@@ -6533,7 +6605,7 @@
     "errors": 0,
     "steps": 1494,
     "late": 0,
-    "worst_us": 19738,
+    "worst_us": 6695,
     "dead_events": 9,
     "recover": null
    },
@@ -6545,7 +6617,7 @@
     "errors": 3,
     "steps": 2684,
     "late": 0,
-    "worst_us": 17626,
+    "worst_us": 7380,
     "dead_events": 63,
     "recover": null
    },
@@ -6557,7 +6629,7 @@
     "errors": 3,
     "steps": 1603,
     "late": 0,
-    "worst_us": 18699,
+    "worst_us": 6990,
     "dead_events": 54,
     "recover": null
    },
@@ -6569,7 +6641,7 @@
     "errors": 0,
     "steps": 1932,
     "late": 0,
-    "worst_us": 17236,
+    "worst_us": 7073,
     "dead_events": 76,
     "recover": null
    },
@@ -6581,7 +6653,7 @@
     "errors": 0,
     "steps": 2327,
     "late": 0,
-    "worst_us": 18768,
+    "worst_us": 7009,
     "dead_events": 90,
     "recover": null
    },
@@ -6593,7 +6665,7 @@
     "errors": 3,
     "steps": 2108,
     "late": 0,
-    "worst_us": 18452,
+    "worst_us": 7014,
     "dead_events": 192,
     "recover": null
    },
@@ -6605,7 +6677,7 @@
     "errors": 4,
     "steps": 2123,
     "late": 0,
-    "worst_us": 17490,
+    "worst_us": 6975,
     "dead_events": 9,
     "recover": null
    },
@@ -6617,7 +6689,7 @@
     "errors": 3,
     "steps": 1557,
     "late": 0,
-    "worst_us": 16876,
+    "worst_us": 7327,
     "dead_events": 5,
     "recover": null
    },
@@ -6629,7 +6701,7 @@
     "errors": 1,
     "steps": 2197,
     "late": 0,
-    "worst_us": 19819,
+    "worst_us": 7120,
     "dead_events": 49,
     "recover": null
    },
@@ -6641,7 +6713,7 @@
     "errors": 1,
     "steps": 2357,
     "late": 0,
-    "worst_us": 17053,
+    "worst_us": 7103,
     "dead_events": 18,
     "recover": null
    },
@@ -6653,7 +6725,7 @@
     "errors": 5,
     "steps": 1685,
     "late": 0,
-    "worst_us": 17178,
+    "worst_us": 6833,
     "dead_events": 24,
     "recover": null
    },
@@ -6665,7 +6737,7 @@
     "errors": 1,
     "steps": 1517,
     "late": 0,
-    "worst_us": 17030,
+    "worst_us": 6945,
     "dead_events": 46,
     "recover": null
    }

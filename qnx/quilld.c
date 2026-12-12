@@ -4,13 +4,16 @@
    pace) after its tick is late: by then the next step's input is already waiting.
    It serves what it has written, and its counters, as JSON at /dev/quill (read-only, for the display).
    Crash and hang recovery: after every step the decoder's whole state (network state, text, counters) is
-   copied into a shared-memory checkpoint. If the decoder process dies, quilld's supervisor (the first quilld
-   process, which only waits) wakes a warm standby at once: a second decoder process that has already mapped
-   the network (in shared memory) and locked its memory, and waits on a semaphore. It restores the
+   copied into a shared-memory checkpoint. A warm standby waits beside the decoder: a second decoder process
+   that has already mapped the network (in shared memory) and locked its memory, and is blocked on a robust,
+   process-shared mutex the running decoder holds. When the decoder process dies, the kernel hands that mutex
+   to the standby (EOWNERDEAD) at once, without waiting for the supervisor (the first quilld process, which
+   only waits and forks a new standby). The standby restores the
    checkpoint and asks cortexd to deliver bins from the one after it (cortexd keeps the last 5 s), so it
    decodes exactly what the old one would have. A watchdog thread above the decoder's priority kills the
-   process if the decoder makes no step for 50 ms (-W), which turns a hang into a crash.
-   Usage: quilld [-d dir] [-P prio] [-G] [-W ms] (-G: start with the dead-electrode guard off) */
+   process if a step stops moving for 2 checks 1 ms apart (-S; a step takes 2.5 ms on average and its deadline is
+   20 ms, so the standby can still redo it in time), or if the decoder makes no step for 50 ms (-W). A hang becomes a crash.
+   Usage: quilld [-d dir] [-P prio] [-G] [-W ms] [-S ms] (-G: start with the dead-electrode guard off) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -29,6 +32,7 @@
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <semaphore.h>
+#include <stdarg.h>
 #include "quill.h"
 #include "../src/quill_core.h"
 
@@ -71,6 +75,27 @@ static int load(const char *dir) {
   }
   fclose(f); return nt ? 0 : -1;
 }
+/* Console lines from the decoder thread go through a ring that a thread just above the load prints. A console that
+   cannot keep up (a full serial buffer) then delays the log, never a step. */
+#define LOGN 64
+static char logq[LOGN][240]; static volatile unsigned log_w, log_r; static sem_t log_sem;
+static void qlog(const char *fmt, ...) {                     /* decoder thread only; never blocks */
+  unsigned w = log_w;
+  if (w - __atomic_load_n(&log_r, __ATOMIC_ACQUIRE) >= LOGN) return;   /* the console is that far behind: drop the line */
+  va_list ap; va_start(ap, fmt); vsnprintf(logq[w % LOGN], sizeof logq[0], fmt, ap); va_end(ap);
+  __atomic_store_n(&log_w, w + 1, __ATOMIC_RELEASE); sem_post(&log_sem);
+}
+static void *logger(void *a) {
+  struct sched_param sp = { .sched_priority = 11 }; pthread_setschedparam(pthread_self(), SCHED_RR, &sp);
+  for (;;) {
+    while (sem_wait(&log_sem) < 0 && errno == EINTR) ;
+    unsigned r = log_r;
+    if (r == __atomic_load_n(&log_w, __ATOMIC_ACQUIRE)) continue;
+    fputs(logq[r % LOGN], stdout); fflush(stdout);
+    __atomic_store_n(&log_r, r + 1, __ATOMIC_RELEASE);
+  }
+  return NULL;
+}
 static void emit(const char *out, int n) {   /* mu held */
   for (int i = 0; i < n && tlen < (int)sizeof text - 1; i++) text[tlen++] = out[i];
   text[tlen] = 0;
@@ -81,9 +106,9 @@ static void finish_trial(void) {             /* mu held */
   strncpy(H[0].text, text, sizeof H[0].text - 1); H[0].text[sizeof H[0].text - 1] = 0;
   strcpy(H[0].truth, M[cur_trial].truth); H[0].trial = cur_trial; H[0].late = late_trial; H[0].steps = steps_trial;
   H[0].worst_us = worst_trial; H[0].dead_events = st.dead_events; H[0].ncut = ncut;
-  printf("QUILL trial=%d name=%s steps=%ld late=%ld worst_us=%u guard=%d cut=%d dead_events=%ld text=%s\n",
-         cur_trial, M[cur_trial].name, steps_trial, late_trial, worst_trial, st.guard, ncut, st.dead_events, text);
-  fflush(stdout); dead_events_total += st.dead_events; st.dead_events = 0;
+  qlog("QUILL trial=%d name=%s steps=%ld late=%ld worst_us=%u guard=%d cut=%d dead_events=%ld text=%s\n",
+       cur_trial, M[cur_trial].name, steps_trial, late_trial, worst_trial, st.guard, ncut, st.dead_events, text);
+  dead_events_total += st.dead_events; st.dead_events = 0;
 }
 static uint32_t worst_lag; static long late_dec;   /* timer lag alone; steps late even without the lag */
 static uint32_t deadline_us = 20000;   /* two bin periods: by then the next step's input is complete */
@@ -138,7 +163,7 @@ static int net_load(const char *dir) {                       /* first start: rea
 }
 
 /* ---- the checkpoint: two slots in a shared-memory object, the newer one published by gen ---- */
-#define CK_MAGIC 0x51434b32u
+#define CK_MAGIC 0x51434b34u
 typedef struct {
   uint32_t seq_done; int cur_trial, writing, flushing; uint32_t trial_seq0; int tlen; char text[256];
   long steps, late, late_trial, steps_trial, late_dec, dead_events_total; uint32_t worst_us, worst_trial, worst_lag;
@@ -148,9 +173,15 @@ typedef struct {
   uint32_t magic; volatile uint32_t gen; ck_slot_t s[2];
   uint32_t fault_seq; int fault_mode; uint64_t fault_cc;   /* the bin a bench fault fired on, and when */
   uint32_t restarts; uint32_t restart_us, ontime_us; long recover_late;
-  sem_t takeover;      /* posted by the supervisor when the active decoder dies: the warm standby takes over */
+  pthread_mutex_t live; /* robust and process-shared: the active decoder holds it for life. The warm standby blocks on it,
+                          and the kernel hands it over (EOWNERDEAD) the moment the holder dies: no wait for waitpid */
+  sem_t ready;          /* posted by a new active decoder once it holds live: only then is a standby forked */
+  int wd_reason, wd_val; /* why the watchdog killed the last decoder (1: a stuck step, 2: no step), for the next one to log */
 } ck_t;
 static int wd_ms = 50;          /* no step for this long at FIFO: hung (a step is due every 20 ms) */
+static int step_ms = 2;         /* a step that does not move for this many 1 ms checks: stuck, redone by the standby (-S, 0 = off) */
+static volatile uint64_t busy_cc; /* when the decoder thread last returned from read(); 0 while it waits for a bin */
+static volatile unsigned busy_beat; /* qc_beat at that moment */
 static ck_t *ck; static volatile uint32_t progress; static volatile int pending_fault; static uint32_t resume_seq;
 static int recovering; static long recover_late0; static uint64_t recover_cc0;
 static void ck_save(uint32_t seq_done, int fl) {           /* mu held, decoder thread only */
@@ -184,16 +215,29 @@ static void fault_now(int mode, uint32_t s) {               /* decoder thread, m
 }
 static void *watchdog(void *a) {
   struct sched_param sp = { .sched_priority = 55 }; pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);
-  uint32_t last = progress; int idle = 0; uint64_t last_cc = ClockCycles();
+  uint32_t last = progress; uint64_t last_cc = ClockCycles(), last_busy = 0, prev = ClockCycles(); unsigned last_beat = qc_beat; int still = 0, idle = 0;
   for (;;) {
-    struct timespec ts = { 0, 5 * 1000000L }; nanosleep(&ts, NULL);
-    if (progress != last || dec_policy != SCHED_FIFO || !progress) { last = progress; idle = 0; last_cc = ClockCycles(); continue; }   /* armed after this process's first step */
-    if ((idle += 5) >= wd_ms) {
-      if (ck) {                     /* a stall nobody injected: record when the decoder last stepped, so the restart can be timed */
+    struct timespec ts = { 0, (step_ms ? 1 : 5) * 1000000L }; nanosleep(&ts, NULL);
+    uint64_t now = ClockCycles(), b = busy_cc; unsigned beat = qc_beat;
+    /* a step that is computing moves qc_beat thousands of times a millisecond. If this thread, above the decoder,
+       wakes step_ms times in a row inside one step and the count has not moved, the step is stuck. A pause of the
+       whole CPU (the host taking the vCPU away) stops this thread too, so it does not count as a stuck step. */
+    int dt = (int)((now - prev) * 1000 / cps); prev = now;
+    /* this thread woke late: the host took the vCPU away, and the decoder could not run either. Start counting again. */
+    int stalled = dt > (step_ms ? 1 : 5) + 1;
+    if (!b || dec_policy != SCHED_FIFO || !progress || stalled) still = 0;
+    else if (b != last_busy) still = beat == busy_beat;     /* a new step that has not moved since read() returned */
+    else if (beat == last_beat) still++; else still = 0;
+    last_busy = b; last_beat = beat;
+    if (progress != last || dec_policy != SCHED_FIFO || !progress) { last = progress; last_cc = now; idle = 0; continue; }   /* armed after this process's first step */
+    idle += dt < 5 ? dt : 5;      /* time this thread was awake to see: a thread above both of them (a runaway) does not make the decoder hung */
+    int stuck = step_ms && still >= step_ms;
+    if (stuck || idle >= wd_ms) {
+      if (ck) {                     /* a stall nobody injected: record when it began, so the restart can be timed */
         uint32_t sd = ck->s[ck->gen & 1].seq_done;
-        if (!(ck->fault_mode && ck->fault_seq >= sd)) { ck->fault_seq = sd; ck->fault_mode = 3; ck->fault_cc = last_cc; }
+        if (!(ck->fault_mode && ck->fault_seq >= sd)) { ck->fault_seq = sd; ck->fault_mode = 3; ck->fault_cc = stuck ? b : last_cc; }
       }
-      printf("quilld: watchdog: no decoding step for %d ms, killing the decoder; a new one starts from the checkpoint\n", idle); fflush(stdout);
+      if (ck) { ck->wd_reason = stuck ? 1 : 2; ck->wd_val = stuck ? still : idle; }   /* the next decoder logs it: printing here could wait on the console */
       raise(SIGKILL);
     }
   }
@@ -213,18 +257,23 @@ static void *decoder(void *a) {
       flushing = flushing_ck; recovering = 1; recover_late0 = late; ck->restarts++;
       recover_cc0 = ck->fault_mode && ck->fault_seq >= from - 1 ? ck->fault_cc : 0;
       if (recover_cc0) ck->restart_us = (uint32_t)((ClockCycles() - recover_cc0) * 1000000ULL / cps);
-      if (recover_cc0) printf("quilld: standby took over, checkpoint at bin %u restored, %.1f ms after the %s\n", from - 1, ck->restart_us / 1000.0,
+      if (ck->wd_reason == 1) qlog("quilld: watchdog: the step had not moved in %d checks 1 ms apart; it killed the decoder, and the standby redoes the step\n", ck->wd_val);
+      else if (ck->wd_reason == 2) qlog("quilld: watchdog: no decoding step for %d ms; it killed the decoder\n", ck->wd_val);
+      ck->wd_reason = 0;
+      if (recover_cc0) qlog("quilld: standby took over, checkpoint at bin %u restored, %.1f ms after the %s\n", from - 1, ck->restart_us / 1000.0,
                               ck->fault_mode == 1 ? "crash" : ck->fault_mode == 2 ? "hang" : "stall");
-      else printf("quilld: standby took over, checkpoint at bin %u restored\n", from - 1);
+      else qlog("quilld: standby took over, checkpoint at bin %u restored\n", from - 1);
     } else {
-      printf("quilld: checkpoint at bin %u is no longer in cortexd's buffer (%s): starting with the next sentence\n", from - 1, strerror(e));
+      qlog("quilld: checkpoint at bin %u is no longer in cortexd's buffer (%s): starting with the next sentence\n", from - 1, strerror(e));
       writing = 0; cur_trial = -1;
     }
-    pthread_mutex_unlock(&mu); fflush(stdout);
+    pthread_mutex_unlock(&mu);
   }
   for (;;) {
     quill_bin_t *x = have ? &B : &A;
+    busy_cc = 0;
     if (read(fd, x, sizeof *x) != sizeof *x) { perror("quilld: read /dev/cortex"); exit(1); }
+    busy_beat = qc_beat; busy_cc = ClockCycles();
     if (pending_fault) fault_now(pending_fault, x->seq);
     if ((x->flags & (QB_CRASH | QB_HANG)) && ck && (int32_t)(x->seq - ck->fault_seq) > 0) fault_now(x->flags & QB_HANG ? 2 : 1, x->seq);
     if (x->flags & QB_START) {               /* a new sentence: align pairs to its first bin */
@@ -257,8 +306,8 @@ static void *decoder(void *a) {
       if (us <= deadline_us) {
         recovering = 0; ck->recover_late = late - recover_late0;
         ck->ontime_us = recover_cc0 ? (uint32_t)((ClockCycles() - recover_cc0) * 1000000ULL / cps) : 0;
-        printf("QUILL recover n=%u mode=%d restart_us=%u ontime_us=%u late=%ld trial=%d\n", ck->restarts, ck->fault_mode,
-               recover_cc0 ? ck->restart_us : 0, ck->ontime_us, ck->recover_late, cur_trial); fflush(stdout);
+        qlog("QUILL recover n=%u mode=%d restart_us=%u ontime_us=%u late=%ld trial=%d\n", ck->restarts, ck->fault_mode,
+             recover_cc0 ? ck->restart_us : 0, ck->ontime_us, ck->recover_late, cur_trial);
       }
     }
     ck_save(B.seq, flushing);
@@ -309,20 +358,22 @@ static int io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb) {
 }
 static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb) {
   int s = iofunc_devctl_default(ctp, msg, ocb); if (s != _RESMGR_DEFAULT) return s;
+  char line[96] = "";                       /* printed after mu is released: the console may be slow */
   pthread_mutex_lock(&mu);
   switch (msg->i.dcmd) {
   case DCMD_QUILL_GUARD: guard_on = *(int32_t *)_DEVCTL_DATA(msg->i) ? 1 : 0; st.guard = guard_on;
-    printf("quilld: dead-electrode guard %s\n", guard_on ? "on" : "off"); break;
+    snprintf(line, sizeof line, "quilld: dead-electrode guard %s\n", guard_on ? "on" : "off"); break;
   case DCMD_QUILL_PRIO: { quill_prio_t *q = _DEVCTL_DATA(msg->i); struct sched_param sp = { .sched_priority = q->prio };
     if (pthread_setschedparam(dec_th, q->policy, &sp) == EOK) { dec_policy = q->policy; dec_prio = q->prio;
-      printf("quilld: decoder now %s %d\n", q->policy == SCHED_FIFO ? "FIFO" : "RR", q->prio); }
+      snprintf(line, sizeof line, "quilld: decoder now %s %d\n", q->policy == SCHED_FIFO ? "FIFO" : "RR", q->prio); }
     break; }
   case DCMD_QUILL_FAULT: pending_fault = *(int32_t *)_DEVCTL_DATA(msg->i) == 2 ? 2 : 1;
-    printf("quilld: test bench: the decoder will %s at the next bin\n", pending_fault == 2 ? "hang" : "crash (SIGKILL)"); break;
+    snprintf(line, sizeof line, "quilld: test bench: the decoder will %s at the next bin\n", pending_fault == 2 ? "hang" : "crash (SIGKILL)"); break;
   case DCMD_QUILL_RESET: steps = late = late_dec = 0; worst_us = worst_lag = 0; sum_us = 0; memset(lat_hist, 0, sizeof lat_hist); nh = 0; break;
   default: pthread_mutex_unlock(&mu); return ENOSYS;
   }
-  pthread_mutex_unlock(&mu); fflush(stdout);
+  pthread_mutex_unlock(&mu);
+  if (line[0]) { fputs(line, stdout); fflush(stdout); }
   memset(&msg->o, 0, sizeof msg->o);
   return _RESMGR_PTR(ctp, &msg->o, sizeof msg->o);
 }
@@ -355,17 +406,20 @@ static void supervise(int prio) {
   struct sched_param sp = { .sched_priority = prio + 6 };
   if (pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp)) return;   /* not allowed: run as one process */
   ck_open(); if (!ck) return;
-  sem_destroy(&ck->takeover); sem_init(&ck->takeover, 1, 0);
+  pthread_mutexattr_t ma; pthread_mutexattr_init(&ma); pthread_mutexattr_setpshared(&ma, PTHREAD_PROCESS_SHARED);
+  pthread_mutexattr_setrobust(&ma, PTHREAD_MUTEX_ROBUST); pthread_mutex_init(&ck->live, &ma); pthread_mutexattr_destroy(&ma);
+  sem_destroy(&ck->ready); sem_init(&ck->ready, 1, 0);
   pid_t active, standby;
   while ((active = spawn(0, prio)) < 0) ;
   if (!active) return;
+  while (sem_wait(&ck->ready) < 0 && errno == EINTR) ;   /* the active decoder holds live */
   if (!(standby = spawn(1, prio))) return;
   for (;;) {
     int s; pid_t p = waitpid(-1, &s, 0);
     if (p < 0) { if (errno != EINTR) sleep(1); continue; }
     if (p == active) {
       if (WIFEXITED(s)) exit(WEXITSTATUS(s));             /* a clean exit (bad arguments, missing files) is final */
-      if (standby > 0) { sem_post(&ck->takeover); active = standby; standby = -1; }   /* the standby wakes above this thread */
+      if (standby > 0) { active = standby; standby = -1; }   /* the kernel has already woken the standby: it holds live now */
       else { while ((active = spawn(0, prio)) < 0) ; if (!active) return; }
     } else if (p == standby) standby = -1;
     if (standby < 0 && !(standby = spawn(1, prio))) return;
@@ -374,17 +428,21 @@ static void supervise(int prio) {
 
 int main(int argc, char **argv) {
   const char *dir = "/data/quill"; int prio = 50, opt;
-  while ((opt = getopt(argc, argv, "d:P:GW:")) != -1) switch (opt) {
-    case 'd': dir = optarg; break; case 'P': prio = atoi(optarg); break; case 'G': guard_on = 0; break; case 'W': wd_ms = atoi(optarg); break; }
+  while ((opt = getopt(argc, argv, "d:P:GW:S:")) != -1) switch (opt) {
+    case 'd': dir = optarg; break; case 'P': prio = atoi(optarg); break; case 'G': guard_on = 0; break; case 'W': wd_ms = atoi(optarg); break; case 'S': step_ms = atoi(optarg); break; }
   cps = SYSPAGE_ENTRY(qtime)->cycles_per_sec;
   supervise(prio);
   if (is_standby) { struct sched_param lo = { .sched_priority = 20 }; pthread_setschedparam(pthread_self(), SCHED_RR, &lo); }
   if (net_map() && net_load(dir)) { fprintf(stderr, "quilld: cannot load the network from %s\n", dir); return 1; }
   if (mlockall(MCL_CURRENT | MCL_FUTURE)) perror("quilld: mlockall");
   if (!ck) ck_open();
-  if (is_standby && ck) {      /* warm standby: everything is mapped and locked; wait, above the supervisor, to take over */
-    struct sched_param up = { .sched_priority = prio + 7 }; pthread_setschedparam(pthread_self(), SCHED_FIFO, &up);
-    while (sem_wait(&ck->takeover) < 0 && errno == EINTR) ;
+  if (ck) {
+    if (is_standby) {          /* warm standby: everything is mapped and locked; wait, above the supervisor, to take over */
+      struct sched_param up = { .sched_priority = prio + 7 }; pthread_setschedparam(pthread_self(), SCHED_FIFO, &up);
+    }
+    int e = pthread_mutex_lock(&ck->live);       /* the standby blocks here until the active decoder dies */
+    if (e == EOWNERDEAD) pthread_mutex_consistent(&ck->live);
+    if (!is_standby) sem_post(&ck->ready);
   }
   dispatch_t *dpp = dispatch_create(); resmgr_attr_t ra; memset(&ra, 0, sizeof ra); ra.nparts_max = 1; ra.msg_max_size = 2048;
   iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &cf, _RESMGR_IO_NFUNCS, &iof); iof.read = io_read; iof.devctl = io_devctl;
@@ -394,6 +452,7 @@ int main(int argc, char **argv) {
   if (!resume_seq)
     printf("quilld: network loaded (%d sessions, %d sentences), guard %s, decoding at FIFO %d\n", nd, nt, guard_on ? "on" : "off", prio);
   fflush(stdout);
+  sem_init(&log_sem, 0, 0); pthread_t lg; pthread_create(&lg, NULL, logger, NULL);
   dec_prio = prio; pthread_create(&dec_th, NULL, decoder, (void *)(intptr_t)prio);
   pthread_t wd; pthread_create(&wd, NULL, watchdog, NULL);
   struct sched_param sp = { .sched_priority = 10 }; pthread_setschedparam(pthread_self(), SCHED_RR, &sp);

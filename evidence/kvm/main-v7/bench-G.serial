@@ -1,0 +1,308 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+overriding mask for controller 2, vector_base 0
+---> Loading security policy
+slog2_api: cannot connect to slogger2 server...errno=No such file or directory
+slm: [COMMAND] startup 'all'
+qh: slogger2 does not appear to be running.  Registration will be attempted when it is running.
+qh: Waiting for /dev/slog2
+slm: Component 'slog2': Mark active
+slm: Component 'pci-server': Mark active
+slm: Component 'pci-server-patchup': Mark active
+slm: Component 'devb': Mark active
+slm: Component 'root-fs': Mark active
+slm: Component 'random': Mark active
+slm: Component 'fsevmgr': Mark active
+slm: Component 'devc': Mark active
+slm: Component 'pipe': Mark active
+slm: Component 'devc-pty': Mark active
+slm: Component 'io-sock': Mark active
+slm: Component 'network-init': Mark active
+slm: Component 'console': Mark active
+slm: Component 'mqueue': Mark active
+slm: Component 'post_start': Mark active
+slm: Component 'quill-cortexd': Mark active
+slm: Component 'quill-quilld': Mark active
+slm: Component 'quill-net': Mark active
+slm: [START] Component 'slog2'
+slm: [WAITFOR] Component 'slog2'
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+Startup complete
+QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:21
+# cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
+quilld: network loaded (10 sessions, 63 sentences), guard on, decoding at FIFO 50
+quillnet: open("/dev/cortex") = -1, errno 1 (Operation not permitted)
+hog c & hog m & quillctl autofault hang 500
+[1] 278548
+[2] 278549
+cortexd: bench mode: the decoder hangs at 500/1000 of every sentence
+# quillctl goto 0; echo BENCH''START
+BENCHSTART
+# QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=5221 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 3474 restored, 68.0 ms after the hang
+QUILL recover n=1 mode=2 restart_us=68037 ontime_us=70952 late=3 trial=0
+QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=3 worst_us=60251 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 8258 restored, 50.7 ms after the hang
+QUILL recover n=2 mode=2 restart_us=50741 ontime_us=56750 late=2 trial=1
+QUILL trial=1 name=t5.2019.05.08_5 steps=3636 late=2 worst_us=56472 guard=1 cut=0 dead_events=87 text=have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 15448 restored, 59.6 ms after the hang
+QUILL recover n=3 mode=2 restart_us=59631 ontime_us=67061 late=2 trial=2
+QUILL trial=2 name=t5.2019.05.08_21 steps=3521 late=2 worst_us=52127 guard=1 cut=0 dead_events=28 text=the>>eep>was>thirsty>so>i>ssopped>for>gas>on>the>edge>of>toon~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 24050 restored, 64.8 ms after the hang
+QUILL recover n=4 mode=2 restart_us=64786 ontime_us=66716 late=2 trial=3
+QUILL trial=3 name=t5.2019.05.08_33 steps=5049 late=2 worst_us=56514 guard=1 cut=0 dead_events=77 text=because>less>than>a>quarter>mle>frerom>where>i'm>standng>right>now>is>where>allaas>body>waas>dumped~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 32954 restored, 58.8 ms after the hang
+QUILL recover n=5 mode=2 restart_us=58786 ontime_us=65573 late=3 trial=4
+QUILL trial=4 name=t5.2019.05.08_34 steps=3824 late=3 worst_us=60617 guard=1 cut=0 dead_events=53 text=there>are>moments>when>gentle>>background>singinig>brings>the>song>closeto>gospel~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 40758 restored, 51.6 ms after the hang
+QUILL recover n=6 mode=2 restart_us=51576 ontime_us=55811 late=2 trial=5
+QUILL trial=5 name=t5.2019.05.08_39 steps=3948 late=2 worst_us=54281 guard=1 cut=0 dead_events=109 text=so>you>coud>literally>see>here's>what>eevery>single>person>in>the>comphny>gets>paid~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 48170 restored, 61.6 ms after the hang
+QUILL recover n=7 mode=2 restart_us=61632 ontime_us=65750 late=2 trial=6
+QUILL trial=6 name=t5.2019.05.08_54 steps=3431 late=2 worst_us=54097 guard=1 cut=0 dead_events=96 text=i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 53440 restored, 61.4 ms after the hang
+QUILL recover n=8 mode=2 restart_us=61404 ontime_us=65894 late=2 trial=7
+QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=2 worst_us=53829 guard=1 cut=0 dead_events=18 text=what>rent>do>you>pay>for>your>housing?
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 59560 restored, 64.7 ms after the hang
+QUILL recover n=9 mode=2 restart_us=64684 ontime_us=71255 late=3 trial=8
+QUILL trial=8 name=t5.2019.05.08_91 steps=4281 late=3 worst_us=57764 guard=1 cut=0 dead_events=48 text=phainlyy>there>is>a>clear>andpresent>heed>to>secure>nformation>in>the>pullic>and>ppivate>sectors~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 66880 restored, 57.0 ms after the hang
+QUILL recover n=10 mode=2 restart_us=57046 ontime_us=61087 late=3 trial=9
+QUILL trial=9 name=t5.2019.05.08_98 steps=3008 late=3 worst_us=59245 guard=1 cut=0 dead_events=52 text=i>ihouaht>i>could>ffi>it>but>got>trapped>by>my>ego>and>refusal>to>fail~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 73108 restored, 54.0 ms after the hang
+QUILL recover n=11 mode=2 restart_us=53980 ontime_us=57673 late=2 trial=10
+QUILL trial=10 name=t5.2019.11.25_5 steps=3188 late=2 worst_us=57412 guard=1 cut=0 dead_events=26 text=then>it>wobbled>under>her>weiight>and>tilted>forwards~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 78500 restored, 52.8 ms after the hang
+QUILL recover n=12 mode=2 restart_us=52826 ontime_us=57173 late=2 trial=11
+QUILL trial=11 name=t5.2019.11.25_21 steps=2172 late=2 worst_us=55277 guard=1 cut=0 dead_events=15 text=nd>hyhyrother's>in>hong>kong>all>that>week~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 84946 restored, 63.8 ms after the hang
+QUILL recover n=13 mode=2 restart_us=63752 ontime_us=68049 late=2 trial=12
+QUILL trial=12 name=t5.2019.11.25_31 steps=4241 late=2 worst_us=56448 guard=1 cut=0 dead_events=46 text=then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hacled>ourselves>into>the>little>attic~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 91380 restored, 63.8 ms after the hang
+QUILL recover n=14 mode=2 restart_us=63765 ontime_us=66920 late=2 trial=13
+QUILL trial=13 name=t5.2019.11.25_33 steps=2161 late=2 worst_us=55996 guard=1 cut=0 dead_events=23 text=he>didn't>like>being>tied>up>to>the>womenn
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 94502 restored, 55.8 ms after the hang
+QUILL recover n=15 mode=2 restart_us=55789 ontime_us=57767 late=2 trial=14
+QUILL trial=14 name=t5.2019.11.25_34 steps=930 late=2 worst_us=57684 guard=1 cut=0 dead_events=6 text=xou>can>rent>money~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 98700 restored, 72.9 ms after the hang
+QUILL recover n=16 mode=2 restart_us=72871 ontime_us=76121 late=3 trial=15
+QUILL trial=15 name=t5.2019.11.25_39 steps=3235 late=3 worst_us=65809 guard=1 cut=0 dead_events=26 text=the>only>peace>that>you'll>ffnd>here>lies>in>a>kind>of>pagan>solltude~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 106462 restored, 58.8 ms after the hang
+QUILL recover n=17 mode=2 restart_us=58780 ontime_us=63847 late=3 trial=16
+QUILL trial=16 name=t5.2019.11.25_61 steps=4496 late=3 worst_us=63305 guard=1 cut=0 dead_events=90 text=his>pot>was>in>hhs>hand>stilll>iffroeceded>lm>like>the>torch>of>jjstice~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 112822 restored, 66.7 ms after the hang
+QUILL recover n=18 mode=2 restart_us=66683 ontime_us=75719 late=3 trial=17
+QUILL trial=17 name=t5.2019.12.09_5 steps=1831 late=3 worst_us=59789 guard=1 cut=0 dead_events=17 text=mai,be>get>your>horses>to>swim>across~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 116462 restored, 57.0 ms after the hang
+QUILL recover n=19 mode=2 restart_us=56961 ontime_us=62369 late=3 trial=18
+QUILL trial=18 name=t5.2019.12.09_21 steps=1778 late=3 worst_us=59891 guard=1 cut=0 dead_events=7 text=i>thought>they>were>staying>the>nightw
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 120460 restored, 57.3 ms after the hang
+QUILL recover n=20 mode=2 restart_us=57339 ontime_us=67160 late=3 trial=19
+QUILL trial=19 name=t5.2019.12.09_31 steps=2188 late=3 worst_us=60214 guard=1 cut=0 dead_events=23 text=tt>seemed>a>poor>thing>to>have>descended>to~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 125546 restored, 58.8 ms after the hang
+QUILL recover n=21 mode=2 restart_us=58823 ontime_us=63811 late=2 trial=20
+QUILL trial=20 name=t5.2019.12.09_33 steps=2865 late=2 worst_us=53617 guard=1 cut=0 dead_events=29 text=lhis>sudden>tolk>of>alipis>made>the>whoole>thing>sound>serious~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 132708 restored, 54.0 ms after the hang
+QUILL recover n=22 mode=2 restart_us=53961 ontime_us=62443 late=3 trial=21
+QUILL trial=21 name=t5.2019.12.09_34 steps=4266 late=3 worst_us=58038 guard=1 cut=0 dead_events=48 text=is>the>policy>stiill>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 139538 restored, 55.1 ms after the hang
+QUILL recover n=23 mode=2 restart_us=55114 ontime_us=63528 late=3 trial=22
+QUILL trial=22 name=t5.2019.12.09_39 steps=2532 late=3 worst_us=57169 guard=1 cut=0 dead_events=47 text=i>accept>that>it>preeludes>class>a>development~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 144574 restored, 64.7 ms after the hang
+QUILL recover n=24 mode=2 restart_us=64737 ontime_us=72446 late=3 trial=23
+QUILL trial=23 name=t5.2019.12.09_68 steps=2472 late=3 worst_us=66702 guard=1 cut=0 dead_events=298 text=at>that>moment>she>heard>rapid>footsteps~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 148626 restored, 54.4 ms after the hang
+QUILL recover n=25 mode=2 restart_us=54374 ontime_us=56136 late=2 trial=24
+QUILL trial=24 name=t5.2019.12.11_5 steps=1548 late=2 worst_us=56095 guard=1 cut=0 dead_events=14 text=pot>i>have>to>hear>the>whole>tale~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 152682 restored, 68.0 ms after the hang
+QUILL recover n=26 mode=2 restart_us=68001 ontime_us=82671 late=3 trial=25
+QUILL trial=25 name=t5.2019.12.11_21 steps=2475 late=3 worst_us=68420 guard=1 cut=0 dead_events=14 text=this>fuzzy,>probabiiistic>approach>is>a>sensible>one~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 156820 restored, 69.7 ms after the hang
+QUILL recover n=27 mode=2 restart_us=69652 ontime_us=79815 late=3 trial=26
+QUILL trial=26 name=t5.2019.12.11_31 steps=1631 late=3 worst_us=62430 guard=1 cut=0 dead_events=33 text=he>needed>to>develop>his>mind~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 160876 restored, 55.6 ms after the hang
+QUILL recover n=28 mode=2 restart_us=55597 ontime_us=63391 late=3 trial=27
+QUILL trial=27 name=t5.2019.12.11_33 steps=2394 late=3 worst_us=57681 guard=1 cut=0 dead_events=38 text=people>here>are>also>adopting>a>healthier>diet~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 165088 restored, 64.8 ms after the hang
+QUILL recover n=29 mode=2 restart_us=64794 ontime_us=72476 late=3 trial=28
+QUILL trial=28 name=t5.2019.12.11_34 steps=1785 late=3 worst_us=61869 guard=1 cut=0 dead_events=37 text=the>royal>navy>had>left>its>mark~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 168790 restored, 49.6 ms after the hang
+QUILL recover n=30 mode=2 restart_us=49606 ontime_us=56199 late=2 trial=29
+QUILL trial=29 name=t5.2019.12.11_39 steps=1886 late=2 worst_us=55129 guard=1 cut=0 dead_events=41 text=a>long>shower>releyed>her>stiil>further~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 173058 restored, 52.8 ms after the hang
+QUILL recover n=31 mode=2 restart_us=52761 ontime_us=55166 late=2 trial=30
+QUILL trial=30 name=t5.2019.12.11_61 steps=2350 late=2 worst_us=55184 guard=1 cut=0 dead_events=263 text=thhown>in>nuts>and>carrots>and>blend~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 177704 restored, 64.8 ms after the hang
+QUILL recover n=32 mode=2 restart_us=64754 ontime_us=76863 late=3 trial=31
+QUILL trial=31 name=t5.2019.12.18_5 steps=2263 late=3 worst_us=57729 guard=1 cut=0 dead_events=22 text=he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 182800 restored, 65.1 ms after the hang
+QUILL recover n=33 mode=2 restart_us=65063 ontime_us=75110 late=3 trial=32
+QUILL trial=32 name=t5.2019.12.18_21 steps=2801 late=3 worst_us=59061 guard=1 cut=0 dead_events=39 text=the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 189568 restored, 61.4 ms after the hang
+QUILL recover n=34 mode=2 restart_us=61389 ontime_us=71622 late=3 trial=33
+QUILL trial=33 name=t5.2019.12.18_31 steps=3936 late=3 worst_us=68911 guard=1 cut=0 dead_events=102 text=why>ar>you>prepard>to>play>such>adeaperate>gamee>to>put>your>whole>future>in>jeopardy>like>this?
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 195688 restored, 63.8 ms after the hang
+QUILL recover n=35 mode=2 restart_us=63769 ontime_us=74243 late=3 trial=34
+QUILL trial=34 name=t5.2019.12.18_33 steps=2151 late=3 worst_us=56462 guard=1 cut=0 dead_events=66 text=you>had>round>red>cheeks,>just>like>a>wooden>doll~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 199804 restored, 66.7 ms after the hang
+QUILL recover n=36 mode=2 restart_us=66671 ontime_us=78922 late=3 trial=35
+QUILL trial=35 name=t5.2019.12.18_34 steps=1933 late=3 worst_us=59118 guard=1 cut=0 dead_events=70 text=i>have>sever>apples,>seven>oranges>and>seven>banaras~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 204156 restored, 67.5 ms after the hang
+QUILL recover n=37 mode=2 restart_us=67526 ontime_us=75571 late=3 trial=36
+QUILL trial=36 name=t5.2019.12.18_39 steps=2387 late=3 worst_us=59718 guard=1 cut=0 dead_events=95 text=grumpy>wizards>make>a>toxic>brew>for>the>jovial>qqeen~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 210214 restored, 62.6 ms after the hang
+QUILL recover n=38 mode=2 restart_us=62553 ontime_us=67332 late=2 trial=37
+QUILL trial=37 name=t5.2019.12.18_61 steps=3639 late=2 worst_us=55775 guard=1 cut=0 dead_events=506 text=he>reckons>his>success>on>the>fielddepends>on>learning>the>lingo~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 215350 restored, 55.4 ms after the hang
+QUILL recover n=39 mode=2 restart_us=55397 ontime_us=62476 late=3 trial=38
+QUILL trial=38 name=t5.2019.12.20_5 steps=1466 late=3 worst_us=58431 guard=1 cut=0 dead_events=26 text=i'm>not>toough>enough>to>toe>the>line~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 219060 restored, 57.1 ms after the hang
+QUILL recover n=40 mode=2 restart_us=57076 ontime_us=60442 late=3 trial=39
+QUILL trial=39 name=t5.2019.12.20_21 steps=2212 late=3 worst_us=59001 guard=1 cut=0 dead_events=15 text=q>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 223954 restored, 54.8 ms after the hang
+QUILL recover n=41 mode=2 restart_us=54827 ontime_us=67561 late=3 trial=40
+QUILL trial=40 name=t5.2019.12.20_31 steps=2650 late=3 worst_us=58199 guard=1 cut=0 dead_events=44 text=these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 228968 restored, 59.7 ms after the hang
+QUILL recover n=42 mode=2 restart_us=59749 ontime_us=70317 late=3 trial=41
+QUILL trial=41 name=t5.2019.12.20_33 steps=2332 late=3 worst_us=63929 guard=1 cut=0 dead_events=35 text=the>way>he>said>it>made>the>name>sound>like>orchids>and>herey~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 233030 restored, 56.4 ms after the hang
+QUILL recover n=43 mode=2 restart_us=56352 ontime_us=58358 late=2 trial=42
+QUILL trial=42 name=t5.2019.12.20_34 steps=1698 late=2 worst_us=58272 guard=1 cut=0 dead_events=32 text=pack>my>box>with>five>dozen>liquor>jugs~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 237402 restored, 55.8 ms after the hang
+QUILL recover n=44 mode=2 restart_us=55803 ontime_us=61722 late=3 trial=43
+QUILL trial=43 name=t5.2019.12.20_39 steps=2642 late=3 worst_us=59236 guard=1 cut=0 dead_events=67 text=state>officials>are>always>under>threat,>always>being>lidnapped~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 241484 restored, 68.8 ms after the hang
+QUILL recover n=45 mode=2 restart_us=68778 ontime_us=74583 late=3 trial=44
+QUILL trial=44 name=t5.2019.12.20_61 steps=1407 late=3 worst_us=61408 guard=1 cut=0 dead_events=88 text=that's>whenn>i>threw>up>on>the>carpet~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 244308 restored, 50.8 ms after the hang
+QUILL recover n=46 mode=2 restart_us=50778 ontime_us=65423 late=3 trial=45
+QUILL trial=45 name=t5.2020.01.06_5 steps=1386 late=3 worst_us=58789 guard=1 cut=0 dead_events=14 text=they>breathe>air>and>they>canrof>swim~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 248922 restored, 56.7 ms after the hang
+QUILL recover n=47 mode=2 restart_us=56682 ontime_us=70238 late=3 trial=46
+QUILL trial=46 name=t5.2020.01.06_21 steps=3196 late=3 worst_us=62290 guard=1 cut=0 dead_events=31 text=from>the>terroce,>a>proad>flight>of>eentral>steps>led>dowwn>to>lawns>and>formal>flowerbeds~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 254022 restored, 62.0 ms after the hang
+QUILL recover n=48 mode=2 restart_us=61966 ontime_us=74339 late=3 trial=47
+QUILL trial=47 name=t5.2020.01.06_31 steps=1871 late=3 worst_us=55037 guard=1 cut=0 dead_events=41 text=the>corpses>lay>uncovered>in>the>oper>on>plastic>sheeets~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 256834 restored, 65.8 ms after the hang
+QUILL recover n=49 mode=2 restart_us=65850 ontime_us=68444 late=2 trial=48
+QUILL trial=48 name=t5.2020.01.06_39 steps=909 late=2 worst_us=58197 guard=1 cut=0 dead_events=43 text=hame>on>us>for>not>caring~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 259992 restored, 68.9 ms after the hang
+QUILL recover n=50 mode=2 restart_us=68856 ontime_us=76741 late=3 trial=49
+QUILL trial=49 name=t5.2020.01.06_61 steps=2217 late=3 worst_us=62878 guard=1 cut=0 dead_events=413 text=the>other>battalions>were>infected>bythe>panic>aand>also>fled~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 264686 restored, 74.8 ms after the hang
+QUILL recover n=51 mode=2 restart_us=74793 ontime_us=87429 late=3 trial=50
+QUILL trial=50 name=t5.2020.01.08_5 steps=2445 late=3 worst_us=71046 guard=1 cut=0 dead_events=35 text=on>the>eee>of>>the>council>the>worsst>of>horrons>was>revealed~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 268656 restored, 53.9 ms after the hang
+QUILL recover n=52 mode=2 restart_us=53940 ontime_us=64382 late=3 trial=51
+QUILL trial=51 name=t5.2020.01.08_21 steps=1494 late=3 worst_us=58631 guard=1 cut=0 dead_events=9 text=a>small>coal>fire>burned>in>the>grate~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 272866 restored, 54.5 ms after the hang
+QUILL recover n=53 mode=2 restart_us=54547 ontime_us=67770 late=3 trial=52
+QUILL trial=52 name=t5.2020.01.08_31 steps=2684 late=3 worst_us=59174 guard=1 cut=0 dead_events=63 text=the>result>is>a>lighter>weight>fabric,>bot>one>whicch>still>shows>off>the>yann~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 277186 restored, 66.3 ms after the hang
+QUILL recover n=54 mode=2 restart_us=66258 ontime_us=77828 late=3 trial=53
+QUILL trial=53 name=t5.2020.01.08_33 steps=1603 late=3 worst_us=61179 guard=1 cut=0 dead_events=54 text=perhaps>they>would>accept>his>olld>cunreney~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 280752 restored, 56.5 ms after the hang
+QUILL recover n=55 mode=2 restart_us=56499 ontime_us=69351 late=3 trial=54
+QUILL trial=54 name=t5.2020.01.08_34 steps=1932 late=3 worst_us=62181 guard=1 cut=0 dead_events=76 text=already>the>grass>was>becoming>crisp>with>frost~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 285044 restored, 68.2 ms after the hang
+QUILL recover n=56 mode=2 restart_us=68218 ontime_us=72154 late=3 trial=55
+QUILL trial=55 name=t5.2020.01.08_39 steps=2327 late=3 worst_us=61518 guard=1 cut=0 dead_events=90 text=it>is>the>necessary>foundation>for>growth>of>small>businesses~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 289510 restored, 53.2 ms after the hang
+QUILL recover n=57 mode=2 restart_us=53238 ontime_us=57577 late=2 trial=56
+QUILL trial=56 name=t5.2020.01.08_61 steps=2108 late=2 worst_us=57452 guard=1 cut=0 dead_events=192 text=celia>constantly>refere>to>her>mothes>drowning>accident~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 293774 restored, 64.0 ms after the hang
+QUILL recover n=58 mode=2 restart_us=64017 ontime_us=68311 late=2 trial=57
+QUILL trial=57 name=t5.2020.01.13_22 steps=2123 late=2 worst_us=56334 guard=1 cut=0 dead_events=9 text=crany>frederick>brousht>many>very>exquisite>opal>jewwels~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 297486 restored, 64.5 ms after the hang
+QUILL recover n=59 mode=2 restart_us=64470 ontime_us=76862 late=3 trial=58
+QUILL trial=58 name=t5.2020.01.13_25 steps=1557 late=3 worst_us=60156 guard=1 cut=0 dead_events=5 text=sphinx>of>black>quartt,,>udge>my>vow~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 301272 restored, 61.7 ms after the hang
+QUILL recover n=60 mode=2 restart_us=61687 ontime_us=67209 late=2 trial=59
+QUILL trial=59 name=t5.2020.01.13_121 steps=2197 late=2 worst_us=54616 guard=1 cut=0 dead_events=49 text=residents>were>warned>to>rrepare>flood>defences~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 305858 restored, 69.3 ms after the hang
+QUILL recover n=61 mode=2 restart_us=69335 ontime_us=76902 late=3 trial=60
+QUILL trial=60 name=t5.2020.01.15_22 steps=2357 late=3 worst_us=64866 guard=1 cut=0 dead_events=18 text=imagine>a>star>with>a>mass>ten>times>that>of>the>son~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 309932 restored, 67.8 ms after the hang
+QUILL recover n=62 mode=2 restart_us=67774 ontime_us=72857 late=3 trial=61
+QUILL trial=61 name=t5.2020.01.15_25 steps=1685 late=3 worst_us=62600 guard=1 cut=0 dead_events=24 text=the>alder>boys>an>not>deeterred,,>however~
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 313166 restored, 65.7 ms after the hang
+QUILL recover n=63 mode=2 restart_us=65657 ontime_us=68164 late=2 trial=62
+QUILL trial=62 name=t5.2020.01.15_121 steps=1517 late=2 worst_us=58272 guard=1 cut=0 dead_events=46 text=you>hever>used>to>swear,>you>know~
+kill %1 %2; quillctl show; echo BENCH''END
+{"seq":314824,"seq0":314775,"trial":0,"name":"t5.2019.05.08_2","writing":1,"text":"","truth":"you want me to sing?","steps":25,"late":0,"worst_us":4743,"mean_us":1903,"deadline_us":20000,"worst_lag_us":961,"late_decode_only":0,"guard":1,"cut":0,"dead":0,"dead_events":0,"trial_late":0,"trial_steps":25,"trial_worst_us":4743,"hist":[0,8,2,4,4,5,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dead_ch":[],"policy":"FIFO","prio":50,"restarts":63,"restart_us":65657,"ontime_us":68164,"recover_late":2,"recovering":0,"fault_mode":2,"done":[{"trial":62,"text":"you hever used to swear, you know.","truth":"you never used to swear, you know.","steps":1517,"late":2,"worst_us":58272,"cut":0,"dead_events":46},{"trial":61,"text":"the alder boys an not deeterred,, however.","truth":"the elder boys are not deterred, however.","steps":1685,"late":3,"worst_us":62600,"cut":0,"dead_events":24},{"trial":60,"text":"imagine a star with a mass ten times that of the son.","truth":"imagine a star with a mass ten times that of the sun.","steps":2357,"late":3,"worst_us":64866,"cut":0,"dead_events":18},{"trial":59,"text":"residents were warned to rrepare flood defences.","truth":"residents were warned to prepare flood defences.","steps":2197,"late":2,"worst_us":54616,"cut":0,"dead_events":49},{"trial":58,"text":"sphinx of black quartt,, udge my vow.","truth":"sphinx of black quartz, judge my vow.","steps":1557,"late":3,"worst_us":60156,"cut":0,"dead_events":5},{"trial":57,"text":"crany frederick brousht many very exquisite opal jewwels.","truth":"crazy frederick bought many very exquisite opal jewels.","steps":2123,"late":2,"worst_us":56334,"cut":0,"dead_events":9},{"trial":56,"text":"celia constantly refere to her mothes drowning accident.","truth":"celia constantly refers to her mother's drowning accident.","steps":2108,"late":2,"worst_us":57452,"cut":0,"dead_events":192},{"trial":55,"text":"it is the necessary foundation for growth of small businesses.","truth":"it is the necessary foundation for growth of small businesses.","steps":2327,"late":3,"worst_us":61518,"cut":0,"dead_events":90},{"trial":54,"text":"already the grass was becoming crisp with frost.","truth":"already the grass was becoming crisp with frost.","steps":1932,"late":3,"worst_us":62181,"cut":0,"dead_events":76},{"trial":53,"text":"perhaps they would accept his olld cunreney.","truth":"perhaps they would accept his old currency.","steps":1603,"late":3,"worst_us":61179,"cut":0,"dead_events":54},{"trial":52,"text":"the result is a lighter weight fabric, bot one whicch still shows off the yann.","truth":"the result is a lighter weight fabric, but one which still shows off the yarn.","steps":2684,"late":3,"worst_us":59174,"cut":0,"dead_events":63},{"trial":51,"text":"a small coal fire burned in the grate.","truth":"a small coal fire burned in the grate.","steps":1494,"late":3,"worst_us":58631,"cut":0,"dead_events":9}]}
+BENCHEND
+[2] + Terminated           hog m 
+[1] - Terminated           hog c 
+# 
