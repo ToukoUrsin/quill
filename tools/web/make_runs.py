@@ -15,7 +15,7 @@ RUNS = {
   'E': dict(badge='Recorded on QNX 8.0 · 12 lost, no guard', note='The same failure with the guard switched off: the network reads the dead electrodes as a strong signal and the letters go wrong.'),
   'F': dict(badge='Recorded on QNX 8.0 · decoder crashes', note='As the flooded run, and halfway through every sentence the decoder process is killed (SIGKILL). A warm standby decoder, already loaded and waiting, takes over; it restores the checkpoint written after the last step and asks cortexd to replay the bins it missed. The text comes out letter for letter the same as without the crash.'),
   'G': dict(badge='Recorded on QNX 8.0 · decoder hangs', note='As the flooded run, and halfway through every sentence the decoder stops stepping (it spins forever). Its watchdog thread, above it in priority, checks every millisecond that the step is still moving and kills the stuck process within a few milliseconds; the warm standby takes over, restores the checkpoint and redoes the step inside the same deadline. The text comes out letter for letter the same.'),
-  'H': dict(badge='Recorded on QNX 8.0 · runaway above it', note='As the flooded run, plus a thread at priority 58, above the decoder, its watchdog and its supervisor, that never stops spinning. It runs under SCHED_SPORADIC: at 58 for at most 1 ms of every 20 ms, then at priority 5. QNX enforces that budget, so the decoder keeps its pace: in this run no step of 155,171 ended late, the slowest 14.6 ms after its tick. Under plain SCHED_FIFO the same thread takes the core: one second of it made 51 steps late (evidence/kvm/runaway).'),
+  'H': dict(badge='Recorded on QNX 8.0 · runaway above it', note='As the flooded run, plus a thread at priority 58, above the decoder, its watchdog and its supervisor, that never stops spinning. It runs under SCHED_SPORADIC: at 58 for at most 1 ms of every 20 ms, then at priority 5. QNX enforces that budget, so the decoder keeps its pace: in this run {late} of {steps:,} steps ended late, the slowest {worst:.1f} ms after its tick. Under plain SCHED_FIFO the same thread takes the core: one second of it made 51 steps late (evidence/kvm/runaway).'),
 }
 RL = re.compile(r'QUILL recover n=(\d+) mode=(\d+) restart_us=(\d+) ontime_us=(\d+) late=(\d+) trial=(\d+)')
 SL = re.compile(r'QUILLSAY trial=(\d+) letters=(\d+) mean_us=(\d+) worst_us=(\d+) text=(.*)')
@@ -140,9 +140,14 @@ if summary.get('A', {}).get('lm'):
 elif summary.get('A', {}).get('cer') is not None:
     facts.append(dict(big=f"{summary['A']['cer'] * 100:.1f}%", label='character error rate on QNX with the guard on, 63 held-out sentences, no language model'))
 default = int(os.environ.get('QUILL_DEFAULT', '0'))
+def run_info(X):   # the label, the note with this run's own numbers, and the sentences it decoded (run B ran out of time on some)
+    r = dict(RUNS[X]); v = summary[X]
+    if X == 'H': r['note'] = r['note'].format(late='none' if v['late'] == 0 else v['late'], steps=v['steps'], worst=v['worst_us'] / 1000)
+    r['done'] = [p['i'] for p in v['per']]
+    return r
 json.dump(dict(
     sentences=[dict(truth=clean(s['true']), day=day(s['session'])) for s in S],
-    runs={X: RUNS[X] for X in summary}, default=default, facts=facts,
+    runs={X: run_info(X) for X in summary}, default=default, facts=facts,
 ), open(os.path.join(web, 'runs', 'index.json'), 'w'), separators=(',', ':'))
 for X, v in summary.items():
     print(X, v['sentences'], 'sent', v['steps'], 'steps', v['late'], 'late', 'worst', v['worst_us'], 'us', 'CER', v['errors'], '/', v['chars'], v['cer'], v.get('recovery', ''))

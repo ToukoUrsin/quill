@@ -192,9 +192,7 @@ async function doCmd(name, owner) {
     return startRun(owner, DEMOS[name]);
   }
   if (!CMDS[name]) return { ok: false, error: 'unknown command' };
-  // one visitor's sentence at a time: while it runs, only that visitor can crash, hang or cut it
-  if (st.run && name !== 'probe' && owner && st.run.owner && owner !== st.run.owner)
-    return { ok: false, error: 'Not sent: another visitor is decoding sentence ' + (st.run.sent + 1) + ' right now. Watch it here, and press again once it ends.' };
+  // a sentence is shared: while it runs, anyone's crash, hang or runaway acts on it (one command a second, one runaway at a time)
   if (!st.live || !serial) return { ok: false, error: 'QNX is starting' };
   if (Date.now() - lastCmd < 800) return { ok: false, error: 'Not sent: one command per second, and another one just went.' };
   if (name.startsWith('runaway') && Date.now() - lastRunaway < 6000) return { ok: false, error: 'Not sent: a runaway is still spinning.' };

@@ -1,5 +1,5 @@
 t5.2019.05.08_2	1	0	you>want>me>to>sing?	you>want>me>to>ssng?	you>want>me>to>sing?
-t5.2019.05.08_5	0	1	have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?	have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?	have>you>ever>seen>a>large>cat>food>itself>into>a>tiny>shoe>box?
+t5.2019.05.08_5	0	0	have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?	have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?	have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
 t5.2019.05.08_21	3	0	the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~	the>>eep>was>thirsty>so>i>ssopped>for>gas>on>the>edge>of>toon~	the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~
 t5.2019.05.08_33	6	2	because>less>than>a>quarter>mile>from>where>i'm>standing>right>now>is>where>alla's>body>was>dumped~	because>less>than>a>quarter>mle>frerom>where>i'm>standng>right>now>is>where>allaas>body>waas>dumped~	because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>where>all>a's>body>was>dumped~
 t5.2019.05.08_34	3	1	there>are>moments>when>gentle>background>singing>brings>the>song>close>to>gospel~	there>are>moments>when>gentle>>background>singinig>brings>the>song>closeto>gospel~	there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~
@@ -61,4 +61,3 @@ t5.2020.01.13_121	1	0	residents>were>warned>to>prepare>flood>defences~	residents
 t5.2020.01.15_22	1	1	imagine>a>star>with>a>mass>ten>times>that>of>the>sun~	imagine>a>star>with>a>mass>ten>times>that>of>the>son~	imagine>a>star>with>a>mass>ten>times>that>of>the>son~
 t5.2020.01.15_25	5	2	the>elder>boys>are>not>deterred,>however~	the>alder>boys>an>not>deeterred,,>however~	the>elder>boys>an>not>deterred,>however~
 t5.2020.01.15_121	1	0	you>never>used>to>swear,>you>know~	you>hever>used>to>swear,>you>know~	you>never>used>to>swear,>you>know~
-RESULT raw 0.0336 lm 0.0100 chars 3484 cpu 7.8s

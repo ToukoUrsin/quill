@@ -90,9 +90,15 @@ drawRaster(null, null);   // the empty arrays on first paint, before a sentence 
 
 // ---------- latency strip ----------
 const lc = $('lat'), lx = lc.getContext('2d');
-function drawLat(lat, upto, nb) {
+function drawLat(lat, upto, nb, mark) {
   const W = lc.width, H = lc.height, top = 25000;
   lx.clearRect(0, 0, W, H);
+  if (mark) {   // where this run's fault happens: a crash, a hang or the electrodes cut
+    const x = Math.round((mark.at / nb) * W) + 0.5;
+    lx.strokeStyle = '#6b6f78'; lx.lineWidth = 1; lx.beginPath(); lx.moveTo(x, 12); lx.lineTo(x, H); lx.stroke();
+    lx.fillStyle = '#6b6f78'; lx.font = '11px ' + getComputedStyle(document.body).fontFamily;
+    lx.textAlign = x > W - 90 ? 'right' : 'left'; lx.fillText(mark.label, x + (x > W - 90 ? -4 : 4), 10); lx.textAlign = 'left';
+  }
   const y20 = H - (20000 / top) * (H - 6);
   lx.strokeStyle = '#c4312b'; lx.setLineDash([4, 4]); lx.lineWidth = 1; lx.beginPath(); lx.moveTo(0, y20); lx.lineTo(W, y20); lx.stroke(); lx.setLineDash([]);
   lx.fillStyle = '#c4312b'; lx.font = '11px ' + getComputedStyle(document.body).fontFamily; lx.fillText('20 ms', W - 36, y20 - 3);
@@ -105,8 +111,11 @@ function drawLat(lat, upto, nb) {
 }
 
 // ---------- playback ----------
-async function show(i, autoplay = true) {
-  cur = (i + IDX.sentences.length) % IDX.sentences.length;
+async function show(i, autoplay = true, dir = 1) {
+  const N = IDX.sentences.length, done = IDX.runs[run] && IDX.runs[run].done;
+  cur = (i + N) % N;
+  // a run that ran out of time (run B) decoded only some sentences: go to the next one it did decode
+  if (done && done.length) for (let k = 0; k < N && !done.includes(cur); k++) cur = (cur + dir + N) % N;
   const s = IDX.sentences[cur];
   $('prompt').textContent = s.truth;
   $('sentLabel').innerHTML = 'Sentence ' + (cur + 1) + ' of ' + IDX.sentences.length + '<span class="day"> · ' + s.day + '</span>';
@@ -126,6 +135,7 @@ function play(d, bits, s) {
   let ti = 0, li = 0, si = -1, lastStep = -1;
   $('saidBox').hidden = !d.lm;
   const cutSet = d.cut_ch ? new Set(d.cut_ch) : null;
+  const mark = d.fault_at != null ? { at: d.fault_at, label: d.recover && d.recover.mode === 2 ? 'decoder hangs' : 'decoder killed' } : d.cut_at != null ? { at: d.cut_at, label: '12 electrodes cut' } : null;
   const frame = (now) => {
     if (playing !== p) return;
     const bin = Math.floor((now - p.t0) / 10);
@@ -153,7 +163,7 @@ function play(d, bits, s) {
       $('deadNote').textContent = (R.mode === 2 ? 'The decoder hung; its watchdog killed it.' : 'The decoder was killed (SIGKILL).') + ' The warm standby took over ' + ms(R.restart_us) + ' later and was on time again after ' + ms(R.ontime_us) + '; ' + R.late + ' late ' + (R.late === 1 ? 'step' : 'steps') + '.'; }
     if (!d.final) $('deadNote').textContent = 'This run ran out of time before this sentence was decoded.';
     drawRaster(null, cutOn ? cutSet : null);
-    drawLat(d.lat, bin, end);
+    drawLat(d.lat, bin, end, mark);
     $('clock').textContent = (Math.min(bin, end) / 100).toFixed(1) + '\u2009s';
     if (bin < end + 300) p.raf = requestAnimationFrame(frame);
     else setTimeout(() => { if (playing === p) show(cur + 1); }, 1200);
@@ -242,7 +252,12 @@ function snap(s) {
   let saidTxt = '';
   if (said != null && (said || !live)) {
     const fx = lmFixes(rawNow, said, live);
-    saidTxt = 'Language model: ' + (fx.length ? fx.join('  ·  ') : live ? 'no word changed so far' : 'no word changed');
+    if (fx.length) saidTxt = 'Language model: ' + fx.join('  ·  ');
+    else {   // nothing changed yet in this sentence: show what it changed in the last finished one
+      const pd = live && s.done && s.done[0] && L.done.find((x) => x.trial === s.done[0].trial);
+      const pf = pd ? lmFixes(cl(s.done[0].text), cl(pd.text), false) : [];
+      saidTxt = 'Language model: ' + (live ? 'no word changed yet in this sentence' + (pf.length ? '; in the last one: ' + pf.join('  ·  ') : '') : 'no word changed');
+    }
   }
   $('liveSaid').textContent = L ? saidTxt : '';
   const tl = last ? last.late : s.trial_late != null ? s.trial_late : s.late, tw = last ? last.worst_us : s.trial_worst_us != null ? s.trial_worst_us : s.worst_us;
@@ -281,7 +296,7 @@ async function cmd(c) {
   cur = IDX.default || 0;
   $('facts').innerHTML = IDX.facts.map((f) => '<div class="fact"><b>' + f.big + '</b><span>' + f.label + '</span></div>').join('');
   for (const b of document.querySelectorAll('.runs button')) { b.hidden = !IDX.runs[b.dataset.run]; b.onclick = () => setRun(b.dataset.run); }
-  $('prev').onclick = () => show(cur - 1); $('next').onclick = () => show(cur + 1); $('replay').onclick = () => show(cur);
+  $('prev').onclick = () => show(cur - 1, true, -1); $('next').onclick = () => show(cur + 1); $('replay').onclick = () => show(cur);
   $('bRun').onclick = () => cmd('run'); $('bCrash').onclick = () => cmd('crash'); $('bHang').onclick = () => cmd('hang');
   $('bRunFifo').onclick = () => cmd('runaway-fifo'); $('bRunSS').onclick = () => cmd('runaway-ss'); $('bDemoOff').onclick = () => cmd('demo-off'); $('bDemoOn').onclick = () => cmd('demo-on'); $('bProbe').onclick = () => cmd('probe');
   setRun('A');

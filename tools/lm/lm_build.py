@@ -1,8 +1,8 @@
-# Builds Quill's word language model from WikiText-103 (Merity et al. 2016, CC BY-SA 3.0): a 40,000-word vocabulary,
-# unigram counts and bigram counts (kept when seen at least MINC times). Writes lm.bin + lm.txt.
+# Builds Quill's word language model from WikiText-103 (Merity et al. 2016, CC BY-SA 3.0): a 65,000-word vocabulary,
+# unigram counts and bigram counts (kept when seen at least MINC times: 10 keeps 721,705 pairs, 6.6 MB, as good as 3's 2.3 million). Writes lm.bin + lm.txt.
 import re, struct, collections, urllib.request, os, sys
 import pyarrow.parquet as pq
-V, MINC = 65000, 3
+V, MINC = 65000, 10
 base = 'https://huggingface.co/datasets/Salesforce/wikitext/resolve/main/wikitext-103-raw-v1/'
 files = ['train-00000-of-00002.parquet', 'train-00001-of-00002.parquet']
 os.makedirs('dl', exist_ok=True)

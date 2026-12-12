@@ -1,7 +1,7 @@
 t5.2019.05.08_2	1	1	you>want>me>to>sing?	you>want>me>to>sing>	you>want>me>to>sing>
-t5.2019.05.08_5	1	1	have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?	have>you>ever>seen>a>large>cat>fold>itsels>into>a>tiny>shoe>box?	have>you>ever>seen>a>large>cat>food>itself>into>a>tiny>shoe>box?
+t5.2019.05.08_5	1	0	have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?	have>you>ever>seen>a>large>cat>fold>itsels>into>a>tiny>shoe>box?	have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
 t5.2019.05.08_21	4	1	the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~	the>>eep>was>thirsty>so>i>ssopped>for>gas>on>the>edge>ef>toon~	the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>toon~
-t5.2019.05.08_33	8	3	because>less>than>a>quarter>mile>from>where>i'm>standing>right>now>is>where>alla's>body>was>dumped~	because>less>than>a>quarter>mle>frerom>where>i'm>standmng>right>now>is>here>allaas>body>waas>dumpedd	because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>here>all>a's>body>was>dumped~
+t5.2019.05.08_33	8	4	because>less>than>a>quarter>mile>from>where>i'm>standing>right>now>is>where>alla's>body>was>dumped~	because>less>than>a>quarter>mle>frerom>where>i'm>standmng>right>now>is>here>allaas>body>waas>dumpedd	because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>here>alla>as>body>was>dumped~
 t5.2019.05.08_34	3	1	there>are>moments>when>gentle>background>singing>brings>the>song>close>to>gospel~	there>are>moments>when>gentle>>background>singinng>brings>the>song>closeto>gospel~	there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~
 t5.2019.05.08_39	4	1	so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~	so>you>coud>literally>see>here's>what>eevery>single>person>i>the>comppny>gets>paid~	so>you>could>literally>see>here's>what>every>single>person>i>the>company>gets>paid~
 t5.2019.05.08_54	1	0	i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~	i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>hame~	i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
@@ -32,7 +32,7 @@ t5.2019.12.11_61	1	0	thrown>in>nuts>and>carrots>and>blend~	thhown>in>nuts>and>ca
 t5.2019.12.18_5	0	0	he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~	he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~	he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
 t5.2019.12.18_21	1	0	the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~	the>servants>would>know>whether>it>was>possiple>to>get>back>down>the>valley~	the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
 t5.2019.12.18_31	7	2	why>are>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?	why>ar>you>prepard>to>play>such>adeaperate>game>to>put>your>whole>future>in>jeopandy>likke>this?	why>ar>you>prepared>to>play>such>a>desperate>game>to>put>your>whole>future>in>jeopardy>like>this?
-t5.2019.12.18_33	2	2	you>had>round>red>cheeks,>just>like>a>wooden>doll~	you>had>round>red>cheeks,>wst>like>a>wooden>doll~	you>had>round>red>cheeks,>est>like>a>wooden>doll~
+t5.2019.12.18_33	2	2	you>had>round>red>cheeks,>just>like>a>wooden>doll~	you>had>round>red>cheeks,>wst>like>a>wooden>doll~	you>had>round>red>cheeks,>st>like>a>wooden>doll~
 t5.2019.12.18_34	2	1	i>have>seven>apples,>seven>oranges>and>seven>bananas~	i>have>sever>apples,>seven>onanges>and>seven>bananas~	i>have>sever>apples,>seven>oranges>and>seven>bananas~
 t5.2019.12.18_39	2	1	grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~	grumpy>wizards>make>a>to>ic>brew>for>the>jovicl>queen~	grumpy>wizards>make>a>tonic>brew>for>the>jovial>queen~
 t5.2019.12.18_61	5	3	he>reckons>his>success>on>the>field>depends>on>learning>the>lingo~	he>reckons>his>success>on>the>fielddepends>an>learming>the>lingg	he>reckon>his>success>on>the>field>depends>on>learning>the>linga
@@ -61,4 +61,3 @@ t5.2020.01.13_121	4	0	residents>were>warned>to>prepare>flood>defences~	residents
 t5.2020.01.15_22	0	0	imagine>a>star>with>a>mass>ten>times>that>of>the>sun~	imagine>a>star>with>a>mass>ten>times>that>of>the>sun~	imagine>a>star>with>a>mass>ten>times>that>of>the>sun~
 t5.2020.01.15_25	5	2	the>elder>boys>are>not>deterred,>however~	the>alder>boys>an>not>deetarred,>however~	the>elder>boys>an>not>deterred,>however~
 t5.2020.01.15_121	5	3	you>never>used>to>swear,>you>know~	you>hever>used>to>sweer>you>ow~	you>never>used>to>swear>you>ow~
-RESULT raw 0.0646 lm 0.0353 chars 3484 cpu 7.4s

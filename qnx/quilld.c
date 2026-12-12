@@ -52,7 +52,7 @@ typedef struct { char text[160]; char truth[160]; int trial; long late; long ste
 static hist_t H[HIST]; static int nh;
 static long steps, late, late_trial, steps_trial; static uint32_t worst_us, worst_trial; static double sum_us;
 static uint32_t lat_hist[64];    /* 0.5 ms buckets */
-static uint32_t trial_seq0; static int guard_on = 1, ncut, ndead; static long dead_events_total; static uint32_t seq;
+static uint32_t trial_seq0; static int guard_on = 1, ncut, ncut_trial, ndead;   /* ncut_trial: most electrodes cut at once in this sentence */ static long dead_events_total; static uint32_t seq;
 static uint64_t cps; static pthread_t dec_th; static int dec_policy = SCHED_FIFO, dec_prio;
 
 static int load(const char *dir) {
@@ -119,10 +119,10 @@ static void finish_trial(void) {             /* mu held */
   memmove(&H[1], &H[0], sizeof H[0] * (HIST - 1)); if (nh < HIST) nh++;
   strncpy(H[0].text, text, sizeof H[0].text - 1); H[0].text[sizeof H[0].text - 1] = 0;
   strcpy(H[0].truth, M[cur_trial].truth); H[0].trial = cur_trial; H[0].late = late_trial; H[0].steps = steps_trial;
-  H[0].worst_us = worst_trial; H[0].dead_events = st.dead_events; H[0].ncut = ncut;
+  H[0].worst_us = worst_trial; H[0].dead_events = st.dead_events; H[0].ncut = ncut_trial;
   qlog("QUILL trial=%d name=%s steps=%ld late=%ld worst_us=%u guard=%d cut=%d dead_events=%ld text=%s\n",
-       cur_trial, M[cur_trial].name, steps_trial, late_trial, worst_trial, st.guard, ncut, st.dead_events, text);
-  dead_events_total += st.dead_events; st.dead_events = 0;
+       cur_trial, M[cur_trial].name, steps_trial, late_trial, worst_trial, st.guard, ncut_trial, st.dead_events, text);
+  dead_events_total += st.dead_events; st.dead_events = 0; ncut_trial = 0;
   if (lpm) __atomic_store_n(&lpm->done, 1, __ATOMIC_RELEASE);
 }
 static uint32_t worst_lag; static long late_dec;   /* timer lag alone; steps late even without the lag */
@@ -306,7 +306,7 @@ static void *decoder(void *a) {
     if (!have) { have = 1; continue; }
     have = 0;
     pthread_mutex_lock(&mu);
-    seq = B.seq; ncut = B.ncut; deadline_us = 2 * B.pace_us;
+    seq = B.seq; ncut = B.ncut; if (ncut > ncut_trial) ncut_trial = ncut; deadline_us = 2 * B.pace_us;
     if (writing && !flushing && !(A.flags & QB_REST)) {
       int n = qc_push(&st, A.ch, B.ch, out); emit(out, n); ndead = st.ndead;
       if (B.flags & QB_END || A.flags & QB_END) { qc_end(&st); flushing = 1; }

@@ -13,10 +13,14 @@ tune.
 
 | Letters in | Sentences | Letters wrong, raw → with the model | Words wrong, raw → with the model | Sentences exactly right |
 |---|---|---|---|---|
-| guard on, all electrodes | all 63 | 3.4% → 1.0% | 15.6% → 4.6% | 15 → 43 |
-| guard on, all electrodes | 31 never used to tune | 3.3% → 1.1% | 14.8% → 4.8% | 7 → 20 |
-| 12 busiest electrodes lost, guard on | all 63 | 6.5% → 3.5% | 23.3% → 9.7% | 9 → 30 |
-| 12 busiest electrodes lost, guard on | 31 never used to tune | 6.2% → 3.3% | 22.3% → 9.6% | 5 → 16 |
+| guard on, all electrodes | all 63 | 3.4% → 1.0% | 15.6% → 4.4% | 15 → 44 |
+| guard on, all electrodes | 31 never used to tune | 3.3% → 1.0% | 14.8% → 4.5% | 7 → 21 |
+| 12 busiest electrodes lost, guard on | all 63 | 6.5% → 3.5% | 23.3% → 9.6% | 9 → 31 |
+| 12 busiest electrodes lost, guard on | 31 never used to tune | 6.2% → 3.3% | 22.3% → 9.3% | 5 → 17 |
+
+The model keeps the 721,705 word pairs seen at least 10 times (6.6 MB). Keeping every pair seen 3 times (2.28 million,
+image v11) scored the same within 0.1 point (1.0% and 3.5% on all 63) and its tables were three times larger in memory.
+A smaller vocabulary did worse: 30,000 words, 1.4% and 4.0%; 10,000 words, 3.4% and 5.9%.
 
 Words wrong: word-level edit distance, with each mark counted as a word. Per sentence (truth, raw, with the model):
 `sentences-guard-on.tsv`, `sentences-12-lost.tsv` (columns: sentence, raw errors, model errors, truth, raw, model;

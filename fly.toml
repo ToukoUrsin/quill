@@ -7,11 +7,10 @@ primary_region = "arn"
 [http_service]
   internal_port = 8080
   force_https = true
-  # one machine stays up: a shared CPU earns burst time only while it runs, and the emulated QNX
-  # guest needs that burst while it decodes; between visitors the guest is paused and the CPU rests
-  auto_stop_machines = "off"
+  # stops when nobody is on the page and starts on the next visit; the live demo itself runs under KVM on the laptop
+  auto_stop_machines = "stop"
   auto_start_machines = true
-  min_machines_running = 1
+  min_machines_running = 0
   [http_service.concurrency]
     type = "connections"
     soft_limit = 200

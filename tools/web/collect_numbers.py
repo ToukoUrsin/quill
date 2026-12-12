@@ -84,12 +84,14 @@ out = {
   'batch': ('main run: A, F, G and C at once as four single-vCPU guests, then D, E, B and H; each guest\'s vCPU thread pinned to its own '
             'laptop core at SCHED_FIFO 20 on Linux, its other QEMU threads on that core\'s hyperthread sibling, guest RAM locked; '
             'the guests run in a systemd slice that owns cores 1-4 and their siblings, every other process on the laptop is held on '
-            'the remaining two cores, the CPU governor on performance (tools/kvm/run-v11.sh, run-set.sh); image v11: the language model '
+            'the remaining two cores, the CPU governor on performance (tools/kvm/run-v12.sh, run-set.sh); image v12: the language model '
             '(quillsay, SCHED_RR 10) runs through every sentence of every bench'),
   'runs': runs,
   'parity': {'sentences': total, 'identical_to_offline_decoder': same,
              'note': 'final QNX text of runs A, C, D, E, F, G and H compared with the same C decoder run offline on Linux'},
   'other_runs': {
+    'main-v12-pass2': {'note': 'A, F, G and C again on the same v12 image right after the main run, while the laptop was short of memory (its 12 GB of swap nearly full, load average about 40, another job encoding video on the held cores): stalls of the host hit all four guests in the same sentences', **extra('main-v12-pass2', 'ACFG')},
+    'main-v11': {'note': 'the same benches A-H on image v11, whose language model kept 2.28 million word pairs (v12 keeps the 721,705 seen at least 10 times)', **extra('main-v11', 'ACDEFGH')},
     'main-v10': {'note': 'the same benches A-H on image v10, the same decoder without the language model', **extra('main-v10', 'ACDEFGH')},
     'main-v7': {'note': 'the same benches A-H on the previous image (v7), where the watchdog killed a decoder only after 50 ms without a step and the standby waited on a semaphore', **extra('main-v7', 'ACDEFGH')},
     'main-v6': {'note': 'the same benches A-H on image v6, where the supervisor forked a new decoder after a crash instead of waking a warm standby', **extra('main-v6', 'ACDEFGH')},
@@ -113,7 +115,7 @@ out = {
 _sm = json.load(open('evidence/kvm/main/summary.json'))
 out['language_model'] = {
   'what': 'quillsay, SCHED_RR 10, type lm_t: reads the decoder\'s per-letter scores (shared memory, read-only) and picks words with a '
-          '65,000-word vocabulary and 2.28 million word pairs from WikiText-103; tuned on the odd-numbered sentences of a separate '
+          '65,000-word vocabulary and the 721,705 word pairs seen at least 10 times in WikiText-103; tuned on the odd-numbered sentences of a separate '
           'offline run, evidence/lm/README.md',
   'benches': {X: dict(letters_wrong_before=_sm[X]['lm']['raw_errors'], letters_wrong_after=_sm[X]['lm']['errors'], chars=_sm[X]['lm']['chars'],
                       cer_before=round(_sm[X]['lm']['raw_errors'] / _sm[X]['lm']['chars'], 4), cer_after=round(_sm[X]['lm']['errors'] / _sm[X]['lm']['chars'], 4),
