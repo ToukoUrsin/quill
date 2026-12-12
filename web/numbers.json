@@ -28,7 +28,7 @@
    "chars": 3089,
    "cer": 0.3085,
    "identical_to_offline": 15,
-   "note": "the demoted decoder fell seconds behind, so the bench window closed before all 63 sentences were done; steps that end that late also lose bins, so its text differs from the offline decoder"
+   "note": "the demoted decoder fell seconds behind; 6 of the 63 sentences have no result line in the console log, so B counts 57; steps that end that late also lose bins, so its text differs from the offline decoder"
   },
   "C": {
    "sentences": 63,

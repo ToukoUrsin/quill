@@ -55,7 +55,7 @@ for X in 'ABCDEFGH':
     if rc: r['recovery'] = rc; r['late_outside_recovery'] = r['late'] - rc['late_steps_during_recovery']
     if X != 'B': same += r['identical_to_offline']; total += len(q)
     runs[X] = r
-if runs['B']['sentences'] < 63: runs['B']['note'] = ('the demoted decoder fell seconds behind, so the bench window closed before all 63 sentences were done; '
+if runs['B']['sentences'] < 63: runs['B']['note'] = (f"the demoted decoder fell seconds behind; {63 - runs['B']['sentences']} of the 63 sentences have no result line in the console log, so B counts {runs['B']['sentences']}; "
                      'steps that end that late also lose bins, so its text differs from the offline decoder')
 def extra(d, Xs):
     out = {}
