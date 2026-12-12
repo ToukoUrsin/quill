@@ -5,7 +5,8 @@
    It serves what it has written, and its counters, as JSON at /dev/quill (read-only, for the display).
    Crash and hang recovery: after every step the decoder's whole state (network state, text, counters) is
    copied into a shared-memory checkpoint. If the decoder process dies, quilld's supervisor (the first quilld
-   process, which only waits) forks a new one at once; it maps the network (also in shared memory) and the
+   process, which only waits) wakes a warm standby at once: a second decoder process that has already mapped
+   the network (in shared memory) and locked its memory, and waits on a semaphore. It restores the
    checkpoint and asks cortexd to deliver bins from the one after it (cortexd keeps the last 5 s), so it
    decodes exactly what the old one would have. A watchdog thread above the decoder's priority kills the
    process if the decoder makes no step for 50 ms (-W), which turns a hang into a crash.
@@ -27,6 +28,7 @@
 #include <sys/syspage.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
+#include <semaphore.h>
 #include "quill.h"
 #include "../src/quill_core.h"
 
@@ -146,6 +148,7 @@ typedef struct {
   uint32_t magic; volatile uint32_t gen; ck_slot_t s[2];
   uint32_t fault_seq; int fault_mode; uint64_t fault_cc;   /* the bin a bench fault fired on, and when */
   uint32_t restarts; uint32_t restart_us, ontime_us; long recover_late;
+  sem_t takeover;      /* posted by the supervisor when the active decoder dies: the warm standby takes over */
 } ck_t;
 static int wd_ms = 50;          /* no step for this long at FIFO: hung (a step is due every 20 ms) */
 static ck_t *ck; static volatile uint32_t progress; static volatile int pending_fault; static uint32_t resume_seq;
@@ -210,9 +213,9 @@ static void *decoder(void *a) {
       flushing = flushing_ck; recovering = 1; recover_late0 = late; ck->restarts++;
       recover_cc0 = ck->fault_mode && ck->fault_seq >= from - 1 ? ck->fault_cc : 0;
       if (recover_cc0) ck->restart_us = (uint32_t)((ClockCycles() - recover_cc0) * 1000000ULL / cps);
-      if (recover_cc0) printf("quilld: restarted, checkpoint at bin %u restored, %.1f ms after the %s\n", from - 1, ck->restart_us / 1000.0,
+      if (recover_cc0) printf("quilld: standby took over, checkpoint at bin %u restored, %.1f ms after the %s\n", from - 1, ck->restart_us / 1000.0,
                               ck->fault_mode == 1 ? "crash" : ck->fault_mode == 2 ? "hang" : "stall");
-      else printf("quilld: restarted, checkpoint at bin %u restored\n", from - 1);
+      else printf("quilld: standby took over, checkpoint at bin %u restored\n", from - 1);
     } else {
       printf("quilld: checkpoint at bin %u is no longer in cortexd's buffer (%s): starting with the next sentence\n", from - 1, strerror(e));
       writing = 0; cur_trial = -1;
@@ -330,15 +333,42 @@ static iofunc_mount_t mnt = { .funcs = &ocb_funcs };
    when one dies (crash, or killed by its watchdog), it forks the next at once. The new process inherits this
    priority while it maps the network and restores the checkpoint, so a busy system cannot slow the restart;
    then its threads drop to their own priorities. SLM restarts this supervisor if it ever dies. */
+static int is_standby;
+static void ck_open(void) {
+  int sfd = shm_open("/quill-ckpt", O_RDWR | O_CREAT, 0600);
+  if (sfd < 0 || ftruncate(sfd, sizeof(ck_t)) || (ck = mmap(NULL, sizeof(ck_t), PROT_READ | PROT_WRITE, MAP_SHARED, sfd, 0)) == MAP_FAILED) {
+    perror("quilld: checkpoint"); ck = NULL;
+  } else if (ck->magic != CK_MAGIC) { memset(ck, 0, sizeof *ck); ck->magic = CK_MAGIC; }
+  if (sfd >= 0) close(sfd);
+}
+/* fork a decoder process; the parent forks at a low priority so the work never delays a running decoder */
+static pid_t spawn(int standby, int prio) {
+  struct sched_param lo = { .sched_priority = 20 }, hi = { .sched_priority = prio + 6 };   /* 20: above the load, below the decoder */
+  if (standby) pthread_setschedparam(pthread_self(), SCHED_RR, &lo);
+  pid_t p = fork();
+  if (p == 0) { is_standby = standby; return 0; }
+  if (standby) pthread_setschedparam(pthread_self(), SCHED_FIFO, &hi);
+  if (p < 0) { perror("quilld: fork"); sleep(1); }
+  return p;
+}
 static void supervise(int prio) {
   struct sched_param sp = { .sched_priority = prio + 6 };
   if (pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp)) return;   /* not allowed: run as one process */
+  ck_open(); if (!ck) return;
+  sem_destroy(&ck->takeover); sem_init(&ck->takeover, 1, 0);
+  pid_t active, standby;
+  while ((active = spawn(0, prio)) < 0) ;
+  if (!active) return;
+  if (!(standby = spawn(1, prio))) return;
   for (;;) {
-    pid_t p = fork();
-    if (p == 0) return;
-    if (p < 0) { perror("quilld: fork"); sleep(1); continue; }
-    int s; while (waitpid(p, &s, 0) < 0 && errno == EINTR) ;
-    if (WIFEXITED(s)) exit(WEXITSTATUS(s));               /* a clean exit (bad arguments, missing files) is final */
+    int s; pid_t p = waitpid(-1, &s, 0);
+    if (p < 0) { if (errno != EINTR) sleep(1); continue; }
+    if (p == active) {
+      if (WIFEXITED(s)) exit(WEXITSTATUS(s));             /* a clean exit (bad arguments, missing files) is final */
+      if (standby > 0) { sem_post(&ck->takeover); active = standby; standby = -1; }   /* the standby wakes above this thread */
+      else { while ((active = spawn(0, prio)) < 0) ; if (!active) return; }
+    } else if (p == standby) standby = -1;
+    if (standby < 0 && !(standby = spawn(1, prio))) return;
   }
 }
 
@@ -348,16 +378,18 @@ int main(int argc, char **argv) {
     case 'd': dir = optarg; break; case 'P': prio = atoi(optarg); break; case 'G': guard_on = 0; break; case 'W': wd_ms = atoi(optarg); break; }
   cps = SYSPAGE_ENTRY(qtime)->cycles_per_sec;
   supervise(prio);
+  if (is_standby) { struct sched_param lo = { .sched_priority = 20 }; pthread_setschedparam(pthread_self(), SCHED_RR, &lo); }
   if (net_map() && net_load(dir)) { fprintf(stderr, "quilld: cannot load the network from %s\n", dir); return 1; }
   if (mlockall(MCL_CURRENT | MCL_FUTURE)) perror("quilld: mlockall");
+  if (!ck) ck_open();
+  if (is_standby && ck) {      /* warm standby: everything is mapped and locked; wait, above the supervisor, to take over */
+    struct sched_param up = { .sched_priority = prio + 7 }; pthread_setschedparam(pthread_self(), SCHED_FIFO, &up);
+    while (sem_wait(&ck->takeover) < 0 && errno == EINTR) ;
+  }
   dispatch_t *dpp = dispatch_create(); resmgr_attr_t ra; memset(&ra, 0, sizeof ra); ra.nparts_max = 1; ra.msg_max_size = 2048;
   iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &cf, _RESMGR_IO_NFUNCS, &iof); iof.read = io_read; iof.devctl = io_devctl;
   iofunc_attr_init(&attr, S_IFCHR | 0444, NULL, NULL); attr.mount = &mnt;
   if (resmgr_attach(dpp, &ra, "/dev/quill", _FTYPE_ANY, 0, &cf, &iof, &attr) == -1) { perror("quilld: resmgr_attach /dev/quill"); return 1; }
-  int sfd = shm_open("/quill-ckpt", O_RDWR | O_CREAT, 0600);
-  if (sfd < 0 || ftruncate(sfd, sizeof(ck_t)) || (ck = mmap(NULL, sizeof(ck_t), PROT_READ | PROT_WRITE, MAP_SHARED, sfd, 0)) == MAP_FAILED) {
-    perror("quilld: checkpoint"); ck = NULL;
-  } else if (ck->magic != CK_MAGIC) { memset(ck, 0, sizeof *ck); ck->magic = CK_MAGIC; }
   resume_seq = ck_restore();
   if (!resume_seq)
     printf("quilld: network loaded (%d sessions, %d sentences), guard %s, decoding at FIFO %d\n", nd, nt, guard_on ? "on" : "off", prio);

@@ -1,0 +1,17 @@
+[     3.2] wait quilld: network loaded ok
+[     6.2] send hog c & hog m &
+[     6.2] send quillctl goto 0
+[    11.2] send quillctl crash
+[    12.4] wait QUILL recover ok
+[    14.4] send quillctl crash
+[    14.4] wait QUILL recover ok
+[    16.4] send quillctl crash
+[    16.4] wait QUILL recover ok
+[    18.4] send quillctl hang
+[    18.4] wait QUILL recover ok
+[    20.4] send quillctl hang
+[    20.4] wait QUILL recover ok
+[    26.6] wait QUILL trial=0 ok
+[    26.6] send kill %1 %2; pidin -p quilld; quillctl show; echo DO''NE
+[    27.6] wait DONE ok
+[    27.6] end ok

@@ -71,15 +71,17 @@ out = {
   'data': '63 held-out sentences of participant T5 (Willett et al. 2021, Dryad doi:10.5061/dryad.wh70rxwmv), 3484 characters',
   'deadline_ms': 20,
   'late_means': 'a decoding step that ends more than 20 ms after the tick of its bin',
-  'batch': ('main run: A, F, G and C at once as four single-vCPU guests, then D, E and B; each guest\'s vCPU thread pinned to its own '
+  'batch': ('main run: A, F, G and C at once as four single-vCPU guests, then D, E, B and H; each guest\'s vCPU thread pinned to its own '
             'laptop core at SCHED_FIFO 20 on Linux, its other QEMU threads on that core\'s hyperthread sibling, guest RAM locked; '
             'the guests run in a systemd slice that owns cores 1-4 and their siblings, every other process on the laptop is held on '
-            'the remaining two cores, the CPU governor on performance (tools/kvm/run-isolated.sh, run-set.sh)'),
+            'the remaining two cores, the CPU governor on performance (tools/kvm/run-v7.sh, run-set.sh)'),
   'runs': runs,
   'parity': {'sentences': total, 'identical_to_offline_decoder': same,
              'note': 'final QNX text of runs A, C, D, E, F, G and H compared with the same C decoder run offline on Linux'},
   'other_runs': {
-    'main-v5': {'note': 'the same benches A-G a few hours earlier on the previous image (before hog\'s runaway mode and the live demo\'s reset fixes)', **extra('main-v5', 'ACDEFG')},
+    'main-v6': {'note': 'the same benches A-H a few hours earlier on the previous image, where the supervisor forked a new decoder after a crash instead of waking a warm standby', **extra('main-v6', 'ACDEFGH')},
+    'ab': {'note': 'D and H again, the previous image (v6) and the current one (v7) side by side as four guests, after the main run', 'v6': extra('ab/v6', 'DH'), 'v7': extra('ab/v7', 'DH')},
+    'main-v5': {'note': 'benches A-G on the image before that (before hog\'s runaway mode and the live demo\'s reset fixes)', **extra('main-v5', 'ACDEFG')},
     'unfenced': {'note': 'same image and layout, A, F, G and C at once, before the laptop\'s other processes (desktop, browser) were fenced '
                          'off the bench cores and their siblings: they could still run beside the guests', **extra('unfenced', 'ACFG')},
     'pinned': {'note': EARLY + 'all five benches at once, pinned', **extra('pinned', 'ACDE')},
@@ -93,4 +95,5 @@ out = {
 }
 json.dump(out, open('web/numbers.json', 'w'), indent=1)
 print(json.dumps({k: (v['late'], v['worst_ms'], v['identical_to_offline'], v.get('recovery')) for k, v in runs.items()}, indent=0))
-print(json.dumps({d: {k: (v['late'], v['worst_ms'], v['sentences'], v['identical_to_offline']) for k, v in r.items() if k != 'note'} for d, r in out['other_runs'].items()}))
+print(json.dumps({d: {k: (v['late'], v['worst_ms'], v['sentences'], v['identical_to_offline']) for k, v in r.items() if k not in ('note', 'v6', 'v7')} for d, r in out['other_runs'].items()}))
+print(json.dumps({k: {X: (v['late'], v['worst_ms']) for X, v in out['other_runs']['ab'][k].items()} for k in ('v6', 'v7')}))

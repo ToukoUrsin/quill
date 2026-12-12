@@ -1,0 +1,23 @@
+# Warm standby: crash three times and hang twice in sentence 0, under load; each takeover is timed
+wait quilld: network loaded 300
+sleep 3
+send hog c & hog m &
+send quillctl goto 0
+sleep 5
+send quillctl crash
+wait QUILL recover 60
+sleep 2
+send quillctl crash
+wait QUILL recover 60
+sleep 2
+send quillctl crash
+wait QUILL recover 60
+sleep 2
+send quillctl hang
+wait QUILL recover 60
+sleep 2
+send quillctl hang
+wait QUILL recover 60
+wait QUILL trial=0 120
+send kill %1 %2; pidin -p quilld; quillctl show; echo DO''NE
+wait DONE 30

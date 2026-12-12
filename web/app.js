@@ -125,7 +125,7 @@ function play(d, bits, s) {
     const cutOn = cutSet && d.cut_at != null && bin >= d.cut_at && bin < d.nb;
     $('deadNote').textContent = cutOn ? '12 electrodes disconnected' + (run === 'D' ? '; the guard is covering them.' : '.') : '';
     if (d.recover && d.fault_at != null && bin >= d.fault_at) { const R = d.recover;
-      $('deadNote').textContent = (R.mode === 2 ? 'The decoder hung; its watchdog killed it.' : 'The decoder was killed (SIGKILL).') + ' A new process ran ' + ms(R.restart_us) + ' later and was on time again after ' + ms(R.ontime_us) + '; ' + R.late + ' late ' + (R.late === 1 ? 'step' : 'steps') + '.'; }
+      $('deadNote').textContent = (R.mode === 2 ? 'The decoder hung; its watchdog killed it.' : 'The decoder was killed (SIGKILL).') + ' The warm standby took over ' + ms(R.restart_us) + ' later and was on time again after ' + ms(R.ontime_us) + '; ' + R.late + ' late ' + (R.late === 1 ? 'step' : 'steps') + '.'; }
     if (!d.final) $('deadNote').textContent = 'This run ran out of time before this sentence was decoded.';
     drawRaster(null, cutOn ? cutSet : null);
     drawLat(d.lat, bin, end);
@@ -166,7 +166,7 @@ function live() {
 let LIVE = false;
 const HOST_TEXT = {
   kvm: 'The same QNX image runs right now under KVM on the Intel laptop the benches ran on, on a CPU core of its own at real-time priority, at T5\'s real pace: a step every 20 ms, a 20 ms deadline, and a watchdog that kills a hung decoder after 50 ms. That core is not fenced as tightly as the bench cores, so a step can be late now and then; the page counts every one. This web server relays its console and its decoder. Press the button and QNX decodes one of T5\'s sentences while you watch; then crash or hang the decoder and see it come back. If that machine is offline, this server boots the image itself on an emulated CPU instead.',
-  emulated: null,
+  emulated: "The same QNX image boots on this web server. Press the button and QNX decodes one of T5's sentences while you watch; then crash or hang the decoder and see it come back. The CPU here is emulated in software (QEMU, no KVM), several times slower than real hardware, so cortexd plays the signals at 0.4× speed, each step's deadline stretches from 20 ms to 50 ms, and the watchdog waits 400 ms instead of 50 ms before it kills a hung decoder. Between visitors the emulator is paused, and QNX's clock stops with it. The real-time results above come from a real CPU core.",
 };
 let SUB0 = null;
 function hostText(h) { const p = $('liveSub'); if (SUB0 === null) SUB0 = p.textContent; p.textContent = HOST_TEXT[h] || SUB0; }
@@ -181,7 +181,7 @@ function runUI() {
     : 'QNX is paused. Any button starts a sentence.';
 }
 function snap(s) {
-  if (!s || s.error) { if (s && s.error) $('liveRec').textContent = 'quilld is not running: ' + s.error + ' (a new decoder process is starting)'; return; }
+  if (!s || s.error) { if (s && s.error) $('liveRec').textContent = 'quilld is not running: ' + s.error + ' (the standby decoder is taking over)'; return; }
   lastSnap = s;
   const cl = (t) => (t || '').replace(/>/g, ' ').replace(/~/g, '.');
   const last = !LS.run && s.done && s.done[0];   // between visitors: show the last finished sentence, not the one QNX paused in
@@ -194,8 +194,8 @@ function snap(s) {
     $('liveDl').textContent = (n - tl).toLocaleString() + ' of ' + n.toLocaleString() + ' steps on time in ' + (last ? 'the last sentence' : 'this sentence') + ' · slowest ' + (tw / 1000).toFixed(1) + ' ms · deadline ' + Math.round((s.deadline_us || 20000) / 1000) + ' ms here' + (s.cut ? ' · ' + s.cut + ' electrodes disconnected' : '');
   }
   const r = $('liveRec');
-  if (s.recovering) { r.className = 'live-rec bad'; r.textContent = 'quilld restarted from its checkpoint; catching up on the bins it missed…'; }
-  else if (s.restarts) { r.className = 'live-rec'; r.textContent = 'quilld has restarted ' + s.restarts + (s.restarts === 1 ? ' time' : ' times') + ' since boot (by every visitor). Last ' + (s.fault_mode === 2 ? 'hang' : s.fault_mode === 3 ? 'stall' : 'crash') + ': a new process in ' + (s.restart_us / 1000).toFixed(1) + ' ms, on time again in ' + (s.ontime_us / 1000).toFixed(1) + ' ms, ' + s.recover_late + ' late ' + (s.recover_late === 1 ? 'step' : 'steps') + ' in between.'; }
+  if (s.recovering) { r.className = 'live-rec bad'; r.textContent = 'The standby decoder took over from the checkpoint; catching up on the bins it missed…'; }
+  else if (s.restarts) { r.className = 'live-rec'; r.textContent = 'quilld has recovered ' + s.restarts + (s.restarts === 1 ? ' time' : ' times') + ' since boot (by every visitor). Last ' + (s.fault_mode === 2 ? 'hang' : s.fault_mode === 3 ? 'stall' : 'crash') + ': the standby took over in ' + (s.restart_us / 1000).toFixed(1) + ' ms, on time again in ' + (s.ontime_us / 1000).toFixed(1) + ' ms, ' + s.recover_late + ' late ' + (s.recover_late === 1 ? 'step' : 'steps') + ' in between.'; }
   else r.textContent = '';
   if (s.net_probe) $('deny').textContent = 'quillnet (net_t): open("/dev/cortex") → ' + (s.net_probe.errno ? 'errno ' + s.net_probe.errno + ', ' + s.net_probe.result : s.net_probe.result);
 }

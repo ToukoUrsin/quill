@@ -190,6 +190,9 @@ async function doCmd(name, owner) {
     return startRun(owner, DEMOS[name]);
   }
   if (!CMDS[name]) return { ok: false, error: 'unknown command' };
+  // one visitor's sentence at a time: while it runs, only that visitor can crash, hang or cut it
+  if (st.run && name !== 'probe' && owner && st.run.owner && owner !== st.run.owner)
+    return { ok: false, error: 'Not sent: another visitor is decoding sentence ' + (st.run.sent + 1) + ' right now. Watch it here, and press again once it ends.' };
   if (!st.live || !serial) return { ok: false, error: 'QNX is starting' };
   if (Date.now() - lastCmd < 800) return { ok: false, error: 'Not sent: one command per second, and another one just went.' };
   if (name.startsWith('runaway') && Date.now() - lastRunaway < 6000) return { ok: false, error: 'Not sent: a runaway is still spinning.' };
@@ -246,7 +249,10 @@ function relayIn(req, res) {
       broadcast(e.type, d2, true);
     }
   });
-  const end = () => { if (relay !== me) return; relay = null; for (const c of clients) send(c, 'hello', hello()); res.end(); };
+  // a dropped upload stream usually comes back within seconds: keep serving the KVM machine's last state for 20 s
+  // before this server falls back to its own emulated guest
+  const end = () => { if (relay !== me || me.gone) return; me.gone = Date.now(); try { res.end(); } catch {}
+    setTimeout(() => { if (relay !== me) return; relay = null; for (const c of clients) send(c, 'hello', hello()); }, 20000); };
   req.on('close', end); req.on('error', end);
 }
 setInterval(() => { if (relay && Date.now() - relay.at > 30000) { try { relay.req.destroy(); } catch {} } }, 5000);
@@ -264,7 +270,7 @@ function connectUp() {
   const u = new URL('/relay/up', UPSTREAM);
   const r = https.request(u, { method: 'POST', headers: { 'x-relay-token': RELAY_TOKEN, 'Content-Type': 'application/x-ndjson' } });
   r.on('error', () => {}); r.on('response', (res) => { res.resume(); });
-  r.on('close', () => { if (up === r) up = null; clearInterval(ping); setTimeout(connectUp, 5000); });
+  r.on('close', () => { if (up === r) up = null; clearInterval(ping); setTimeout(connectUp, 1000); });
   r.write(JSON.stringify({ type: 'sync', data: hello() }) + '\n'); up = r;
   const ping = setInterval(() => { if (up === r) r.write(JSON.stringify({ type: 'ping', data: Date.now() }) + '\n'); }, 10000);
 }

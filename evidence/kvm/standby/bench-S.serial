@@ -1,0 +1,82 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+overriding mask for controller 2, vector_base 0
+---> Loading security policy
+slog2_api: cannot connect to slogger2 server...errno=No such file or directory
+slm: [COMMAND] startup 'all'
+qh: slogger2 does not appear to be running.  Registration will be attempted when it is running.
+qh: Waiting for /dev/slog2
+slm: Component 'slog2': Mark active
+slm: Component 'pci-server': Mark active
+slm: Component 'pci-server-patchup': Mark active
+slm: Component 'devb': Mark active
+slm: Component 'root-fs': Mark active
+slm: Component 'random': Mark active
+slm: Component 'fsevmgr': Mark active
+slm: Component 'devc': Mark active
+slm: Component 'pipe': Mark active
+slm: Component 'devc-pty': Mark active
+slm: Component 'io-sock': Mark active
+slm: Component 'network-init': Mark active
+slm: Component 'console': Mark active
+slm: Component 'mqueue': Mark active
+slm: Component 'post_start': Mark active
+slm: Component 'quill-cortexd': Mark active
+slm: Component 'quill-quilld': Mark active
+slm: Component 'quill-net': Mark active
+slm: [START] Component 'slog2'
+slm: [WAITFOR] Component 'slog2'
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+Startup complete
+QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+To exit QEMU, type <ctrl>a x
+
+[?7h# Process count:21
+cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
+quilld: network loaded (10 sessions, 63 sentences), guard on, decoding at FIFO 50
+quillnet: open("/dev/cortex") = -1, errno 1 (Operation not permitted)
+hog c & hog m &
+[1] 278548
+[2] 278549
+# quillctl goto 0
+# quillctl crash
+quilld: test bench: the decoder will crash (SIGKILL) at the next bin
+quilld: standby took over, checkpoint at bin 944 restored, 1.6 ms after the crash
+QUILL recover n=1 mode=1 restart_us=1612 ontime_us=3559 late=0 trial=0
+# quillctl crash
+quilld: test bench: the decoder will crash (SIGKILL) at the next bin
+quilld: standby took over, checkpoint at bin 1266 restored, 3.4 ms after the crash
+QUILL recover n=2 mode=1 restart_us=3399 ontime_us=5341 late=0 trial=0
+# quillctl crash
+quilld: test bench: the decoder will crash (SIGKILL) at the next bin
+quilld: standby took over, checkpoint at bin 1462 restored, 7.4 ms after the crash
+QUILL recover n=3 mode=1 restart_us=7395 ontime_us=8323 late=0 trial=0
+# quillctl hang
+quilld: test bench: the decoder will hang at the next bin
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 1664 restored, 57.6 ms after the hang
+QUILL recover n=4 mode=2 restart_us=57629 ontime_us=60034 late=2 trial=0
+# quillctl hang
+quilld: test bench: the decoder will hang at the next bin
+quilld: watchdog: no decoding step for 50 ms, killing the decoder; a new one starts from the checkpoint
+quilld: standby took over, checkpoint at bin 1860 restored, 45.9 ms after the hang
+QUILL recover n=5 mode=2 restart_us=45874 ontime_us=47426 late=2 trial=0
+# QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=5 worst_us=54427 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
+kill %1 %2; pidin -p quilld; quillctl show; echo DO''NE
+     pid tid name                         prio STATE          Blocked                     
+  221196   1 system/bin/quilld             56f REPLY          1                           
+  385040   1 system/bin/quilld             10r RECEIVE        1                           
+  385040   2 system/bin/quilld             50f REPLY          106509                      
+  385040   3 system/bin/quilld             55f NANOSLEEP                                  
+  413711   1 system/bin/quilld             57f SEM            f80000432b8d1c14            
+{"seq":2480,"seq0":2417,"trial":0,"name":"t5.2019.05.08_2","writing":1,"text":"","truth":"you want me to sing?","steps":32,"late":0,"worst_us":6814,"mean_us":6274,"deadline_us":20000,"worst_lag_us":5941,"late_decode_only":0,"guard":1,"cut":0,"dead":0,"dead_events":0,"trial_late":0,"trial_steps":32,"trial_worst_us":6814,"hist":[0,0,0,0,0,0,0,0,0,0,0,8,19,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dead_ch":[],"policy":"FIFO","prio":50,"restarts":5,"restart_us":45874,"ontime_us":47426,"recover_late":2,"recovering":0,"fault_mode":2,"done":[{"trial":0,"text":"you want me to ssng?","truth":"you want me to sing?","steps":1117,"late":5,"worst_us":54427,"cut":0,"dead_events":15}]}
+DONE
+[2] + Terminated           hog m 
+[1] - Terminated           hog c 
+# 

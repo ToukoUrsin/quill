@@ -1,10 +1,14 @@
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500 800;font-display:swap;src:url(fonts/inter-700.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-weight:400;font-display:swap;src:url(fonts/literata-400.woff2) format("woff2")}
+@font-face{font-family:"Plex Mono";font-weight:400 600;font-display:swap;src:url(fonts/plex-mono-400.woff2) format("woff2")}
 :root{--bg:#f7f6f2;--paper:#fffefb;--ink:#16181d;--mute:#6b6f78;--line:#e3e1da;--blue:#2448d8;--red:#c4312b;--green:#1f7a4d;--amber:#b7791f;--r:14px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;max-width:1180px;margin:0 auto}
 .brand{font-weight:650;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;font-size:18px}
-.mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;font:600 15px/1 Georgia,serif}
+.mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;font:600 15px/1 Literata,Georgia,serif}
 .top nav a{margin-left:18px;color:var(--mute);font-size:14px}
 main{max-width:1180px;margin:0 auto;padding:0 24px 64px}
 .kicker{font-size:19px;line-height:1.45;max-width:760px;margin:6px 0 18px;color:#2b2e35}
@@ -12,8 +16,8 @@ main{max-width:1180px;margin:0 auto;padding:0 24px 64px}
 .paper{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px 14px;display:flex;flex-direction:column;min-height:360px}
 .paper-head{display:flex;justify-content:space-between;align-items:center}
 .badge{font-size:12px;font-weight:600;color:var(--blue);background:#eaf0ff;padding:4px 9px;border-radius:99px}
-.clock{font:500 13px ui-monospace,Menlo,monospace;color:var(--mute)}
-.written{flex:1;font:400 34px/48px "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:.005em;padding:14px 0 10px;word-wrap:break-word;min-height:150px;
+.clock{font:500 13px "Plex Mono",ui-monospace,Menlo,monospace;color:var(--mute)}
+.written{flex:1;font:400 34px/48px Literata,Georgia,serif;letter-spacing:.005em;padding:14px 0 10px;word-wrap:break-word;min-height:150px;
   background-image:linear-gradient(to bottom,transparent calc(100% - 1px),#e3e8f5 0);background-size:100% 48px;background-origin:content-box;background-clip:content-box}
 .written .new{animation:ink .5s ease-out}
 .written .bad{color:var(--red);text-decoration:underline wavy rgba(196,49,43,.45);text-underline-offset:6px}
@@ -22,7 +26,7 @@ main{max-width:1180px;margin:0 auto;padding:0 24px 64px}
 @keyframes blink{50%{opacity:0}}
 .prompt{border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
 .prompt span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
-.prompt p{margin:2px 0 0;color:var(--mute);font:17px/1.4 Georgia,serif}
+.prompt p{margin:2px 0 0;color:var(--mute);font:17px/1.4 Literata,Georgia,serif}
 .paper-foot{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mute)}
 .paper-foot #replay{margin-left:auto}
 button{font:inherit;font-size:14px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:8px 14px;cursor:pointer}
@@ -34,7 +38,7 @@ button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:default}
 #deadNote{color:var(--red)}
 .deadline{border-top:1px solid var(--line);padding-top:10px}
 .dl-row{display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--mute);margin:2px 0}
-.dl-row b{font:600 22px/1.2 ui-sans-serif,-apple-system,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.dl-row b{font:600 22px/1.2 Inter,ui-sans-serif,-apple-system,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .dl-row b.late{color:var(--red)}.dl-row i{font-style:normal;font-size:12px;margin-left:auto}
 #lat{width:100%;height:64px;display:block;margin-top:6px}
 .runs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
@@ -53,15 +57,15 @@ h3{font-size:14px;margin:0 0 8px;color:var(--mute);font-weight:600}
 .h3-gap{margin-top:18px}
 .note{font-size:13px;min-height:1.2em;margin:6px 0 2px;color:var(--ink)}.note.bad{color:var(--red)}
 .card.wide{grid-column:1/-1}
-.live-text{font:26px/1.35 "Iowan Old Style",Georgia,serif;min-height:70px;margin:4px 0}
-.live-dl{font:13px ui-monospace,Menlo,monospace;color:var(--mute);margin:0 0 6px;font-variant-numeric:tabular-nums}
+.live-text{font:26px/1.35 Literata,Georgia,serif;min-height:70px;margin:4px 0}
+.live-dl{font:13px "Plex Mono",ui-monospace,Menlo,monospace;color:var(--mute);margin:0 0 6px;font-variant-numeric:tabular-nums}
 .muted{color:var(--mute)}.small{font-size:13px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.procs{width:100%;border-collapse:collapse;font:13px ui-monospace,Menlo,monospace}
+.procs{width:100%;border-collapse:collapse;font:13px "Plex Mono",ui-monospace,Menlo,monospace}
 .procs td{padding:3px 4px;border-bottom:1px solid #f0eee8;overflow-wrap:anywhere}
 .procs tr.ours td{color:var(--ink);font-weight:600}.procs tr:not(.ours) td{color:#9a9ca3}
-.deny{overflow-wrap:anywhere;font:13px ui-monospace,Menlo,monospace;background:#fff3f2;color:var(--red);padding:8px 10px;border-radius:8px;margin:10px 0}
-.console{font:12px/1.5 ui-monospace,Menlo,monospace;background:#16181d;color:#d7dae0;border-radius:10px;padding:12px;height:190px;overflow:auto;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.deny{overflow-wrap:anywhere;font:13px "Plex Mono",ui-monospace,Menlo,monospace;background:#fff3f2;color:var(--red);padding:8px 10px;border-radius:8px;margin:10px 0}
+.console{font:12px/1.5 "Plex Mono",ui-monospace,Menlo,monospace;background:#16181d;color:#d7dae0;border-radius:10px;padding:12px;height:190px;overflow:auto;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .console:empty::before{content:"QNX's serial console. Its output appears here as soon as QNX is up.";color:#8a8f98}
 .flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .flow li{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px}

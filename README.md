@@ -1,6 +1,6 @@
 # Quill
 
-**Brain-to-text decoding on QNX 8.0.** Quill turns the recorded brain signals of a paralysed man into text, one decoding step every 20 ms, on QNX 8.0. On a fenced core it made all 155,171 of its 20 ms deadlines with the CPU flooded, and again with a runaway thread above it. If the decoder process crashes or hangs, a new one picks up where it left off, in milliseconds. If electrodes fail in the middle of a sentence, it keeps writing. The network side of the system has no right to touch the raw neural data, and the kernel enforces that.
+**Brain-to-text decoding on QNX 8.0.** Quill turns the recorded brain signals of a paralysed man into text, one decoding step every 20 ms, on QNX 8.0. On a fenced core it made all 155,171 of its 20 ms deadlines with the CPU flooded, and again when we killed it halfway through every sentence: a warm standby decoder takes over from the last checkpoint in milliseconds. A runaway thread above it can't starve it. If electrodes fail in the middle of a sentence, it keeps writing. The network side of the system has no right to touch the raw neural data, and the kernel enforces that.
 
 - Live: **https://hk-quill.fly.dev** (QNX 8.0 running under KVM on a core of its own on the bench laptop, relayed by the web server, with recorded real-time runs next to it)
 - Tutorial: [docs/CODELAB.md](docs/CODELAB.md), a blocking resource manager fed by a timer pulse, plus a security policy that locks one process out of it
@@ -32,9 +32,9 @@ Three processes, started by SLM in order. Each runs under its own security polic
 
 **Crash and hang recovery.** A process can die: a bug, a bad pointer, a stuck loop. On QNX that kills one process, not the system, so Quill makes the decoder a process that can be replaced:
 
-- quilld's first process is a **supervisor** at SCHED_FIFO 56. It loads the network once into shared memory (`/quill-net`), then `fork()`s the decoder and waits for it. When the decoder dies, it forks a new one at once. The policy grants `quill_t` the `fork` right for exactly this.
+- quilld's first process is a **supervisor** at SCHED_FIFO 56. It loads the network once into shared memory (`/quill-net`), then `fork()`s two decoders: the active one and a **warm standby**. The standby maps the network, locks its memory and blocks on a semaphore in the checkpoint at SCHED_FIFO 57. When the active decoder dies, the supervisor posts the semaphore and the standby takes over at once; then the supervisor forks a new standby, at SCHED_RR 20 so the fork never competes with the decoder. The policy grants `quill_t` the `fork` right for exactly this.
 - After every step the decoder copies its whole state (both GRU layers, the smoothing filters, the guard's counters, the text so far) into one of two slots of a **checkpoint** in shared memory (`/quill-ckpt`) and publishes it with a generation counter, so a crash mid-write never leaves a torn copy.
-- A new decoder maps the network, restores the newest checkpoint and asks cortexd, with `devctl(DCMD_CORTEX_SEEK)`, to replay every bin after it from its 512-bin ring. It decodes them back to back until it is on time again.
+- The standby that takes over restores the newest checkpoint and asks cortexd, with `devctl(DCMD_CORTEX_SEEK)`, to replay every bin after it from its 512-bin ring. It decodes them back to back until it is on time again.
 - A **watchdog thread** at SCHED_FIFO 55 inside each decoder process kills the process if it makes no step for 50 ms (`-W`), so a hang becomes a crash and takes the same path.
 
 **A runaway above the decoder.** On a device some threads must sit above the decoder, a radio driver for one. If such a thread runs away under SCHED_FIFO, nothing below it runs again. QNX's SCHED_SPORADIC gives it a budget instead: at its high priority for at most a set time per period, then at a low one until the budget refills. `hog r PRIO MS [BUDGET PERIOD]` starts such a thread for tests, under FIFO or under SCHED_SPORADIC (priority 5 when the budget is spent).
@@ -45,24 +45,25 @@ Three processes, started by SLM in order. Each runs under its own security polic
 
 All numbers measure our own software. They are in [web/numbers.json](web/numbers.json), with the raw logs in [evidence/](evidence/).
 
-The main run: QNX 8.0 guests under KVM on a Dell XPS 15 7590 laptop (Intel Core i7-9750H, 6 cores), one vCPU each. Each guest's vCPU thread is pinned to its own core at SCHED_FIFO 20 on the host, and the guests run in a systemd slice that owns cores 1–4 and their hyperthread siblings; every other process on the laptop is held on the remaining two cores for the run (`tools/kvm/run-v6.sh`; core 5 and its sibling stay with the live demo, the rest of the laptop runs on cores 0 and 6). A, F, G and C ran at once, then D, E, B and H. Each replays all 63 held-out test sentences, 155,171 decoding steps. A step is late when it ends more than 20 ms after the tick of its bin.
+The main run: QNX 8.0 guests under KVM on a Dell XPS 15 7590 laptop (Intel Core i7-9750H, 6 cores), one vCPU each. Each guest's vCPU thread is pinned to its own core at SCHED_FIFO 20 on the host, and the guests run in a systemd slice that owns cores 1–4 and their hyperthread siblings; every other process on the laptop is held on the remaining two cores for the run (`tools/kvm/run-v7.sh`; core 5 and its sibling stay with the live demo, the rest of the laptop runs on cores 0 and 6). A, F, G and C ran at once, then D, E, B and H. Each replays all 63 held-out test sentences, 155,171 decoding steps. A step is late when it ends more than 20 ms after the tick of its bin.
 
 | Run | Setup | Late steps | Slowest step | Character errors |
 |---|---|---|---|---|
-| A | quilld at SCHED_FIFO 50; spin loop + 32 MB memcpy streamer at priority 10 on the same core | **0 of 155,171** | 13.8 ms | 3.4% |
-| H | as A, plus a runaway thread at priority 58 (above the decoder, its watchdog and its supervisor) under SCHED_SPORADIC, 1 ms of every 20 ms | **0 of 155,171** | 16.5 ms | 3.4% |
-| F | as A, and halfway through every sentence the decoder process is killed (SIGKILL) | 2 of 155,171, both while recovering | 22.3 ms | 3.4% |
-| G | as A, and halfway through every sentence the decoder hangs | 178, all while recovering (at most 3 per hang) | 70.8 ms | 3.4% |
-| C | no load | 0 | 14.4 ms | 3.4% |
-| D | load as A; the 12 busiest electrodes go silent halfway through each sentence; guard on | **0** | 12.5 ms | 6.5% |
-| E | as D, guard off | 0 | 13.8 ms | 8.4% |
-| B | quilld demoted to SCHED_RR 10, the load's own priority | 118,554 of 118,878 (54 sentences before the window closed) | 5.1 s | 22.6% (54 sentences) |
+| A | quilld at SCHED_FIFO 50; spin loop + 32 MB memcpy streamer at priority 10 on the same core | **0 of 155,171** | 12.8 ms | 3.4% |
+| F | as A, and halfway through every sentence the decoder process is killed (SIGKILL) | **0 of 155,171** | 17.8 ms | 3.4% |
+| G | as A, and halfway through every sentence the decoder hangs | 167, all while recovering (at most 3 per hang) | 71.0 ms | 3.4% |
+| H | as A, plus a runaway thread at priority 58 (above the decoder, its watchdog and its supervisor) under SCHED_SPORADIC, 1 ms of every 20 ms | 5 of 155,171 (0 in the rerun below) | 21.2 ms | 3.4% |
+| C | no load | 0 | 15.5 ms | 3.4% |
+| D | load as A; the 12 busiest electrodes go silent halfway through each sentence; guard on | 2 (0 in the rerun below) | 23.0 ms | 6.5% |
+| E | as D, guard off | 0 | 17.7 ms | 8.4% |
+| B | quilld demoted to SCHED_RR 10, the load's own priority | 121,105 of 121,339 (52 sentences before the window closed) | 5.1 s | 30.6% (52 sentences) |
 
-- **Crashes (F).** 63 kills, 63 recoveries. A new decoder was running a median 7.9 ms after the kill (4.8–19.6 ms) and back on time after a median 12.3 ms (6.8–23.7 ms). A step ends a mean 2.5 ms after its tick, so the replayed steps mostly fit inside their own deadlines: 61 recoveries had no late step, 2 had one each (slowest 22.3 ms).
-- **Hangs (G).** The watchdog killed all 63 hung decoders. A hang costs more, because the watchdog waits 50 ms before it acts: a new decoder was running a median 63.2 ms after the last good step, and up to 3 steps per hang ended late before it caught up.
-- **A runaway above the decoder (H, `evidence/kvm/runaway`).** With the runaway under SCHED_SPORADIC (1 ms of every 20 ms at priority 58), no step of the 155,171 was late. The same thread under plain SCHED_FIFO 58 for one second made 55 steps of one sentence late, the slowest by 1.0 s, and the decoder caught up after it. A budget of 2 ms of every 20 ms still left 5 steps late (slowest 22.9 ms): the budget has to leave room for the decoder's own step.
+- **Crashes (F).** 63 kills, 63 recoveries, not one late step. The warm standby was running a median 6.1 ms after the kill (3.5–16.0 ms) and back on time after a median 11.3 ms (5.9–17.1 ms). A step ends a mean 2.5 ms after its tick, so the replayed steps fit inside their own deadlines. On the previous image, where the supervisor forked a fresh decoder after each crash, the same bench took a median 7.9 ms to a running decoder and had 2 late steps (`evidence/kvm/main-v6`).
+- **Hangs (G).** The watchdog killed all 63 hung decoders. A hang costs more, because the watchdog waits 50 ms before it acts: the standby was running a median 61.4 ms after the last good step, and up to 3 steps per hang ended late before it caught up.
+- **A runaway above the decoder (H, `evidence/kvm/runaway`).** With the runaway under SCHED_SPORADIC (1 ms of every 20 ms at priority 58), 5 of the 155,171 steps were late in the main run, the slowest by 1.2 ms, and none in the rerun and on the previous image. The same thread under plain SCHED_FIFO 58 for one second made 55 steps of one sentence late, the slowest by 1.0 s, and the decoder caught up after it. A budget of 2 ms of every 20 ms still left 5 steps late (slowest 22.9 ms): the budget has to leave room for the decoder's own step.
+- **Run to run (`evidence/kvm/ab`).** The main run's second batch (D, E, B and H) ran slower than its first: E's slowest step was 17.7 ms, against 13.8 ms on the previous image. To see whether the warm standby costs time, D and H ran again afterwards with the previous image and this one side by side: no late step in any of the four, slowest 13.8 and 15.4 ms on the previous image, 14.1 and 14.7 ms on this one.
 - **Same text.** In every run except B, the final text on QNX equals the same C decoder run offline on Linux, letter for letter, for all 441 sentences. A crash, a hang or a runaway changes no letter.
-- **Earlier builds** (`evidence/kvm/main-v5`, `main-v3`): benches A–G a few hours earlier on the two previous images. 0 late steps in A, C, D, E and F in both.
+- **Earlier builds** (`evidence/kvm/main-v6`, `main-v5`, `main-v3`): the benches a few hours earlier on the three previous images. 0 late steps in A, C, D and E in all three.
 - **Without the fence** (`evidence/kvm/unfenced`): the same image and layout, before the laptop's desktop and browser were held off the bench cores. Their processes ran beside the guests, and A had 5 late steps (slowest 21.1 ms) and F 1. The fence is part of the setup, as it would be on a device.
 - **Earlier binaries**, before the checkpoint and the supervisor, are in `evidence/kvm/pinned`, `pair`, `solo` and `shared`.
 - **The guard, offline, all 63 sentences** (`evidence/offline`): intact 3.2% → 3.4% with the guard on; 12 electrodes lost 8.4% → 6.5%; 24 lost 36.8% → 24.9%.
@@ -82,7 +83,7 @@ You need QNX SDP 8.0 (QNX Everywhere, non-commercial licence). The target is x86
 2. **Image.** `source ~/qnx800/qnxsdp-env.sh; QNX_SDP=~/qnx800 QUILL_DATA=tools/export/out image/build.sh`. This builds the five QNX programs with `make qnx`, stages the data and runs `mkqnximage` with `image/quill.policy`.
 3. **Boot.** `image/run-qemu.sh` uses KVM when it is available. `quillctl show` prints the decoder's state, and `quillctl cut 12 top`, `restore`, `guard on|off` and `prio fifo|rr N` drive it.
 4. **Web.** `node server/server.js`, then open http://localhost:8080. The server starts QEMU itself.
-5. **Benches.** `tools/kvm/run-v6.sh` runs the eight benches in two batches (KVM, one vCPU each, pinned, inside the fenced slice; the scripts are `tools/kvm/bench-*.txt`); `tools/kvm/run-set.sh` runs any set side by side. Then `tools/web/make_runs.py` turns the logs into the page's replay data and `evidence/kvm/main/summary.json`, and `tools/web/collect_numbers.py` writes `web/numbers.json`.
+5. **Benches.** `tools/kvm/run-v7.sh` runs the eight benches in two batches (KVM, one vCPU each, pinned, inside the fenced slice; the scripts are `tools/kvm/bench-*.txt`); `tools/kvm/run-set.sh` runs any set side by side. Then `tools/web/make_runs.py` turns the logs into the page's replay data and `evidence/kvm/main/summary.json`, and `tools/web/collect_numbers.py` writes `web/numbers.json`.
 6. **Offline accuracy.** `eval/run_eval.sh tools/export/out evidence/offline/results.tsv`, then `python3 eval/score.py tools/export/out/manifest.json evidence/offline/results.tsv`.
 
 The policy was generated, not written by hand: an `--secpol=open` image ran every component and `secpolgenerate` recorded what each process did (`tools/kvm/gen-policy.txt`, `evidence/kvm/gen.serial`). Then three edits were made by hand, each marked in `image/quill.policy`: `net_t` lost `channel_connect` to `cortex_t`; the console gained `settypeid:net_t` so the denial can be shown; and `quill_t` gained `fork` for the supervisor.
