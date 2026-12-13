@@ -176,6 +176,7 @@ function setRun(r) {
   const R = IDX.runs[r];
   $('runNote').textContent = R.note;
   $('runBadge').textContent = R.badge;
+  if ((r === 'D' || r === 'E') && cur === 0) cur = 7;   // sentence 8: where losing 12 electrodes changes the most
   show(cur);
 }
 
@@ -210,7 +211,18 @@ function live() {
   const setLive = (v) => { pill.textContent = v ? 'live' : 'starting…'; pill.className = 'pill' + (v ? ' on' : ''); runUI(); };
   const con = $('console');
   const echoes = [];   // a command this page typed is shown once as "# cmd"; QNX's own echo of it is not repeated
-  const addLine = (l) => { const k = echoes.indexOf(l.trim()); if (k >= 0) { echoes.splice(k, 1); return; } con.textContent += l + '\n'; const lines = con.textContent.split('\n'); if (lines.length > 120) con.textContent = lines.slice(-120).join('\n'); con.scrollTop = con.scrollHeight; };
+  // the guard also rebuilds electrodes that were only quiet for a while (tens of times a sentence): with nothing cut, those lines fold into one counter
+  let quiet = 0;
+  const addLine = (l) => {
+    const k = echoes.indexOf(l.trim()); if (k >= 0) { echoes.splice(k, 1); return; }
+    let lines = con.textContent.split('\n'); if (lines[lines.length - 1] === '') lines.pop();
+    if (/^quilld: rebuild: [12] dead electrodes?, /.test(l) && !(lastSnap && lastSnap.cut)) {
+      quiet++; const s = '… quilld: ' + quiet + (quiet === 1 ? ' rebuild' : ' rebuilds') + ' of 1 or 2 electrodes that were only quiet for a while (folded into this line)';
+      if (lines.length && lines[lines.length - 1].startsWith('… quilld: ')) lines[lines.length - 1] = s; else lines.push(s);
+    } else { quiet = 0; lines.push(l); }
+    if (lines.length > 120) lines = lines.slice(-120);
+    con.textContent = lines.join('\n') + '\n'; con.scrollTop = con.scrollHeight;
+  };
   es.addEventListener('hello', (m) => { const h = JSON.parse(m.data); hostText(h.host); skew = Date.now() - h.now; LIVE = h.live; setLive(h.live); con.textContent = ''; for (const e of h.console || []) addLine(e.line); if (h.pidin) procs(h.pidin, h.pidinAt); if (h.snap) snap(h.snap); if (h.state) state(h.state); });
   es.addEventListener('live', (m) => { LIVE = JSON.parse(m.data).live; setLive(LIVE); });
   es.addEventListener('console', (m) => addLine(JSON.parse(m.data).line));
@@ -233,7 +245,7 @@ function runUI() {
   $('bRun').disabled = !LIVE || !!LS.run;
   $('bRun').textContent = LS.run ? 'Decoding sentence ' + (LS.run.sent + 1) + '…' : 'Decode a sentence live';
   const theirs = !!(LS.run && LS.run.owner && LS.run.owner !== ME);
-  for (const id of ['bCrash', 'bHang', 'bRunFifo', 'bRunSS']) $(id).disabled = !LIVE || theirs;
+  for (const id of ['bCrash', 'bHang', 'bRunFifo', 'bRunSS']) { $(id).disabled = !LIVE || theirs; $(id).title = theirs ? 'Another visitor started this sentence; you can break your own when it ends.' : ''; }
   for (const id of ['bDemoOff', 'bDemoMean', 'bDemoOn']) $(id).disabled = !LIVE || !!LS.run;
   $('runState').textContent = !LIVE ? 'QNX is booting.' : LS.run ? 'QNX is decoding sentence ' + (LS.run.sent + 1) + ' of 63' + (LS.run.demo ? ', with 12 electrodes cut halfway and ' + ({ on: 'the guard rebuilding them from the live ones', mean: 'the guard feeding them their calibration mean', off: 'the guard off' }[LS.run.demo] || 'the guard ' + LS.run.demo) : '') + (theirs ? '. Another visitor started it: you are watching their run, and only they can break it. Yours can start when it ends.' : '. You started it: the buttons below act on it. Anyone else on the page watches the same run.')
     : 'QNX is paused. Any button starts a sentence.';
@@ -317,7 +329,7 @@ function procs(rows, at) {
 let ackT = null;
 function ack(t, bad) { const n = $('cmdAck'); n.textContent = t; n.className = 'note' + (bad ? ' bad' : ''); clearTimeout(ackT); ackT = setTimeout(() => { n.textContent = ''; }, 6000); }
 async function cmd(c) {
-  try { const r = await fetch('/api/cmd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cmd: c, id: ME }) }); const j = await r.json(); if (!j.ok) ack(j.error, true); else if (j.cmd) ack('Sent to QNX: ' + j.cmd); else if (j.joined) ack('Another visitor\'s sentence is running; you are watching it.'); }
+  try { const r = await fetch('/api/cmd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cmd: c, id: ME }) }); const j = await r.json(); if (!j.ok) ack(j.error, true); else if (j.cmd) ack('Sent to QNX: ' + j.cmd); else if (j.mine) ack('Your sentence is still running.'); else if (j.joined) ack('Another visitor\'s sentence is running; you are watching it.'); }
   catch { ack('The server is not reachable.', true); }
 }
 

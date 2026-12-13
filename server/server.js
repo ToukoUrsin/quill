@@ -163,7 +163,7 @@ const RUN_MAX = 120000;
 let lastCmd = 0, lastRunaway = 0, dirty = false; // dirty: electrodes or the guard were changed, so the next run needs a reset
 function startRun(owner, demo) {
   if (!st.live || !serial) return { ok: false, error: 'QNX is starting' };
-  if (st.run) return { ok: true, sent: st.run.sent, joined: true };
+  if (st.run) return st.run.owner === owner ? { ok: true, sent: st.run.sent, mine: true } : { ok: true, sent: st.run.sent, joined: true };
   let sent, pre = '';
   if (demo) { dirty = true; sent = DEMO_SENT; pre = 'quillctl guard ' + demo + '; quillctl autocut 12 top 1 500'; }
   else { sent = SHORT[st.nextSent]; st.nextSent = (st.nextSent + 1) % SHORT.length; }
@@ -226,6 +226,7 @@ let up = null;             // on the KVM machine: the open upload stream
 const relayQ = [], relayWait = [], relayPending = new Map();
 function hello() {
   if (relay) return { ...relay.m, now: Date.now() };
+  if (!qemu) return { live: false, since: 0, console: [], cmds: [], state: { running: false, run: null, now: Date.now() }, now: Date.now(), host: 'connecting' };
   return { live: st.live, since: st.liveSince, bootAt: st.bootAt, console: st.console, pidin: st.pidin, pidinAt: st.pidinAt, cmds: st.cmds, snap: st.snap, state: state(), now: Date.now(), host: HOST_KIND };
 }
 function relayOk(req) { return RELAY_TOKEN && req.headers['x-relay-token'] === RELAY_TOKEN; }
@@ -254,7 +255,7 @@ function relayIn(req, res) {
   // a dropped upload stream usually comes back within seconds: keep serving the KVM machine's last state for 20 s
   // before this server falls back to its own emulated guest
   const end = () => { if (relay !== me || me.gone) return; me.gone = Date.now(); try { res.end(); } catch {}
-    setTimeout(() => { if (relay !== me) return; relay = null; for (const c of clients) send(c, 'hello', hello()); }, 20000); };
+    setTimeout(() => { if (relay !== me) return; relay = null; if (!qemu && process.env.NO_QEMU !== '1') startQemu(); for (const c of clients) send(c, 'hello', hello()); }, 20000); };
   req.on('close', end); req.on('error', end);
 }
 setInterval(() => { if (relay && Date.now() - relay.at > 30000) { try { relay.req.destroy(); } catch {} } }, 5000);
@@ -343,4 +344,5 @@ const server = http.createServer((req, res) => {
   });
 });
 server.listen(PORT, process.env.BIND || undefined, () => console.log('quill web on', PORT));
-if (process.env.NO_QEMU !== '1') startQemu();
+// a server that takes a relay waits 25 s for the KVM machine before it boots its own emulated guest, so a cold start does not show the fallback first
+if (process.env.NO_QEMU !== '1') { if (RELAY_TOKEN && !UPSTREAM) setTimeout(() => { if (!relay && !qemu) startQemu(); }, 25000); else startQemu(); }
