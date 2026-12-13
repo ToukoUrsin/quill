@@ -38,146 +38,1019 @@ QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
 
 To exit QEMU, type <ctrl>a x
 
-[?7h# Process count:19
-cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
+[?7hProcess count:16
+# cortexd: /dev/cortex up, 63 sentences, 3029.1 s of recorded activity, one bin every 10000 us
 quillsay: language model loaded (65000 words, 721705 word pairs), at RR 10
-quilld: network loaded (10 sessions, 63 sentences), guard on, decoding at FIFO 50
+quilld: network loaded (10 sessions, 63 sentences), guard on (rebuild), decoding at FIFO 50
 quillnet: open("/dev/cortex") = -1, errno 1 (Operation not permitted)
 echo idle
 idle
-# quillctl goto 0; echo BENCH''START
+# quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quillctl goto 0; echo BENCH''START
 BENCHSTART
-# QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=6597 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
-QUILLSAY trial=0 letters=20 mean_us=1236 worst_us=5652 text=you>want>me>to>sing?
-QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=9194 guard=1 cut=0 dead_events=15 text=you>want>me>to>ssng?
-QUILLSAY trial=0 letters=20 mean_us=1312 worst_us=5652 text=you>want>me>to>sing?
-QUILL trial=1 name=t5.2019.05.08_5 steps=3636 late=0 worst_us=10850 guard=1 cut=0 dead_events=87 text=have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
-QUILLSAY trial=1 letters=64 mean_us=1602 worst_us=9306 text=have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
-QUILL trial=2 name=t5.2019.05.08_21 steps=3521 late=0 worst_us=7291 guard=1 cut=0 dead_events=28 text=the>>eep>was>thirsty>so>i>ssopped>for>gas>on>the>edge>of>toon~
-QUILLSAY trial=2 letters=62 mean_us=1731 worst_us=14722 text=the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~
-QUILL trial=3 name=t5.2019.05.08_33 steps=5049 late=0 worst_us=9420 guard=1 cut=0 dead_events=77 text=because>less>than>a>quarter>mle>frerom>where>i'm>standng>right>now>is>where>allaas>body>waas>dumped~
-QUILLSAY trial=3 letters=100 mean_us=2178 worst_us=19207 text=because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>where>all>a's>body>was>dumped~
-QUILL trial=4 name=t5.2019.05.08_34 steps=3824 late=0 worst_us=8032 guard=1 cut=0 dead_events=53 text=there>are>moments>when>gentle>>background>singinig>brings>the>song>closeto>gospel~
-QUILLSAY trial=4 letters=82 mean_us=2778 worst_us=32354 text=there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~
-QUILL trial=5 name=t5.2019.05.08_39 steps=3948 late=0 worst_us=5762 guard=1 cut=0 dead_events=109 text=so>you>coud>literally>see>here's>what>eevery>single>person>in>the>comphny>gets>paid~
-QUILLSAY trial=5 letters=84 mean_us=2814 worst_us=32354 text=so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~
-QUILL trial=6 name=t5.2019.05.08_54 steps=3431 late=0 worst_us=7618 guard=1 cut=0 dead_events=96 text=i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
-QUILLSAY trial=6 letters=75 mean_us=2683 worst_us=32354 text=i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
-QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=0 worst_us=6098 guard=1 cut=0 dead_events=18 text=what>rent>do>you>pay>for>your>housing?
-QUILLSAY trial=7 letters=38 mean_us=2665 worst_us=32354 text=what>rent>do>you>pay>for>your>housing?
-QUILL trial=8 name=t5.2019.05.08_91 steps=4281 late=0 worst_us=7676 guard=1 cut=0 dead_events=48 text=phainlyy>there>is>a>clear>andpresent>heed>to>secure>nformation>in>the>pullic>and>ppivate>sectors~
-QUILLSAY trial=8 letters=97 mean_us=3017 worst_us=32354 text=plainly,>there>is>a>clear>and>present>need>to>secure>formation>in>the>public>and>private>sectors~
-QUILL trial=9 name=t5.2019.05.08_98 steps=3008 late=0 worst_us=7140 guard=1 cut=0 dead_events=52 text=i>ihouaht>i>could>ffi>it>but>got>trapped>by>my>ego>and>refusal>to>fail~
-QUILLSAY trial=9 letters=71 mean_us=2945 worst_us=32354 text=i>thought>i>could>far>it>but>got>trapped>by>my>ego>and>refusal>to>fail~
-QUILL trial=10 name=t5.2019.11.25_5 steps=3188 late=0 worst_us=5916 guard=1 cut=0 dead_events=26 text=then>it>wobbled>under>her>weiight>and>tilted>forwards~
-QUILLSAY trial=10 letters=54 mean_us=3000 worst_us=32354 text=then>it>wobble>under>her>weight>and>tilted>forwards~
-QUILL trial=11 name=t5.2019.11.25_21 steps=2172 late=0 worst_us=6208 guard=1 cut=0 dead_events=15 text=nd>hyhyrother's>in>hong>kong>all>that>week~
-QUILLSAY trial=11 letters=43 mean_us=3147 worst_us=39702 text=nd>hyhyrother's>in>hong>kong>all>that>week~
-QUILL trial=12 name=t5.2019.11.25_31 steps=4241 late=0 worst_us=6640 guard=1 cut=0 dead_events=46 text=then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hacled>ourselves>into>the>little>attic~
-QUILLSAY trial=12 letters=98 mean_us=3095 worst_us=39702 text=then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~
-QUILL trial=13 name=t5.2019.11.25_33 steps=2161 late=0 worst_us=7775 guard=1 cut=0 dead_events=23 text=he>didn't>like>being>tied>up>to>the>womenn
-QUILLSAY trial=13 letters=42 mean_us=3046 worst_us=39702 text=he>didn't>like>being>tied>up>to>the>women~
-QUILL trial=14 name=t5.2019.11.25_34 steps=930 late=0 worst_us=8338 guard=1 cut=0 dead_events=6 text=xou>can>rent>money~
-QUILLSAY trial=14 letters=19 mean_us=3022 worst_us=39702 text=you>can>rent>money~
-QUILL trial=15 name=t5.2019.11.25_39 steps=3235 late=0 worst_us=9431 guard=1 cut=0 dead_events=26 text=the>only>peace>that>you'll>ffnd>here>lies>in>a>kind>of>pagan>solltude~
-QUILLSAY trial=15 letters=70 mean_us=2991 worst_us=39702 text=the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~
-QUILL trial=16 name=t5.2019.11.25_61 steps=4496 late=0 worst_us=7564 guard=1 cut=0 dead_events=90 text=his>pot>was>in>hhs>hand>stilll>iffroeceded>lm>like>the>torch>of>jjstice~
-QUILLSAY trial=16 letters=72 mean_us=3110 worst_us=39702 text=his>pot>was>in>his>hand>still,>if>receded>lm>like>the>torch>of>justice~
-QUILL trial=17 name=t5.2019.12.09_5 steps=1831 late=0 worst_us=7459 guard=1 cut=0 dead_events=17 text=mai,be>get>your>horses>to>swim>across~
-QUILLSAY trial=17 letters=38 mean_us=3094 worst_us=39702 text=mai,be>get>your>horses>to>swim>across~
-QUILL trial=18 name=t5.2019.12.09_21 steps=1778 late=0 worst_us=6865 guard=1 cut=0 dead_events=7 text=i>thought>they>were>staying>the>nightw
-QUILLSAY trial=18 letters=38 mean_us=3094 worst_us=39702 text=i>thought>they>were>staying>the>night~
-QUILL trial=19 name=t5.2019.12.09_31 steps=2188 late=0 worst_us=7224 guard=1 cut=0 dead_events=23 text=tt>seemed>a>poor>thing>to>have>descended>to~
-QUILLSAY trial=19 letters=44 mean_us=3104 worst_us=39702 text=it>seemed>a>poor>thing>to>have>descended>to~
-QUILL trial=20 name=t5.2019.12.09_33 steps=2865 late=0 worst_us=8105 guard=1 cut=0 dead_events=29 text=lhis>sudden>tolk>of>alipis>made>the>whoole>thing>sound>serious~
-QUILLSAY trial=20 letters=63 mean_us=3117 worst_us=39702 text=this>sudden>talk>of>alibi>made>the>whole>thing>sound>serious~
-QUILL trial=21 name=t5.2019.12.09_34 steps=4266 late=0 worst_us=7744 guard=1 cut=0 dead_events=48 text=is>the>policy>stiill>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?
-QUILLSAY trial=21 letters=95 mean_us=3048 worst_us=39702 text=is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?
-QUILL trial=22 name=t5.2019.12.09_39 steps=2532 late=0 worst_us=7654 guard=1 cut=0 dead_events=47 text=i>accept>that>it>preeludes>class>a>development~
-QUILLSAY trial=22 letters=47 mean_us=3194 worst_us=46534 text=i>accept>that>it>precludes>class>a>development~
-QUILL trial=23 name=t5.2019.12.09_68 steps=2472 late=0 worst_us=6532 guard=1 cut=0 dead_events=298 text=at>that>moment>she>heard>rapid>footsteps~
-QUILLSAY trial=23 letters=41 mean_us=3230 worst_us=46534 text=at>that>moment>she>heard>rapid>footsteps~
-QUILL trial=24 name=t5.2019.12.11_5 steps=1548 late=0 worst_us=8014 guard=1 cut=0 dead_events=14 text=pot>i>have>to>hear>the>whole>tale~
-QUILLSAY trial=24 letters=34 mean_us=3192 worst_us=46534 text=but>i>have>to>hear>the>whole>tale~
-QUILL trial=25 name=t5.2019.12.11_21 steps=2475 late=0 worst_us=6530 guard=1 cut=0 dead_events=14 text=this>fuzzy,>probabiiistic>approach>is>a>sensible>one~
-QUILLSAY trial=25 letters=53 mean_us=3370 worst_us=53458 text=this>fuzzy,>probabilistic>approach>is>a>sensible>one~
-QUILL trial=26 name=t5.2019.12.11_31 steps=1631 late=0 worst_us=6786 guard=1 cut=0 dead_events=33 text=he>needed>to>develop>his>mind~
-QUILLSAY trial=26 letters=30 mean_us=3362 worst_us=53458 text=he>needed>to>develop>his>mind~
-QUILL trial=27 name=t5.2019.12.11_33 steps=2394 late=0 worst_us=7534 guard=1 cut=0 dead_events=38 text=people>here>are>also>adopting>a>healthier>diet~
-QUILLSAY trial=27 letters=47 mean_us=3401 worst_us=53458 text=people>here>are>also>adopting>a>healthier>diet~
-QUILL trial=28 name=t5.2019.12.11_34 steps=1785 late=0 worst_us=7537 guard=1 cut=0 dead_events=37 text=the>royal>navy>had>left>its>mark~
-QUILLSAY trial=28 letters=33 mean_us=3368 worst_us=53458 text=the>royal>navy>had>left>its>mark~
-QUILL trial=29 name=t5.2019.12.11_39 steps=1886 late=0 worst_us=7317 guard=1 cut=0 dead_events=41 text=a>long>shower>releyed>her>stiil>further~
-QUILLSAY trial=29 letters=40 mean_us=3555 worst_us=65413 text=a>long>shower>relayed>her>still>further~
-QUILL trial=30 name=t5.2019.12.11_61 steps=2350 late=0 worst_us=7052 guard=1 cut=0 dead_events=263 text=thhown>in>nuts>and>carrots>and>blend~
-QUILLSAY trial=30 letters=37 mean_us=3544 worst_us=65413 text=thrown>in>nuts>and>carrots>and>blend~
-QUILL trial=31 name=t5.2019.12.18_5 steps=2263 late=0 worst_us=7266 guard=1 cut=0 dead_events=22 text=he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
-QUILLSAY trial=31 letters=55 mean_us=3496 worst_us=65413 text=he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
-QUILL trial=32 name=t5.2019.12.18_21 steps=2801 late=0 worst_us=7457 guard=1 cut=0 dead_events=39 text=the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
-QUILLSAY trial=32 letters=76 mean_us=3484 worst_us=65413 text=the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
-QUILL trial=33 name=t5.2019.12.18_31 steps=3936 late=0 worst_us=7701 guard=1 cut=0 dead_events=102 text=why>ar>you>prepard>to>play>such>adeaperate>gamee>to>put>your>whole>future>in>jeopardy>like>this?
-QUILLSAY trial=33 letters=96 mean_us=3487 worst_us=65413 text=why>ar>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?
-QUILL trial=34 name=t5.2019.12.18_33 steps=2151 late=0 worst_us=6469 guard=1 cut=0 dead_events=66 text=you>had>round>red>cheeks,>just>like>a>wooden>doll~
-QUILLSAY trial=34 letters=50 mean_us=3454 worst_us=65413 text=you>had>round>red>cheeks,>just>like>a>wooden>doll~
-QUILL trial=35 name=t5.2019.12.18_34 steps=1933 late=0 worst_us=5953 guard=1 cut=0 dead_events=70 text=i>have>sever>apples,>seven>oranges>and>seven>banaras~
-QUILLSAY trial=35 letters=53 mean_us=3453 worst_us=65413 text=i>have>sever>apples,>seven>oranges>and>seven>bananas~
-QUILL trial=36 name=t5.2019.12.18_39 steps=2387 late=0 worst_us=6017 guard=1 cut=0 dead_events=95 text=grumpy>wizards>make>a>toxic>brew>for>the>jovial>qqeen~
-QUILLSAY trial=36 letters=54 mean_us=3429 worst_us=65413 text=grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~
-QUILL trial=37 name=t5.2019.12.18_61 steps=3639 late=0 worst_us=6916 guard=1 cut=0 dead_events=506 text=he>reckons>his>success>on>the>fielddepends>on>learning>the>lingo~
-QUILLSAY trial=37 letters=65 mean_us=3501 worst_us=65413 text=he>reckon>his>success>on>the>field>depends>on>learning>the>ling~
-QUILL trial=38 name=t5.2019.12.20_5 steps=1466 late=0 worst_us=6344 guard=1 cut=0 dead_events=26 text=i'm>not>toough>enough>to>toe>the>line~
-QUILLSAY trial=38 letters=38 mean_us=3472 worst_us=65413 text=i'm>not>tough>enough>to>toe>the>line~
-QUILL trial=39 name=t5.2019.12.20_21 steps=2212 late=0 worst_us=7404 guard=1 cut=0 dead_events=15 text=q>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~
-QUILLSAY trial=39 letters=62 mean_us=3430 worst_us=65413 text=a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~
-QUILL trial=40 name=t5.2019.12.20_31 steps=2650 late=0 worst_us=7295 guard=1 cut=0 dead_events=44 text=these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~
-QUILLSAY trial=40 letters=73 mean_us=3405 worst_us=65413 text=these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~
-QUILL trial=41 name=t5.2019.12.20_33 steps=2332 late=0 worst_us=6985 guard=1 cut=0 dead_events=35 text=the>way>he>said>it>made>the>name>sound>like>orchids>and>herey~
-QUILLSAY trial=41 letters=62 mean_us=3366 worst_us=65413 text=the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~
-QUILL trial=42 name=t5.2019.12.20_34 steps=1698 late=0 worst_us=6967 guard=1 cut=0 dead_events=32 text=pack>my>box>with>five>dozen>liquor>jugs~
-QUILLSAY trial=42 letters=40 mean_us=3341 worst_us=65413 text=pack>my>box>with>five>dozen>liquor>jugs~
-QUILL trial=43 name=t5.2019.12.20_39 steps=2642 late=0 worst_us=6691 guard=1 cut=0 dead_events=67 text=state>officials>are>always>under>threat,>always>being>lidnapped~
-QUILLSAY trial=43 letters=64 mean_us=3384 worst_us=65413 text=state>officials>are>always>under>threat,>always>being>kidnapped~
-QUILL trial=44 name=t5.2019.12.20_61 steps=1407 late=0 worst_us=5993 guard=1 cut=0 dead_events=88 text=that's>whenn>i>threw>up>on>the>carpet~
-QUILLSAY trial=44 letters=38 mean_us=3368 worst_us=65413 text=that's>when>i>threw>up>on>the>carpet~
-QUILL trial=45 name=t5.2020.01.06_5 steps=1386 late=0 worst_us=5770 guard=1 cut=0 dead_events=14 text=they>breathe>air>and>they>canrof>swim~
-QUILLSAY trial=45 letters=38 mean_us=3355 worst_us=65413 text=they>breathe>air>and>they>cannot>swim~
-QUILL trial=46 name=t5.2020.01.06_21 steps=3196 late=0 worst_us=6703 guard=1 cut=0 dead_events=31 text=from>the>terroce,>a>proad>flight>of>eentral>steps>led>dowwn>to>lawns>and>formal>flowerbeds~
-QUILLSAY trial=46 letters=91 mean_us=3368 worst_us=65413 text=from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flower>beds~
-QUILL trial=47 name=t5.2020.01.06_31 steps=1871 late=0 worst_us=5637 guard=1 cut=0 dead_events=41 text=the>corpses>lay>uncovered>in>the>oper>on>plastic>sheeets~
-QUILLSAY trial=47 letters=57 mean_us=3370 worst_us=65413 text=the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~
-QUILL trial=48 name=t5.2020.01.06_39 steps=909 late=0 worst_us=5496 guard=1 cut=0 dead_events=43 text=hame>on>us>for>not>caring~
-QUILLSAY trial=48 letters=26 mean_us=3354 worst_us=65413 text=shame>on>us>for>not>caring~
-QUILL trial=49 name=t5.2020.01.06_61 steps=2217 late=0 worst_us=5531 guard=1 cut=0 dead_events=413 text=the>other>battalions>were>infected>bythe>panic>aand>also>fled~
-QUILLSAY trial=49 letters=62 mean_us=3380 worst_us=65413 text=the>other>battalions>were>infected>by>the>panic>and>also>fled~
-QUILL trial=50 name=t5.2020.01.08_5 steps=2445 late=0 worst_us=5433 guard=1 cut=0 dead_events=35 text=on>the>eee>of>>the>council>the>worsst>of>horrons>was>revealed~
-QUILLSAY trial=50 letters=62 mean_us=3369 worst_us=65413 text=on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~
-QUILL trial=51 name=t5.2020.01.08_21 steps=1494 late=0 worst_us=5425 guard=1 cut=0 dead_events=9 text=a>small>coal>fire>burned>in>the>grate~
-QUILLSAY trial=51 letters=38 mean_us=3348 worst_us=65413 text=a>small>coal>fire>burned>in>the>grate~
-QUILL trial=52 name=t5.2020.01.08_31 steps=2684 late=0 worst_us=5950 guard=1 cut=0 dead_events=63 text=the>result>is>a>lighter>weight>fabric,>bot>one>whicch>still>shows>off>the>yann~
-QUILLSAY trial=52 letters=79 mean_us=3313 worst_us=65413 text=the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~
-QUILL trial=53 name=t5.2020.01.08_33 steps=1603 late=0 worst_us=5609 guard=1 cut=0 dead_events=54 text=perhaps>they>would>accept>his>olld>cunreney~
-QUILLSAY trial=53 letters=44 mean_us=3314 worst_us=65413 text=perhaps>they>would>accept>his>old>currency~
-QUILL trial=54 name=t5.2020.01.08_34 steps=1932 late=0 worst_us=5576 guard=1 cut=0 dead_events=76 text=already>the>grass>was>becoming>crisp>with>frost~
-QUILLSAY trial=54 letters=48 mean_us=3306 worst_us=65413 text=already>the>grass>was>becoming>crisp>with>frost~
-QUILL trial=55 name=t5.2020.01.08_39 steps=2327 late=0 worst_us=5487 guard=1 cut=0 dead_events=90 text=it>is>the>necessary>foundation>for>growth>of>small>businesses~
-QUILLSAY trial=55 letters=62 mean_us=3351 worst_us=65413 text=it>is>the>necessary>foundation>for>growth>of>small>businesses~
-QUILL trial=56 name=t5.2020.01.08_61 steps=2108 late=0 worst_us=5766 guard=1 cut=0 dead_events=192 text=celia>constantly>refere>to>her>mothes>drowning>accident~
-QUILLSAY trial=56 letters=56 mean_us=3379 worst_us=65413 text=celia>constantly>refer>to>her>mother>drowning>accident~
-QUILL trial=57 name=t5.2020.01.13_22 steps=2123 late=0 worst_us=5726 guard=1 cut=0 dead_events=9 text=crany>frederick>brousht>many>very>exquisite>opal>jewwels~
-QUILLSAY trial=57 letters=57 mean_us=3398 worst_us=65413 text=crazy>frederick>brought>many>very>exquisite>opal>jewels~
-QUILL trial=58 name=t5.2020.01.13_25 steps=1557 late=0 worst_us=5913 guard=1 cut=0 dead_events=5 text=sphinx>of>black>quartt,,>udge>my>vow~
-QUILLSAY trial=58 letters=37 mean_us=3390 worst_us=65413 text=sphinx>of>black>quartz,>,judge>my>vow~
-QUILL trial=59 name=t5.2020.01.13_121 steps=2197 late=0 worst_us=5764 guard=1 cut=0 dead_events=49 text=residents>were>warned>to>rrepare>flood>defences~
-QUILLSAY trial=59 letters=48 mean_us=3401 worst_us=65413 text=residents>were>warned>to>prepare>flood>defences~
-QUILL trial=60 name=t5.2020.01.15_22 steps=2357 late=0 worst_us=5521 guard=1 cut=0 dead_events=18 text=imagine>a>star>with>a>mass>ten>times>that>of>the>son~
-QUILLSAY trial=60 letters=53 mean_us=3370 worst_us=65413 text=imagine>a>star>with>a>mass>ten>times>that>of>the>son~
-QUILL trial=61 name=t5.2020.01.15_25 steps=1685 late=0 worst_us=5674 guard=1 cut=0 dead_events=24 text=the>alder>boys>an>not>deeterred,,>however~
-QUILLSAY trial=61 letters=42 mean_us=3389 worst_us=65413 text=the>elder>boys>an>not>deterred,>however~
-QUILL trial=62 name=t5.2020.01.15_121 steps=1517 late=0 worst_us=5359 guard=1 cut=0 dead_events=46 text=you>hever>used>to>swear,>you>know~
-QUILLSAY trial=62 letters=34 mean_us=3370 worst_us=65413 text=you>never>used>to>swear,>you>know~
+# quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=5507 guard=2 cut=0 dead_events=15 rebuilds=9 fix_inline=0 text=you>want>me>to>ssng?
+QUILLSAY trial=0 letters=20 mean_us=894 worst_us=4779 text=you>want>me>to>sing?
+QUILL trial=0 name=t5.2019.05.08_2 steps=1117 late=0 worst_us=6381 guard=2 cut=0 dead_events=15 rebuilds=9 fix_inline=0 text=you>want>me>to>ssng?
+QUILLSAY trial=0 letters=20 mean_us=943 worst_us=4779 text=you>want>me>to>sing?
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=1 name=t5.2019.05.08_5 steps=3636 late=0 worst_us=8760 guard=2 cut=0 dead_events=87 rebuilds=49 fix_inline=0 text=have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
+QUILLSAY trial=1 letters=64 mean_us=1104 worst_us=7752 text=have>you>ever>seen>a>large>cat>fold>itself>into>a>tiny>shoe>box?
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=2 name=t5.2019.05.08_21 steps=3521 late=0 worst_us=6889 guard=2 cut=0 dead_events=28 rebuilds=9 fix_inline=0 text=the>>eep>was>thirsty>so>i>ssopped>for>gas>on>the>edge>of>toon~
+QUILLSAY trial=2 letters=62 mean_us=1242 worst_us=13600 text=the>jeep>was>thirsty>so>i>stopped>for>gas>on>the>edge>of>town~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.7 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=3 name=t5.2019.05.08_33 steps=5049 late=0 worst_us=13468 guard=2 cut=0 dead_events=77 rebuilds=25 fix_inline=0 text=because>less>than>a>quarter>mle>frerom>where>i'm>standng>right>now>is>where>allaas>body>waas>dumped~
+QUILLSAY trial=3 letters=100 mean_us=1770 worst_us=20374 text=because>less>than>a>quarter>mle>from>where>i'm>standing>right>now>is>where>all>a's>body>was>dumped~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.5 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=4 name=t5.2019.05.08_34 steps=3824 late=0 worst_us=13024 guard=2 cut=0 dead_events=53 rebuilds=17 fix_inline=0 text=there>are>moments>when>gentle>>background>singinig>brings>the>song>closeto>gospel~
+QUILLSAY trial=4 letters=82 mean_us=2621 worst_us=35785 text=there>are>moments>when>gentle>,background>singing>brings>the>song>close>to>gospel~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.6 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 2.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=5 name=t5.2019.05.08_39 steps=3948 late=0 worst_us=12344 guard=2 cut=0 dead_events=109 rebuilds=62 fix_inline=0 text=so>you>coud>literally>see>here's>what>eevery>single>person>in>the>comphny>gets>paid~
+QUILLSAY trial=5 letters=84 mean_us=2860 worst_us=35785 text=so>you>could>literally>see>here's>what>every>single>person>in>the>company>gets>paid~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.7 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=6 name=t5.2019.05.08_54 steps=3431 late=0 worst_us=12919 guard=2 cut=0 dead_events=96 rebuilds=44 fix_inline=0 text=i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
+QUILLSAY trial=6 letters=75 mean_us=2739 worst_us=35785 text=i>told>you>we>were>going>to>bring>this>sucker>home,>and>we>brought>it>home~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.7 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.5 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=7 name=t5.2019.05.08_90 steps=1807 late=0 worst_us=17396 guard=2 cut=0 dead_events=18 rebuilds=8 fix_inline=0 text=what>rent>do>you>pay>for>your>housing?
+QUILLSAY trial=7 letters=38 mean_us=2747 worst_us=35785 text=what>rent>do>you>pay>for>your>housing?
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.5 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=8 name=t5.2019.05.08_91 steps=4281 late=1 worst_us=21501 guard=2 cut=0 dead_events=48 rebuilds=22 fix_inline=0 text=phainlyy>there>is>a>clear>andpresent>heed>to>secure>nformation>in>the>pullic>and>ppivate>sectors~
+QUILLSAY trial=8 letters=97 mean_us=3237 worst_us=36213 text=plainly,>there>is>a>clear>and>present>need>to>secure>formation>in>the>public>and>private>sectors~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=9 name=t5.2019.05.08_98 steps=3008 late=0 worst_us=14072 guard=2 cut=0 dead_events=52 rebuilds=53 fix_inline=0 text=i>ihouaht>i>could>ffi>it>but>got>trapped>by>my>ego>and>refusal>to>fail~
+QUILLSAY trial=9 letters=71 mean_us=3209 worst_us=36213 text=i>thought>i>could>far>it>but>got>trapped>by>my>ego>and>refusal>to>fail~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.5 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=10 name=t5.2019.11.25_5 steps=3188 late=0 worst_us=11527 guard=2 cut=0 dead_events=26 rebuilds=9 fix_inline=0 text=then>it>wobbled>under>her>weiight>and>tilted>forwards~
+QUILLSAY trial=10 letters=54 mean_us=3207 worst_us=36213 text=then>it>wobble>under>her>weight>and>tilted>forwards~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=11 name=t5.2019.11.25_21 steps=2172 late=0 worst_us=11985 guard=2 cut=0 dead_events=15 rebuilds=7 fix_inline=0 text=nd>hyhyrother's>in>hong>kong>all>that>week~
+QUILLSAY trial=11 letters=43 mean_us=3359 worst_us=43248 text=nd>hyhyrother's>in>hong>kong>all>that>week~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=12 name=t5.2019.11.25_31 steps=4241 late=0 worst_us=10880 guard=2 cut=0 dead_events=46 rebuilds=15 fix_inline=0 text=then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hacled>ourselves>into>the>little>attic~
+QUILLSAY trial=12 letters=98 mean_us=3313 worst_us=43248 text=then>we>slipped>into>the>kitchen>,>got>up>on>the>sink,>and>hauled>ourselves>into>the>little>attic~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=13 name=t5.2019.11.25_33 steps=2161 late=0 worst_us=11573 guard=2 cut=0 dead_events=23 rebuilds=4 fix_inline=0 text=he>didn't>like>being>tied>up>to>the>womenn
+QUILLSAY trial=13 letters=42 mean_us=3268 worst_us=43248 text=he>didn't>like>being>tied>up>to>the>women~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=14 name=t5.2019.11.25_34 steps=930 late=0 worst_us=10063 guard=2 cut=0 dead_events=6 rebuilds=2 fix_inline=0 text=xou>can>rent>money~
+QUILLSAY trial=14 letters=19 mean_us=3241 worst_us=43248 text=you>can>rent>money~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=15 name=t5.2019.11.25_39 steps=3235 late=0 worst_us=10760 guard=2 cut=0 dead_events=26 rebuilds=8 fix_inline=0 text=the>only>peace>that>you'll>ffnd>here>lies>in>a>kind>of>pagan>solltude~
+QUILLSAY trial=15 letters=70 mean_us=3165 worst_us=43248 text=the>only>peace>that>you'll>find>here>lies>in>a>kind>of>pagan>solitude~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=16 name=t5.2019.11.25_61 steps=4496 late=0 worst_us=6834 guard=2 cut=0 dead_events=90 rebuilds=36 fix_inline=0 text=his>pot>was>in>hhs>hand>stilll>iffroeceded>lm>like>the>torch>of>jjstice~
+QUILLSAY trial=16 letters=72 mean_us=3201 worst_us=43248 text=his>pot>was>in>his>hand>still,>if>receded>lm>like>the>torch>of>justice~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=17 name=t5.2019.12.09_5 steps=1831 late=0 worst_us=11682 guard=2 cut=0 dead_events=17 rebuilds=6 fix_inline=0 text=mai,be>get>your>horses>to>swim>across~
+QUILLSAY trial=17 letters=38 mean_us=3193 worst_us=43248 text=mai,be>get>your>horses>to>swim>across~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=18 name=t5.2019.12.09_21 steps=1778 late=0 worst_us=10900 guard=2 cut=0 dead_events=7 rebuilds=2 fix_inline=0 text=i>thought>they>were>staying>the>nightw
+QUILLSAY trial=18 letters=38 mean_us=3175 worst_us=43248 text=i>thought>they>were>staying>the>night~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=19 name=t5.2019.12.09_31 steps=2188 late=0 worst_us=6970 guard=2 cut=0 dead_events=23 rebuilds=5 fix_inline=0 text=tt>seemed>a>poor>thing>to>have>descended>to~
+QUILLSAY trial=19 letters=44 mean_us=3155 worst_us=43248 text=it>seemed>a>poor>thing>to>have>descended>to~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.6 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=20 name=t5.2019.12.09_33 steps=2865 late=0 worst_us=8947 guard=2 cut=0 dead_events=29 rebuilds=7 fix_inline=0 text=lhis>sudden>tolk>of>alipis>made>the>whoole>thing>sound>serious~
+QUILLSAY trial=20 letters=63 mean_us=3161 worst_us=43248 text=this>sudden>talk>of>alibi>made>the>whole>thing>sound>serious~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=21 name=t5.2019.12.09_34 steps=4266 late=0 worst_us=9481 guard=2 cut=0 dead_events=48 rebuilds=17 fix_inline=0 text=is>the>policy>stiill>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?
+QUILLSAY trial=21 letters=95 mean_us=3049 worst_us=43248 text=is>the>policy>still>to>sit>it>out>and>wait>rather>than>try>and>force>your>way>into>the>prison?
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=22 name=t5.2019.12.09_39 steps=2532 late=0 worst_us=12158 guard=2 cut=0 dead_events=47 rebuilds=20 fix_inline=0 text=i>accept>that>it>preeludes>class>a>development~
+QUILLSAY trial=22 letters=47 mean_us=3244 worst_us=71543 text=i>accept>that>it>precludes>class>a>development~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 1.7 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 2.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 4 dead electrodes, rebuilt from the 188 live ones; weights solved in 1.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 2.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.5 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=23 name=t5.2019.12.09_68 steps=2472 late=0 worst_us=10190 guard=2 cut=0 dead_events=298 rebuilds=118 fix_inline=0 text=at>that>moment>she>heard>rapid>footsteps~
+QUILLSAY trial=23 letters=41 mean_us=3306 worst_us=71543 text=at>that>moment>she>heard>rapid>footsteps~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=24 name=t5.2019.12.11_5 steps=1548 late=0 worst_us=10870 guard=2 cut=0 dead_events=14 rebuilds=4 fix_inline=0 text=pot>i>have>to>hear>the>whole>tale~
+QUILLSAY trial=24 letters=34 mean_us=3259 worst_us=71543 text=but>i>have>to>hear>the>whole>tale~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=25 name=t5.2019.12.11_21 steps=2475 late=0 worst_us=7591 guard=2 cut=0 dead_events=14 rebuilds=5 fix_inline=0 text=this>fuzzy,>probabiiistic>approach>is>a>sensible>one~
+QUILLSAY trial=25 letters=53 mean_us=3429 worst_us=71543 text=this>fuzzy,>probabilistic>approach>is>a>sensible>one~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.7 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.4 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=26 name=t5.2019.12.11_31 steps=1631 late=0 worst_us=8142 guard=2 cut=0 dead_events=33 rebuilds=11 fix_inline=0 text=he>needed>to>develop>his>mind~
+QUILLSAY trial=26 letters=30 mean_us=3411 worst_us=71543 text=he>needed>to>develop>his>mind~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.6 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=27 name=t5.2019.12.11_33 steps=2394 late=0 worst_us=8899 guard=2 cut=0 dead_events=38 rebuilds=20 fix_inline=0 text=people>here>are>also>adopting>a>healthier>diet~
+QUILLSAY trial=27 letters=47 mean_us=3420 worst_us=71543 text=people>here>are>also>adopting>a>healthier>diet~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=28 name=t5.2019.12.11_34 steps=1785 late=0 worst_us=6102 guard=2 cut=0 dead_events=37 rebuilds=14 fix_inline=0 text=the>royal>navy>had>left>its>mark~
+QUILLSAY trial=28 letters=33 mean_us=3375 worst_us=71543 text=the>royal>navy>had>left>its>mark~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=29 name=t5.2019.12.11_39 steps=1886 late=0 worst_us=7566 guard=2 cut=0 dead_events=41 rebuilds=22 fix_inline=0 text=a>long>shower>releyed>her>stiil>further~
+QUILLSAY trial=29 letters=40 mean_us=3517 worst_us=71543 text=a>long>shower>relayed>her>still>further~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 4 dead electrodes, rebuilt from the 188 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 6 dead electrodes, rebuilt from the 186 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 4 dead electrodes, rebuilt from the 188 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=30 name=t5.2019.12.11_61 steps=2350 late=0 worst_us=8001 guard=2 cut=0 dead_events=263 rebuilds=118 fix_inline=0 text=thhown>in>nuts>and>carrots>and>blend~
+QUILLSAY trial=30 letters=37 mean_us=3484 worst_us=71543 text=thrown>in>nuts>and>carrots>and>blend~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=31 name=t5.2019.12.18_5 steps=2263 late=0 worst_us=6459 guard=2 cut=0 dead_events=22 rebuilds=7 fix_inline=0 text=he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
+QUILLSAY trial=31 letters=55 mean_us=3426 worst_us=71543 text=he>lifted>his>hand>out>of>the>water>to>smooth>his>hair~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=32 name=t5.2019.12.18_21 steps=2801 late=0 worst_us=6151 guard=2 cut=0 dead_events=39 rebuilds=23 fix_inline=0 text=the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
+QUILLSAY trial=32 letters=76 mean_us=3377 worst_us=71543 text=the>servants>would>know>whether>it>was>possible>to>get>back>down>the>valley~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=33 name=t5.2019.12.18_31 steps=3936 late=0 worst_us=7604 guard=2 cut=0 dead_events=102 rebuilds=67 fix_inline=0 text=why>ar>you>prepard>to>play>such>adeaperate>gamee>to>put>your>whole>future>in>jeopardy>like>this?
+QUILLSAY trial=33 letters=96 mean_us=3336 worst_us=71543 text=why>ar>you>prepared>to>play>such>a>desperate>game,>to>put>your>whole>future>in>jeopardy>like>this?
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=34 name=t5.2019.12.18_33 steps=2151 late=0 worst_us=7347 guard=2 cut=0 dead_events=66 rebuilds=45 fix_inline=0 text=you>had>round>red>cheeks,>just>like>a>wooden>doll~
+QUILLSAY trial=34 letters=50 mean_us=3293 worst_us=71543 text=you>had>round>red>cheeks,>just>like>a>wooden>doll~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=35 name=t5.2019.12.18_34 steps=1933 late=0 worst_us=5718 guard=2 cut=0 dead_events=70 rebuilds=48 fix_inline=0 text=i>have>sever>apples,>seven>oranges>and>seven>banaras~
+QUILLSAY trial=35 letters=53 mean_us=3270 worst_us=71543 text=i>have>sever>apples,>seven>oranges>and>seven>bananas~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=36 name=t5.2019.12.18_39 steps=2387 late=0 worst_us=3372 guard=2 cut=0 dead_events=95 rebuilds=64 fix_inline=0 text=grumpy>wizards>make>a>toxic>brew>for>the>jovial>qqeen~
+QUILLSAY trial=36 letters=54 mean_us=3227 worst_us=71543 text=grumpy>wizards>make>a>toxic>brew>for>the>jovial>queen~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 4 dead electrodes, rebuilt from the 188 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 5 dead electrodes, rebuilt from the 187 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 4 dead electrodes, rebuilt from the 188 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 5 dead electrodes, rebuilt from the 187 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 5 dead electrodes, rebuilt from the 187 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 5 dead electrodes, rebuilt from the 187 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=37 name=t5.2019.12.18_61 steps=3639 late=0 worst_us=3799 guard=2 cut=0 dead_events=506 rebuilds=153 fix_inline=0 text=he>reckons>his>success>on>the>fielddepends>on>learning>the>lingo~
+QUILLSAY trial=37 letters=65 mean_us=3251 worst_us=71543 text=he>reckon>his>success>on>the>field>depends>on>learning>the>ling~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=38 name=t5.2019.12.20_5 steps=1466 late=0 worst_us=3325 guard=2 cut=0 dead_events=26 rebuilds=8 fix_inline=0 text=i'm>not>toough>enough>to>toe>the>line~
+QUILLSAY trial=38 letters=38 mean_us=3216 worst_us=71543 text=i'm>not>tough>enough>to>toe>the>line~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=39 name=t5.2019.12.20_21 steps=2212 late=0 worst_us=5828 guard=2 cut=0 dead_events=15 rebuilds=4 fix_inline=0 text=q>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~
+QUILLSAY trial=39 letters=62 mean_us=3161 worst_us=71543 text=a>lot>of>old>folk>are>getting>caught>and>we>must>stamp>it>out~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=40 name=t5.2019.12.20_31 steps=2650 late=0 worst_us=3561 guard=2 cut=0 dead_events=44 rebuilds=15 fix_inline=0 text=these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~
+QUILLSAY trial=40 letters=73 mean_us=3118 worst_us=71543 text=these>agents>are>now>being>tested>in>clinical>trials>with>people>at>risk~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=41 name=t5.2019.12.20_33 steps=2332 late=0 worst_us=8018 guard=2 cut=0 dead_events=35 rebuilds=15 fix_inline=0 text=the>way>he>said>it>made>the>name>sound>like>orchids>and>herey~
+QUILLSAY trial=41 letters=62 mean_us=3069 worst_us=71543 text=the>way>he>said>it>made>the>name>sound>like>orchids>and>honey~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=42 name=t5.2019.12.20_34 steps=1698 late=0 worst_us=6791 guard=2 cut=0 dead_events=32 rebuilds=20 fix_inline=0 text=pack>my>box>with>five>dozen>liquor>jugs~
+QUILLSAY trial=42 letters=40 mean_us=3047 worst_us=71543 text=pack>my>box>with>five>dozen>liquor>jugs~
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=43 name=t5.2019.12.20_39 steps=2642 late=0 worst_us=6810 guard=2 cut=0 dead_events=67 rebuilds=24 fix_inline=0 text=state>officials>are>always>under>threat,>always>being>lidnapped~
+QUILLSAY trial=43 letters=64 mean_us=3071 worst_us=71543 text=state>officials>are>always>under>threat,>always>being>kidnapped~
+QUILL trial=44 name=t5.2019.12.20_61 steps=1407 late=0 worst_us=3766 guard=2 cut=0 dead_events=88 rebuilds=0 fix_inline=0 text=that's>whenn>i>threw>up>on>the>carpet~
+QUILLSAY trial=44 letters=38 mean_us=3049 worst_us=71543 text=that's>when>i>threw>up>on>the>carpet~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=45 name=t5.2020.01.06_5 steps=1386 late=0 worst_us=5141 guard=2 cut=0 dead_events=14 rebuilds=3 fix_inline=0 text=they>breathe>air>and>they>canrof>swim~
+QUILLSAY trial=45 letters=38 mean_us=3028 worst_us=71543 text=they>breathe>air>and>they>cannot>swim~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=46 name=t5.2020.01.06_21 steps=3196 late=0 worst_us=6539 guard=2 cut=0 dead_events=31 rebuilds=9 fix_inline=0 text=from>the>terroce,>a>proad>flight>of>eentral>steps>led>dowwn>to>lawns>and>formal>flowerbeds~
+QUILLSAY trial=46 letters=91 mean_us=3027 worst_us=71543 text=from>the>terrace,>a>broad>flight>of>central>steps>led>down>to>lawns>and>formal>flower>beds~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=47 name=t5.2020.01.06_31 steps=1871 late=0 worst_us=7018 guard=2 cut=0 dead_events=41 rebuilds=25 fix_inline=0 text=the>corpses>lay>uncovered>in>the>oper>on>plastic>sheeets~
+QUILLSAY trial=47 letters=57 mean_us=3037 worst_us=71543 text=the>corpses>lay>uncovered>in>the>open>on>plastic>sheets~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.2 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=48 name=t5.2020.01.06_39 steps=909 late=0 worst_us=6018 guard=2 cut=0 dead_events=43 rebuilds=18 fix_inline=0 text=hame>on>us>for>not>caring~
+QUILLSAY trial=48 letters=26 mean_us=3021 worst_us=71543 text=shame>on>us>for>not>caring~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 5 dead electrodes, rebuilt from the 187 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 6 dead electrodes, rebuilt from the 186 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 5 dead electrodes, rebuilt from the 187 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 10 dead electrodes, rebuilt from the 182 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 6 dead electrodes, rebuilt from the 186 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=49 name=t5.2020.01.06_61 steps=2217 late=0 worst_us=7447 guard=2 cut=0 dead_events=413 rebuilds=75 fix_inline=0 text=the>other>battalions>were>infected>bythe>panic>aand>also>fled~
+QUILLSAY trial=49 letters=62 mean_us=3034 worst_us=71543 text=the>other>battalions>were>infected>by>the>panic>and>also>fled~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=50 name=t5.2020.01.08_5 steps=2445 late=0 worst_us=9115 guard=2 cut=0 dead_events=35 rebuilds=16 fix_inline=0 text=on>the>eee>of>>the>council>the>worsst>of>horrons>was>revealed~
+QUILLSAY trial=50 letters=62 mean_us=3030 worst_us=71543 text=on>the>eve>of>the>council>the>worst>of>horrors>was>revealed~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.1 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=51 name=t5.2020.01.08_21 steps=1494 late=0 worst_us=6870 guard=2 cut=0 dead_events=9 rebuilds=0 fix_inline=0 text=a>small>coal>fire>burned>in>the>grate~
+QUILLSAY trial=51 letters=38 mean_us=3009 worst_us=71543 text=a>small>coal>fire>burned>in>the>grate~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 1.3 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=52 name=t5.2020.01.08_31 steps=2684 late=0 worst_us=5964 guard=2 cut=0 dead_events=63 rebuilds=51 fix_inline=0 text=the>result>is>a>lighter>weight>fabric,>bot>one>whicch>still>shows>off>the>yann~
+QUILLSAY trial=52 letters=79 mean_us=2974 worst_us=71543 text=the>result>is>a>lighter>weight>fabric,>but>one>which>still>shows>off>the>yarn~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 3 dead electrodes, rebuilt from the 189 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=53 name=t5.2020.01.08_33 steps=1603 late=0 worst_us=5055 guard=2 cut=0 dead_events=54 rebuilds=21 fix_inline=0 text=perhaps>they>would>accept>his>olld>cunreney~
+QUILLSAY trial=53 letters=44 mean_us=2972 worst_us=71543 text=perhaps>they>would>accept>his>old>currency~
+QUILL trial=54 name=t5.2020.01.08_34 steps=1932 late=0 worst_us=7071 guard=2 cut=0 dead_events=76 rebuilds=0 fix_inline=0 text=already>the>grass>was>becoming>crisp>with>frost~
+QUILLSAY trial=54 letters=48 mean_us=2961 worst_us=71543 text=already>the>grass>was>becoming>crisp>with>frost~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=55 name=t5.2020.01.08_39 steps=2327 late=0 worst_us=5364 guard=2 cut=0 dead_events=90 rebuilds=23 fix_inline=0 text=it>is>the>necessary>foundation>for>growth>of>small>businesses~
+QUILLSAY trial=55 letters=62 mean_us=2996 worst_us=71543 text=it>is>the>necessary>foundation>for>growth>of>small>businesses~
+QUILL trial=56 name=t5.2020.01.08_61 steps=2108 late=0 worst_us=3547 guard=2 cut=0 dead_events=192 rebuilds=0 fix_inline=0 text=celia>constantly>refere>to>her>mothes>drowning>accident~
+QUILLSAY trial=56 letters=56 mean_us=3013 worst_us=71543 text=celia>constantly>refer>to>her>mother>drowning>accident~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=57 name=t5.2020.01.13_22 steps=2123 late=0 worst_us=4578 guard=2 cut=0 dead_events=9 rebuilds=2 fix_inline=0 text=crany>frederick>brousht>many>very>exquisite>opal>jewwels~
+QUILLSAY trial=57 letters=57 mean_us=3026 worst_us=71543 text=crazy>frederick>brought>many>very>exquisite>opal>jewels~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=58 name=t5.2020.01.13_25 steps=1557 late=0 worst_us=3599 guard=2 cut=0 dead_events=5 rebuilds=2 fix_inline=0 text=sphinx>of>black>quartt,,>udge>my>vow~
+QUILLSAY trial=58 letters=37 mean_us=3014 worst_us=71543 text=sphinx>of>black>quartz,>,judge>my>vow~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=59 name=t5.2020.01.13_121 steps=2197 late=0 worst_us=4956 guard=2 cut=0 dead_events=49 rebuilds=20 fix_inline=0 text=residents>were>warned>to>rrepare>flood>defences~
+QUILLSAY trial=59 letters=48 mean_us=3023 worst_us=71543 text=residents>were>warned>to>prepare>flood>defences~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 2 dead electrodes, rebuilt from the 190 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=60 name=t5.2020.01.15_22 steps=2357 late=0 worst_us=5781 guard=2 cut=0 dead_events=18 rebuilds=8 fix_inline=0 text=imagine>a>star>with>a>mass>ten>times>that>of>the>son~
+QUILLSAY trial=60 letters=53 mean_us=2994 worst_us=71543 text=imagine>a>star>with>a>mass>ten>times>that>of>the>son~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=61 name=t5.2020.01.15_25 steps=1685 late=0 worst_us=7963 guard=2 cut=0 dead_events=24 rebuilds=8 fix_inline=0 text=the>alder>boys>an>not>deeterred,,>however~
+QUILLSAY trial=61 letters=42 mean_us=3006 worst_us=71543 text=the>elder>boys>an>not>deterred,>however~
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 1.0 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.8 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+quilld: rebuild: 1 dead electrode, rebuilt from the 191 live ones; weights solved in 0.9 ms by the rebuild thread (FIFO 30), in use 100 ms after the change
+QUILL trial=62 name=t5.2020.01.15_121 steps=1517 late=0 worst_us=3559 guard=2 cut=0 dead_events=46 rebuilds=12 fix_inline=0 text=you>hever>used>to>swear,>you>know~
+QUILLSAY trial=62 letters=34 mean_us=2988 worst_us=71543 text=you>never>used>to>swear,>you>know~
 kill %1 %2; quillctl show; echo BENCH''END
 ksh: kill: %1: no such job
 ksh: kill: %2: no such job
-{"seq":314750,"seq0":311709,"trial":62,"name":"t5.2020.01.15_121","writing":0,"text":"you hever used to swear, you know.","truth":"you never used to swear, you know.","steps":155171,"late":0,"worst_us":10850,"mean_us":2382,"deadline_us":20000,"worst_lag_us":1532,"late_decode_only":0,"guard":1,"cut":0,"dead":0,"dead_events":4143,"trial_late":0,"trial_steps":1517,"trial_worst_us":5359,"hist":[565,12472,16760,34018,33415,25855,10330,5566,5120,5305,3615,1484,392,157,55,35,16,6,4,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dead_ch":[],"policy":"FIFO","prio":50,"restarts":0,"restart_us":0,"ontime_us":0,"recover_late":0,"recovering":0,"fault_mode":0,"done":[{"trial":62,"text":"you hever used to swear, you know.","truth":"you never used to swear, you know.","steps":1517,"late":0,"worst_us":5359,"cut":0,"dead_events":46},{"trial":61,"text":"the alder boys an not deeterred,, however.","truth":"the elder boys are not deterred, however.","steps":1685,"late":0,"worst_us":5674,"cut":0,"dead_events":24},{"trial":60,"text":"imagine a star with a mass ten times that of the son.","truth":"imagine a star with a mass ten times that of the sun.","steps":2357,"late":0,"worst_us":5521,"cut":0,"dead_events":18},{"trial":59,"text":"residents were warned to rrepare flood defences.","truth":"residents were warned to prepare flood defences.","steps":2197,"late":0,"worst_us":5764,"cut":0,"dead_events":49},{"trial":58,"text":"sphinx of black quartt,, udge my vow.","truth":"sphinx of black quartz, judge my vow.","steps":1557,"late":0,"worst_us":5913,"cut":0,"dead_events":5},{"trial":57,"text":"crany frederick brousht many very exquisite opal jewwels.","truth":"crazy frederick bought many very exquisite opal jewels.","steps":2123,"late":0,"worst_us":5726,"cut":0,"dead_events":9},{"trial":56,"text":"celia constantly refere to her mothes drowning accident.","truth":"celia constantly refers to her mother's drowning accident.","steps":2108,"late":0,"worst_us":5766,"cut":0,"dead_events":192},{"trial":55,"text":"it is the necessary foundation for growth of small businesses.","truth":"it is the necessary foundation for growth of small businesses.","steps":2327,"late":0,"worst_us":5487,"cut":0,"dead_events":90},{"trial":54,"text":"already the grass was becoming crisp with frost.","truth":"already the grass was becoming crisp with frost.","steps":1932,"late":0,"worst_us":5576,"cut":0,"dead_events":76},{"trial":53,"text":"perhaps they would accept his olld cunreney.","truth":"perhaps they would accept his old currency.","steps":1603,"late":0,"worst_us":5609,"cut":0,"dead_events":54},{"trial":52,"text":"the result is a lighter weight fabric, bot one whicch still shows off the yann.","truth":"the result is a lighter weight fabric, but one which still shows off the yarn.","steps":2684,"late":0,"worst_us":5950,"cut":0,"dead_events":63},{"trial":51,"text":"a small coal fire burned in the grate.","truth":"a small coal fire burned in the grate.","steps":1494,"late":0,"worst_us":5425,"cut":0,"dead_events":9}]}
+{"seq":314746,"seq0":311709,"trial":62,"name":"t5.2020.01.15_121","writing":0,"text":"you hever used to swear, you know.","truth":"you never used to swear, you know.","steps":155171,"late":1,"worst_us":21501,"mean_us":2008,"deadline_us":20000,"worst_lag_us":1499,"late_decode_only":1,"guard":2,"cut":0,"dead":0,"dead_events":4143,"rebuilt":0,"trial_late":0,"trial_steps":1517,"trial_worst_us":3559,"hist":[172,20468,43144,41095,16153,9728,7751,5303,3318,2303,1739,1280,769,504,307,239,180,146,171,140,101,65,31,33,12,4,4,0,6,2,0,0,0,0,2,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dead_ch":[],"policy":"FIFO","prio":50,"restarts":0,"restart_us":0,"ontime_us":0,"recover_late":0,"recovering":0,"fault_mode":0,"done":[{"trial":62,"text":"you hever used to swear, you know.","truth":"you never used to swear, you know.","steps":1517,"late":0,"worst_us":3559,"cut":0,"dead_events":46},{"trial":61,"text":"the alder boys an not deeterred,, however.","truth":"the elder boys are not deterred, however.","steps":1685,"late":0,"worst_us":7963,"cut":0,"dead_events":24},{"trial":60,"text":"imagine a star with a mass ten times that of the son.","truth":"imagine a star with a mass ten times that of the sun.","steps":2357,"late":0,"worst_us":5781,"cut":0,"dead_events":18},{"trial":59,"text":"residents were warned to rrepare flood defences.","truth":"residents were warned to prepare flood defences.","steps":2197,"late":0,"worst_us":4956,"cut":0,"dead_events":49},{"trial":58,"text":"sphinx of black quartt,, udge my vow.","truth":"sphinx of black quartz, judge my vow.","steps":1557,"late":0,"worst_us":3599,"cut":0,"dead_events":5},{"trial":57,"text":"crany frederick brousht many very exquisite opal jewwels.","truth":"crazy frederick bought many very exquisite opal jewels.","steps":2123,"late":0,"worst_us":4578,"cut":0,"dead_events":9},{"trial":56,"text":"celia constantly refere to her mothes drowning accident.","truth":"celia constantly refers to her mother's drowning accident.","steps":2108,"late":0,"worst_us":3547,"cut":0,"dead_events":192},{"trial":55,"text":"it is the necessary foundation for growth of small businesses.","truth":"it is the necessary foundation for growth of small businesses.","steps":2327,"late":0,"worst_us":5364,"cut":0,"dead_events":90},{"trial":54,"text":"already the grass was becoming crisp with frost.","truth":"already the grass was becoming crisp with frost.","steps":1932,"late":0,"worst_us":7071,"cut":0,"dead_events":76},{"trial":53,"text":"perhaps they would accept his olld cunreney.","truth":"perhaps they would accept his old currency.","steps":1603,"late":0,"worst_us":5055,"cut":0,"dead_events":54},{"trial":52,"text":"the result is a lighter weight fabric, bot one whicch still shows off the yann.","truth":"the result is a lighter weight fabric, but one which still shows off the yarn.","steps":2684,"late":0,"worst_us":5964,"cut":0,"dead_events":63},{"trial":51,"text":"a small coal fire burned in the grate.","truth":"a small coal fire burned in the grate.","steps":1494,"late":0,"worst_us":6870,"cut":0,"dead_events":9}]}
 BENCHEND
 # 

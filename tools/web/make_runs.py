@@ -11,7 +11,7 @@ RUNS = {
   'A': dict(badge='Recorded on QNX 8.0 · CPU flooded', note='quilld decodes at SCHED_FIFO 50. On the same single core, a spin loop and a 32 MB memory streamer run at priority 10 the whole time. Recorded on QNX 8.0 under KVM, the guest\'s one vCPU pinned to its own core of an Intel i7 laptop.'),
   'B': dict(badge='Recorded on QNX 8.0 · decoder demoted', note='The same decoder at SCHED_RR 10, the load\'s own priority. Each read of /dev/cortex now waits its turn behind the load, steps end late, and the text falls behind the hand. Same binary, same data: only the priority changed.'),
   'C': dict(badge='Recorded on QNX 8.0 · idle', note='No load.'),
-  'D': dict(badge='Recorded on QNX 8.0 · 12 electrodes lost', note='Halfway through every sentence the 12 busiest electrodes go silent, as if their connector failed. Silence looks like a strong signal to the network; the guard spots a channel that stays silent far longer than its own firing rate allows and feeds it its calibration mean.'),
+  'D': dict(badge='Recorded on QNX 8.0 · 12 electrodes lost, rebuilt', note='Halfway through every sentence the 12 busiest electrodes go silent, as if their connector failed. Silence looks like a strong signal to the network. The guard spots a channel that stays silent far longer than its own firing rate allows, and rebuilds it from the live electrodes: a ridge regression on what all of them did together earlier in the sentence, solved by a thread below the decoder and used 100 ms after the failure.'),
   'E': dict(badge='Recorded on QNX 8.0 · 12 lost, no guard', note='The same failure with the guard switched off: the network reads the dead electrodes as a strong signal and the letters go wrong.'),
   'F': dict(badge='Recorded on QNX 8.0 · decoder crashes', note='As the flooded run, and halfway through every sentence the decoder process is killed (SIGKILL). A warm standby decoder, already loaded and waiting, takes over; it restores the checkpoint written after the last step and asks cortexd to replay the bins it missed. The text comes out letter for letter the same as without the crash.'),
   'G': dict(badge='Recorded on QNX 8.0 · decoder hangs', note='As the flooded run, and halfway through every sentence the decoder stops stepping (it spins forever). Its watchdog thread, above it in priority, checks every millisecond that the step is still moving and kills the stuck process within a few milliseconds; the warm standby takes over, restores the checkpoint and redoes the step, in most hangs inside the same deadline. The text comes out letter for letter the same.'),
@@ -19,7 +19,7 @@ RUNS = {
 }
 RL = re.compile(r'QUILL recover n=(\d+) mode=(\d+) restart_us=(\d+) ontime_us=(\d+) late=(\d+) trial=(\d+)')
 SL = re.compile(r'QUILLSAY trial=(\d+) letters=(\d+) mean_us=(\d+) worst_us=(\d+) text=(.*)')
-QL = re.compile(r'QUILL trial=(\d+) name=(\S+) steps=(\d+) late=(\d+) worst_us=(\d+) guard=(\d) cut=(\d+) dead_events=(\d+) text=(.*)')
+QL = re.compile(r'QUILL trial=(\d+) name=(\S+) steps=(\d+) late=(\d+) worst_us=(\d+) guard=(\d) cut=(\d+) dead_events=(\d+)(?: rebuilds=\d+ fix_inline=\d+)? text=(.*)')
 def lev(a, b):
     d = list(range(len(b) + 1))
     for i in range(1, len(a) + 1):
@@ -130,15 +130,19 @@ if 'B' in summary:
 rv, rg = summary.get('F', {}).get('recovery'), summary.get('G', {}).get('recovery')
 if rv and rg:
     facts.append(dict(big=f"{rv['restart_us']['median'] / 1000:.1f} / {rg['restart_us']['median'] / 1000:.1f} ms",
-                      label=f"median time from a decoder crash / a hang to a new decoder running ({rv['n']} of each with the CPU flooded, {rv['late'] + rg['late']} steps late)"))
+                      label=f"median time from a decoder crash / a hang to a new decoder running ({rv['n']} crashes and {rg['n']} hangs with the CPU flooded; late steps while recovering: {rv['late']} after crashes, {rg['late']} after hangs)"))
 elif rv:
     facts.append(dict(big=f"{rv['restart_us']['median'] / 1000:.1f} ms", label=f"median time from a decoder crash to a new decoder running ({rv['n']} crashes with the CPU flooded, {rv['late']} steps late)"))
-facts.append(dict(big=f"{off['top12g']['cer'] * 100:.1f}% vs {off['top12']['cer'] * 100:.1f}%", label='errors with 12 electrodes lost: guard on vs off (63 sentences)'))
+facts.append(dict(big=f"{off['top12r']['cer'] * 100:.1f}% vs {off['top12']['cer'] * 100:.1f}%", label=f"letters wrong with the 12 busiest electrodes lost: rebuilt from the live ones vs guard off ({off['top12g']['cer'] * 100:.1f}% fed the calibration mean; 63 sentences, offline)"))
 if summary.get('A', {}).get('lm'):
     a = summary['A']; L = a['lm']
     facts.append(dict(big=f"{a['cer'] * 100:.1f}% → {L['cer'] * 100:.1f}%", label=f"letters wrong on QNX, before and after the language model (quillsay at RR 10, below the decoder), {L['sentences']} held-out sentences, CPU flooded"))
 elif summary.get('A', {}).get('cer') is not None:
     facts.append(dict(big=f"{summary['A']['cer'] * 100:.1f}%", label='character error rate on QNX with the guard on, 63 held-out sentences, no language model'))
+# what only Quill has first: the dead-electrode rebuild, then the words
+for key in ('language model', 'electrodes lost'):
+    i = next((k for k, f in enumerate(facts) if key in f['label']), None)
+    if i is not None: facts.insert(0, facts.pop(i))
 default = int(os.environ.get('QUILL_DEFAULT', '0'))
 def run_info(X):   # the label, the note with this run's own numbers, and the sentences it decoded (run B ran out of time on some)
     r = dict(RUNS[X]); v = summary[X]

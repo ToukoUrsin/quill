@@ -110,9 +110,51 @@ static int rnn_step(qc_state *s, char *out) {
   }
   return w;
 }
+#define TRI(i, j) ((i) * ((i) + 1) / 2 + (j))   /* j <= i */
+void qc_fix_solve(const float *S, float cnt, const uint8_t *mask, long step, qc_fix *out, double (*A)[QC_NI]) {
+  double y[QC_NI]; int L[QC_NI], nl = 0;
+  out->step = step; out->nd = 0;
+  for (int c = 0; c < QC_NI; c++) if (mask[c]) { if (out->nd < QC_IMAXD) out->D[out->nd] = c; out->nd++; } else L[nl++] = c;
+  if (out->nd > QC_IMAXD || cnt < 50 || nl < 1) { out->nd = 0; return; }   /* too many, or too little history: calibration mean */
+  double tr = 0;
+  for (int i = 0; i < nl; i++) { for (int j = 0; j <= i; j++) A[i][j] = S[TRI(L[i], L[j])] / cnt; tr += A[i][i]; }
+  double r = 0.05 * tr / nl;                                   /* ridge: 5% of the mean variance, fixed in advance */
+  for (int i = 0; i < nl; i++) A[i][i] += r;
+  for (int j = 0; j < nl; j++) {                               /* Cholesky, lower triangle, in place */
+    double d = A[j][j]; for (int k = 0; k < j; k++) d -= A[j][k] * A[j][k]; d = sqrt(d > 1e-12 ? d : 1e-12); A[j][j] = d;
+    for (int i = j + 1; i < nl; i++) { double v = A[i][j]; for (int k = 0; k < j; k++) v -= A[i][k] * A[j][k]; A[i][j] = v / d; }
+  }
+  for (int q = 0; q < out->nd; q++) {
+    int dq = out->D[q];
+    for (int i = 0; i < nl; i++) y[i] = (L[i] > dq ? S[TRI(L[i], dq)] : S[TRI(dq, L[i])]) / cnt;
+    for (int i = 0; i < nl; i++) { double v = y[i]; for (int k = 0; k < i; k++) v -= A[i][k] * y[k]; y[i] = v / A[i][i]; }
+    for (int i = nl - 1; i >= 0; i--) { double v = y[i]; for (int k = i + 1; k < nl; k++) v -= A[k][i] * y[k]; y[i] = v / A[i][i]; }
+    memset(out->beta[q], 0, sizeof out->beta[q]);
+    for (int i = 0; i < nl; i++) out->beta[q][L[i]] = (float)y[i];
+  }
+}
+static void rebuild(qc_state *s, float *z) {
+  if (s->ndead == 0) {                                         /* all live: learn */
+    for (int i = 0; i < QC_NI; i++) { float zi = z[i]; float *row = s->S + TRI(i, 0); for (int j = 0; j <= i; j++) row[j] += zi * z[j]; }
+    s->cnt += 1; s->req_pending = 0; s->fix.nd = 0; memset(s->req_mask, 0, QC_NI); return;
+  }
+  long step = s->n;
+  if (memcmp(s->req_mask, s->dead, QC_NI)) {                   /* the dead set changed: ask for new weights */
+    memcpy(s->req_mask, s->dead, QC_NI); s->req_step = step; s->req_pending = 1; s->req_new = 1; s->fix_ready = 0; s->fix.nd = 0;
+  }
+  if (s->req_pending && step >= s->req_step + QC_ILAG) {      /* due: use the weights, solving here if nobody else did */
+    if (!s->fix_ready || s->fix.step != s->req_step) { static double A[QC_NI][QC_NI]; qc_fix_solve(s->S, s->cnt, s->req_mask, s->req_step, &s->fix, A); s->fix_inline++; }
+    s->req_pending = 0; s->fix_ready = 0; if (s->fix.nd) s->rebuilds++;
+  }
+  if (s->fix.nd && !s->req_pending) {
+    float zz[QC_NI]; memcpy(zz, z, sizeof zz);
+    for (int q = 0; q < s->fix.nd; q++) { const float *w = s->fix.beta[q]; float v = 0; for (int l = 0; l < QC_NI; l++) v += w[l] * zz[l]; z[s->fix.D[q]] = v; }
+  }
+}
 int qc_push(qc_state *s, const uint8_t *a, const uint8_t *b, char *out) {
   float *z = s->z[s->n % QC_ZR];
   for (int c = 0; c < QC_NI; c++) z[c] = 0.5f * ((in_val(s, a, c) - s->mean[c]) / s->sd[c] + (in_val(s, b, c) - s->mean[c]) / s->sd[c]);
+  if (s->guard == 2) rebuild(s, z);
   s->n++;
   return rnn_step(s, out);
 }

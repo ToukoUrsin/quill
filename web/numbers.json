@@ -3,40 +3,67 @@
  "data": "63 held-out sentences of participant T5 (Willett et al. 2021, Dryad doi:10.5061/dryad.wh70rxwmv), 3484 characters",
  "deadline_ms": 20,
  "late_means": "a decoding step that ends more than 20 ms after the tick of its bin",
- "batch": "main run: A, F, G and C at once as four single-vCPU guests, then D, E, B and H; each guest's vCPU thread pinned to its own laptop core at SCHED_FIFO 20 on Linux, its other QEMU threads on that core's hyperthread sibling, guest RAM locked; the guests run in a systemd slice that owns cores 1-4 and their siblings, every other process on the laptop is held on the remaining two cores, the CPU governor on performance (tools/kvm/run-v12.sh, run-set.sh); image v12: the language model (quillsay, SCHED_RR 10) runs through every sentence of every bench",
+ "batch": "main run: A, F, G and C at once as four single-vCPU guests, then D, E, B and H; each guest's vCPU thread pinned to its own laptop core at SCHED_FIFO 20 on Linux, its other QEMU threads on that core's hyperthread sibling, guest RAM locked; the guests run in a systemd slice that owns cores 1-4 and their siblings, every other process on the laptop is held on the remaining two cores, the CPU governor on performance (tools/kvm/run-v13.sh, run-set.sh); image v13: v12 plus the dead-electrode rebuild (guard 2, on by default); the language model (quillsay, SCHED_RR 10) runs through every sentence of every bench. C and H are from a second batch of their own on host CPUs 1 and 2 (tools/kvm/run-v13c.sh): in the first batch, on host CPU 4 while the laptop was short of memory, C had a 158 ms stall and H 75 late steps (evidence/kvm/main-v13-pass1). In the second batch C and H were late in the same sentence (sentence 9) at the same time; they are separate guests, so that points at the host",
  "runs": {
   "A": {
    "sentences": 63,
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 11.3,
+   "worst_ms": 14.1,
    "setup": "decoder at SCHED_FIFO 50, spin loop + 32 MB memory streamer at priority 10 on the same core",
+   "rebuild": {
+    "rebuilds": 1543,
+    "solved_by_decoder": 0,
+    "solve_ms_logged": {
+     "n": 872,
+     "median": 1.1,
+     "max": 2.1
+    }
+   },
    "char_errors": 117,
    "chars": 3484,
    "cer": 0.0336,
    "identical_to_offline": 63
   },
   "B": {
-   "sentences": 57,
-   "steps": 137571,
-   "late": 137289,
-   "sentences_with_late": 57,
-   "worst_ms": 5057.6,
+   "sentences": 42,
+   "steps": 104900,
+   "late": 104638,
+   "sentences_with_late": 42,
+   "worst_ms": 5072.3,
    "setup": "decoder demoted to SCHED_RR 10, the load's own priority, same load",
-   "char_errors": 953,
-   "chars": 3089,
-   "cer": 0.3085,
-   "identical_to_offline": 15,
-   "note": "the demoted decoder fell seconds behind; 6 of the 63 sentences have no result line in the console log, so B counts 57; steps that end that late also lose bins, so its text differs from the offline decoder"
+   "rebuild": {
+    "rebuilds": 1307,
+    "solved_by_decoder": 0,
+    "solve_ms_logged": {
+     "n": 691,
+     "median": 1.1,
+     "max": 2.7
+    }
+   },
+   "char_errors": 1316,
+   "chars": 2444,
+   "cer": 0.5385,
+   "identical_to_offline": 0,
+   "note": "the demoted decoder fell seconds behind; 21 of the 63 sentences have no result line in the console log, so B counts 42; steps that end that late also lose bins, so its text differs from the offline decoder"
   },
   "C": {
    "sentences": 63,
    "steps": 155171,
-   "late": 0,
-   "sentences_with_late": 0,
-   "worst_ms": 10.8,
+   "late": 1,
+   "sentences_with_late": 1,
+   "worst_ms": 21.5,
    "setup": "no load",
+   "rebuild": {
+    "rebuilds": 1543,
+    "solved_by_decoder": 0,
+    "solve_ms_logged": {
+     "n": 872,
+     "median": 0.9,
+     "max": 2.3
+    }
+   },
    "char_errors": 117,
    "chars": 3484,
    "cer": 0.0336,
@@ -47,11 +74,20 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 15.2,
-   "setup": "load as A; the 12 busiest electrodes go silent halfway through every sentence; guard on",
-   "char_errors": 225,
+   "worst_ms": 12.7,
+   "setup": "load as A; the 12 busiest electrodes go silent halfway through every sentence; guard on: each dead electrode is rebuilt from the live ones",
+   "rebuild": {
+    "rebuilds": 2383,
+    "solved_by_decoder": 0,
+    "solve_ms_logged": {
+     "n": 877,
+     "median": 1.3,
+     "max": 2.8
+    }
+   },
+   "char_errors": 166,
    "chars": 3484,
-   "cer": 0.0646,
+   "cer": 0.0476,
    "identical_to_offline": 63
   },
   "E": {
@@ -59,8 +95,13 @@
    "steps": 155171,
    "late": 0,
    "sentences_with_late": 0,
-   "worst_ms": 10.7,
+   "worst_ms": 12.1,
    "setup": "as D with the guard off",
+   "rebuild": {
+    "rebuilds": 0,
+    "solved_by_decoder": 0,
+    "solve_ms_logged": null
+   },
    "char_errors": 294,
    "chars": 3484,
    "cer": 0.0844,
@@ -69,10 +110,19 @@
   "F": {
    "sentences": 63,
    "steps": 155171,
-   "late": 2,
-   "sentences_with_late": 1,
-   "worst_ms": 40.6,
+   "late": 0,
+   "sentences_with_late": 0,
+   "worst_ms": 14.8,
    "setup": "as A, and halfway through every sentence the decoder process is killed (SIGKILL)",
+   "rebuild": {
+    "rebuilds": 1543,
+    "solved_by_decoder": 0,
+    "solve_ms_logged": {
+     "n": 888,
+     "median": 1.1,
+     "max": 2.0
+    }
+   },
    "char_errors": 117,
    "chars": 3484,
    "cer": 0.0336,
@@ -80,28 +130,37 @@
    "recovery": {
     "faults": 63,
     "restart_ms": {
-     "min": 0.437,
-     "median": 0.845,
-     "max": 1.8
+     "min": 0.554,
+     "median": 1.22,
+     "max": 2.839
     },
     "back_on_time_ms": {
-     "min": 1.258,
-     "median": 10.737,
-     "max": 15.389
+     "min": 1.743,
+     "median": 10.81,
+     "max": 16.073
     },
     "late_steps_during_recovery": 0,
     "most_late_in_one_recovery": 0,
     "watchdog_kills": 0
    },
-   "late_outside_recovery": 2
+   "late_outside_recovery": 0
   },
   "G": {
    "sentences": 63,
    "steps": 155171,
-   "late": 3,
-   "sentences_with_late": 2,
-   "worst_ms": 47.1,
+   "late": 0,
+   "sentences_with_late": 0,
+   "worst_ms": 15.9,
    "setup": "as A, and halfway through every sentence the decoder hangs (spins without stepping); its watchdog sees the step stop moving and kills it within milliseconds",
+   "rebuild": {
+    "rebuilds": 1543,
+    "solved_by_decoder": 0,
+    "solve_ms_logged": {
+     "n": 888,
+     "median": 1.1,
+     "max": 1.8
+    }
+   },
    "char_errors": 117,
    "chars": 3484,
    "cer": 0.0336,
@@ -109,28 +168,37 @@
    "recovery": {
     "faults": 63,
     "restart_ms": {
-     "min": 3.43,
-     "median": 4.526,
-     "max": 5.189
+     "min": 3.633,
+     "median": 4.613,
+     "max": 6.513
     },
     "back_on_time_ms": {
-     "min": 5.053,
-     "median": 10.864,
-     "max": 21.342
+     "min": 4.868,
+     "median": 10.632,
+     "max": 15.224
     },
-    "late_steps_during_recovery": 1,
-    "most_late_in_one_recovery": 1,
+    "late_steps_during_recovery": 0,
+    "most_late_in_one_recovery": 0,
     "watchdog_kills": 63
    },
-   "late_outside_recovery": 2
+   "late_outside_recovery": 0
   },
   "H": {
    "sentences": 63,
    "steps": 155171,
-   "late": 0,
-   "sentences_with_late": 0,
-   "worst_ms": 11.8,
+   "late": 3,
+   "sentences_with_late": 2,
+   "worst_ms": 24.3,
    "setup": "as A, plus a runaway thread at priority 58, above the decoder, its watchdog and its supervisor, that never stops spinning; it runs under SCHED_SPORADIC: at 58 for at most 1 ms of every 20 ms, at priority 5 otherwise",
+   "rebuild": {
+    "rebuilds": 1543,
+    "solved_by_decoder": 0,
+    "solve_ms_logged": {
+     "n": 872,
+     "median": 0.9,
+     "max": 4.0
+    }
+   },
    "char_errors": 117,
    "chars": 3484,
    "cer": 0.0336,
@@ -143,6 +211,116 @@
   "note": "final QNX text of runs A, C, D, E, F, G and H compared with the same C decoder run offline on Linux"
  },
  "other_runs": {
+  "main-v13-pass1": {
+   "note": "C and H in the first v13 batch, on host CPU 4 beside other guests, while the laptop was short of memory (swap about 7 GB used) and other jobs ran on the held cores",
+   "C": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 9,
+    "sentences_with_late": 1,
+    "worst_ms": 158.1,
+    "identical_to_offline": 63
+   },
+   "H": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 75,
+    "sentences_with_late": 23,
+    "worst_ms": 492.7,
+    "identical_to_offline": 63
+   }
+  },
+  "main-v12": {
+   "note": "the same benches A-H on image v12, before the rebuild (the guard fed dead electrodes their calibration mean)",
+   "A": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 11.3,
+    "identical_to_offline": 63
+   },
+   "C": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 10.8,
+    "identical_to_offline": 63
+   },
+   "D": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 15.2,
+    "identical_to_offline": 30
+   },
+   "E": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 10.7,
+    "identical_to_offline": 63
+   },
+   "F": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 2,
+    "sentences_with_late": 1,
+    "worst_ms": 40.6,
+    "identical_to_offline": 63,
+    "recovery": {
+     "faults": 63,
+     "restart_ms": {
+      "min": 0.437,
+      "median": 0.845,
+      "max": 1.8
+     },
+     "back_on_time_ms": {
+      "min": 1.258,
+      "median": 10.737,
+      "max": 15.389
+     },
+     "late_steps_during_recovery": 0,
+     "most_late_in_one_recovery": 0,
+     "watchdog_kills": 0
+    }
+   },
+   "G": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 3,
+    "sentences_with_late": 2,
+    "worst_ms": 47.1,
+    "identical_to_offline": 63,
+    "recovery": {
+     "faults": 63,
+     "restart_ms": {
+      "min": 3.43,
+      "median": 4.526,
+      "max": 5.189
+     },
+     "back_on_time_ms": {
+      "min": 5.053,
+      "median": 10.864,
+      "max": 21.342
+     },
+     "late_steps_during_recovery": 1,
+     "most_late_in_one_recovery": 1,
+     "watchdog_kills": 63
+    }
+   },
+   "H": {
+    "sentences": 63,
+    "steps": 155171,
+    "late": 0,
+    "sentences_with_late": 0,
+    "worst_ms": 11.8,
+    "identical_to_offline": 63
+   }
+  },
   "main-v12-pass2": {
    "note": "A, F, G and C again on the same v12 image right after the main run, while the laptop was short of memory (its 12 GB of swap nearly full, load average about 40, another job encoding video on the held cores): stalls of the host hit all four guests in the same sentences",
    "A": {
@@ -234,7 +412,7 @@
     "late": 0,
     "sentences_with_late": 0,
     "worst_ms": 16.3,
-    "identical_to_offline": 63
+    "identical_to_offline": 30
    },
    "E": {
     "sentences": 63,
@@ -325,7 +503,7 @@
     "late": 0,
     "sentences_with_late": 0,
     "worst_ms": 13.4,
-    "identical_to_offline": 63
+    "identical_to_offline": 30
    },
    "E": {
     "sentences": 63,
@@ -416,7 +594,7 @@
     "late": 2,
     "sentences_with_late": 1,
     "worst_ms": 23.0,
-    "identical_to_offline": 63
+    "identical_to_offline": 30
    },
    "E": {
     "sentences": 63,
@@ -507,7 +685,7 @@
     "late": 0,
     "sentences_with_late": 0,
     "worst_ms": 12.5,
-    "identical_to_offline": 63
+    "identical_to_offline": 30
    },
    "E": {
     "sentences": 63,
@@ -583,7 +761,7 @@
      "late": 0,
      "sentences_with_late": 0,
      "worst_ms": 13.8,
-     "identical_to_offline": 63
+     "identical_to_offline": 30
     },
     "H": {
      "sentences": 63,
@@ -601,7 +779,7 @@
      "late": 0,
      "sentences_with_late": 0,
      "worst_ms": 14.1,
-     "identical_to_offline": 63
+     "identical_to_offline": 30
     },
     "H": {
      "sentences": 63,
@@ -637,7 +815,7 @@
     "late": 0,
     "sentences_with_late": 0,
     "worst_ms": 12.5,
-    "identical_to_offline": 63
+    "identical_to_offline": 30
    },
    "E": {
     "sentences": 63,
@@ -787,7 +965,7 @@
     "late": 20,
     "sentences_with_late": 9,
     "worst_ms": 27.6,
-    "identical_to_offline": 63
+    "identical_to_offline": 30
    },
    "E": {
     "sentences": 63,
@@ -814,7 +992,7 @@
     "late": 0,
     "sentences_with_late": 0,
     "worst_ms": 19.8,
-    "identical_to_offline": 63
+    "identical_to_offline": 30
    }
   },
   "solo": {
@@ -841,7 +1019,7 @@
     "late": 10,
     "sentences_with_late": 6,
     "worst_ms": 27.7,
-    "identical_to_offline": 63
+    "identical_to_offline": 30
    },
    "E": {
     "sentences": 63,
@@ -876,7 +1054,7 @@
     "late": 2,
     "sentences_with_late": 2,
     "worst_ms": 22.8,
-    "identical_to_offline": 63
+    "identical_to_offline": 30
    },
    "E": {
     "sentences": 63,
@@ -992,12 +1170,20 @@
     0.0408
    ]
   },
+  "intactr": {
+   "errors": 117,
+   "cer": 0.0336,
+   "ci95": [
+    0.0262,
+    0.0413
+   ]
+  },
   "top12": {
    "errors": 294,
    "cer": 0.0844,
    "ci95": [
-    0.0558,
-    0.122
+    0.0566,
+    0.1222
    ]
   },
   "top12g": {
@@ -1005,30 +1191,46 @@
    "cer": 0.0646,
    "ci95": [
     0.0431,
-    0.0928
+    0.0917
+   ]
+  },
+  "top12r": {
+   "errors": 166,
+   "cer": 0.0476,
+   "ci95": [
+    0.0368,
+    0.0599
    ]
   },
   "top24": {
    "errors": 1282,
    "cer": 0.368,
    "ci95": [
-    0.3285,
-    0.4014
+    0.3311,
+    0.4044
    ]
   },
   "top24g": {
    "errors": 869,
    "cer": 0.2494,
    "ci95": [
-    0.2032,
-    0.2955
+    0.2056,
+    0.2942
+   ]
+  },
+  "top24r": {
+   "errors": 414,
+   "cer": 0.1188,
+   "ci95": [
+    0.0849,
+    0.1575
    ]
   },
   "rand24s1": {
    "errors": 159,
    "cer": 0.0456,
    "ci95": [
-    0.0369,
+    0.0372,
     0.0547
    ]
   },
@@ -1036,24 +1238,40 @@
    "errors": 150,
    "cer": 0.0431,
    "ci95": [
-    0.0344,
-    0.0519
+    0.0343,
+    0.052
+   ]
+  },
+  "rand24s1r": {
+   "errors": 138,
+   "cer": 0.0396,
+   "ci95": [
+    0.0308,
+    0.0484
    ]
   },
   "rand48s1": {
    "errors": 249,
    "cer": 0.0715,
    "ci95": [
-    0.0591,
-    0.0851
+    0.0596,
+    0.0843
    ]
   },
   "rand48s1g": {
    "errors": 219,
    "cer": 0.0629,
    "ci95": [
-    0.0505,
-    0.0766
+    0.0512,
+    0.0756
+   ]
+  },
+  "rand48s1r": {
+   "errors": 169,
+   "cer": 0.0485,
+   "ci95": [
+    0.0402,
+    0.0572
    ]
   }
  },
@@ -1066,8 +1284,8 @@
     "chars": 3484,
     "cer_before": 0.0336,
     "cer_after": 0.0098,
-    "mean_ms_per_letter": 7.9,
-    "worst_ms_per_letter": 163.0
+    "mean_ms_per_letter": 10.1,
+    "worst_ms_per_letter": 216.4
    },
    "C": {
     "letters_wrong_before": 117,
@@ -1075,17 +1293,17 @@
     "chars": 3484,
     "cer_before": 0.0336,
     "cer_after": 0.0098,
-    "mean_ms_per_letter": 3.1,
-    "worst_ms_per_letter": 65.4
+    "mean_ms_per_letter": 3.0,
+    "worst_ms_per_letter": 71.5
    },
    "D": {
-    "letters_wrong_before": 225,
-    "letters_wrong_after": 123,
+    "letters_wrong_before": 166,
+    "letters_wrong_after": 74,
     "chars": 3484,
-    "cer_before": 0.0646,
-    "cer_after": 0.0353,
-    "mean_ms_per_letter": 6.8,
-    "worst_ms_per_letter": 171.5
+    "cer_before": 0.0476,
+    "cer_after": 0.0212,
+    "mean_ms_per_letter": 11.9,
+    "worst_ms_per_letter": 232.7
    },
    "E": {
     "letters_wrong_before": 294,
@@ -1093,8 +1311,8 @@
     "chars": 3484,
     "cer_before": 0.0844,
     "cer_after": 0.0531,
-    "mean_ms_per_letter": 7.7,
-    "worst_ms_per_letter": 184.7
+    "mean_ms_per_letter": 12.3,
+    "worst_ms_per_letter": 250.3
    },
    "F": {
     "letters_wrong_before": 117,
@@ -1102,8 +1320,8 @@
     "chars": 3484,
     "cer_before": 0.0336,
     "cer_after": 0.0098,
-    "mean_ms_per_letter": 7.9,
-    "worst_ms_per_letter": 160.9
+    "mean_ms_per_letter": 10.2,
+    "worst_ms_per_letter": 195.8
    },
    "G": {
     "letters_wrong_before": 117,
@@ -1111,8 +1329,8 @@
     "chars": 3484,
     "cer_before": 0.0336,
     "cer_after": 0.0098,
-    "mean_ms_per_letter": 7.7,
-    "worst_ms_per_letter": 161.5
+    "mean_ms_per_letter": 10.0,
+    "worst_ms_per_letter": 188.5
    },
    "H": {
     "letters_wrong_before": 117,
@@ -1120,8 +1338,8 @@
     "chars": 3484,
     "cer_before": 0.0336,
     "cer_after": 0.0098,
-    "mean_ms_per_letter": 8.3,
-    "worst_ms_per_letter": 178.2
+    "mean_ms_per_letter": 8.0,
+    "worst_ms_per_letter": 242.3
    }
   }
  }

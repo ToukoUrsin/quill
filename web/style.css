@@ -62,6 +62,9 @@ h3{font-size:14px;margin:0 0 8px;color:var(--mute);font-weight:600}
 .h3-gap{margin-top:18px}
 .note{font-size:13px;min-height:1.2em;margin:6px 0 2px;color:var(--ink)}.note.bad{color:var(--red)}
 .card.wide{grid-column:1/-1}
+.live-arr{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:10px 0 4px;max-width:420px}
+.live-arr i{display:block;aspect-ratio:1;border-radius:2px;background:#d9def0}
+.live-arr i.dead{background:var(--red)}.live-arr i.rb{background:var(--paper);box-shadow:inset 0 0 0 2px var(--green)}
 .live-text{font:26px/1.35 Literata,Georgia,serif;min-height:70px;margin:4px 0}
 .live-dl{font:13px "Plex Mono",ui-monospace,Menlo,monospace;color:var(--mute);margin:0 0 6px;font-variant-numeric:tabular-nums}
 .muted{color:var(--mute)}.small{font-size:13px}

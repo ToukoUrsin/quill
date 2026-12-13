@@ -4,7 +4,7 @@
      quillctl autocut K top|rand SEED P bench: in every sentence, disconnect K electrodes at P/1000 of its length (K=0: off)
      quillctl goto N                    play sentence N next
      quillctl play N                    play sentence N now (the current one stops)
-     quillctl guard on|off              the decoder's dead-electrode guard
+     quillctl guard on|mean|off         the decoder's dead-electrode guard (on: rebuild dead electrodes from live ones; mean: feed them their calibration mean)
      quillctl prio fifo|rr N            the decoder thread's scheduling
      quillctl reset                     zero the decoder's counters
      quillctl stats                     front-end counters
@@ -40,7 +40,7 @@ int main(int argc, char **argv) {
   if (!strcmp(c, "guard") || !strcmp(c, "reset") || !strcmp(c, "prio")) {
     int fd = dev("/dev/quill", O_RDONLY);
     if (!strcmp(c, "reset")) dc(fd, DCMD_QUILL_RESET, NULL, 0);
-    else if (!strcmp(c, "guard")) { int32_t on = argc > 2 && !strcmp(argv[2], "on"); dc(fd, DCMD_QUILL_GUARD, &on, sizeof on); }
+    else if (!strcmp(c, "guard")) { int32_t on = argc > 2 && !strcmp(argv[2], "on") ? 2 : argc > 2 && !strcmp(argv[2], "mean") ? 1 : 0; dc(fd, DCMD_QUILL_GUARD, &on, sizeof on); }
     else { quill_prio_t q = { argc > 2 && !strcmp(argv[2], "rr") ? SCHED_RR : SCHED_FIFO, argc > 3 ? atoi(argv[3]) : 50 }; dc(fd, DCMD_QUILL_PRIO, &q, sizeof q); }
     return 0;
   }

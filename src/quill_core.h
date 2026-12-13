@@ -17,6 +17,11 @@
 #define QC_ZR (2*QC_RAD+1)
 #define QC_FLUSH (QC_RAD+QC_DELAY) /* steps after the last bin until the last character is out */
 #define QC_LPN 16
+#define QC_IMAXD 48    /* the most dead electrodes the rebuild covers; past that, dead ones get their calibration mean */
+#define QC_ILAG 5      /* rebuilt signals start 5 steps (100 ms) after the dead set changes: the solve's deadline */
+#define QC_NTRI (QC_NI*(QC_NI+1)/2)
+/* the rebuild of dead electrodes from live ones: for each dead one, ridge regression weights on the live ones */
+typedef struct { long step; int nd; int D[QC_IMAXD]; float beta[QC_IMAXD][QC_NI]; } qc_fix;
 
 typedef struct { float *Wg,*bg,*Wx,*bx,*Wh,*bh; int ni; } qc_cell;
 typedef struct {
@@ -37,6 +42,13 @@ typedef struct {
   /* dead-electrode guard (our addition): a channel silent for far longer than its own firing rate makes
      plausible is treated as disconnected and fed its calibration mean (z = 0) until it fires again */
   int guard; long run[QC_NI]; long thr[QC_NI]; uint8_t dead[QC_NI]; int ndead; long dead_events;
+  /* guard 2 (our addition): while every electrode is live, the running second moments of the inputs; when some go
+     dead, each one's input is rebuilt from the live ones by ridge regression on those moments (learned from this
+     sentence only, before the failure). The solve is requested when the dead set changes and its result is used
+     QC_ILAG steps later, whoever computed it (a lower-priority thread on QNX, inline otherwise): same text either way. */
+  float S[QC_NTRI]; float cnt;
+  uint8_t req_mask[QC_NI]; long req_step; int req_pending, req_new, fix_ready; long fix_inline, rebuilds;
+  qc_fix fix;
   int done;
   long nemit;                            /* characters emitted this trial */
   float lp[QC_LPN][31];                  /* log-probabilities of the last QC_LPN emitted characters, by nemit % QC_LPN,
@@ -53,6 +65,9 @@ int  qc_push(qc_state *s, const uint8_t *bin_a, const uint8_t *bin_b, char *out)
 void qc_end(qc_state *s);
 /* one flush step (no new input); returns characters written to out (may be several at the very end), -1 when the trial is complete */
 int  qc_flush(qc_state *s, char *out);
+/* the rebuild weights for the dead set in mask, from second moments S (QC_NTRI floats, cnt samples); work: QC_NI x QC_NI
+   doubles of the caller's (one per thread). Pure: the same inputs give the same weights in any thread or process. */
+void qc_fix_solve(const float *S, float cnt, const uint8_t *mask, long step, qc_fix *out, double (*work)[QC_NI]);
 extern const char QC_CHARS[];
 extern volatile unsigned qc_beat;   /* advances while a step computes */
 #endif

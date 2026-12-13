@@ -52,7 +52,7 @@ typedef struct { char text[160]; char truth[160]; int trial; long late; long ste
 static hist_t H[HIST]; static int nh;
 static long steps, late, late_trial, steps_trial; static uint32_t worst_us, worst_trial; static double sum_us;
 static uint32_t lat_hist[64];    /* 0.5 ms buckets */
-static uint32_t trial_seq0; static int guard_on = 1, ncut, ncut_trial, ndead;   /* ncut_trial: most electrodes cut at once in this sentence */ static long dead_events_total; static uint32_t seq;
+static uint32_t trial_seq0; static int guard_on = 2, ncut, ncut_trial, ndead;   /* ncut_trial: most electrodes cut at once in this sentence */ static long dead_events_total; static uint32_t seq;
 static uint64_t cps; static pthread_t dec_th; static int dec_policy = SCHED_FIFO, dec_prio;
 
 static int load(const char *dir) {
@@ -97,6 +97,50 @@ static void *logger(void *a) {
   }
   return NULL;
 }
+/* The rebuild of dead electrodes (guard 2): when the dead set changes, the decoder hands the input moments to this
+   thread, below it in priority (FIFO 30), which solves the regression (about 1-2 ms of CPU) while the decoder keeps its
+   20 ms pace. The weights are due 5 steps (100 ms) after the change; if they are not there by then, the decoder
+   solves them itself (counted as fix_inline). Either way the same weights take effect at the same step. */
+static pthread_mutex_t fix_mu = PTHREAD_MUTEX_INITIALIZER; static sem_t fix_sem;   /* QNX mutexes inherit priority */
+static struct { float S[QC_NTRI]; float cnt; uint8_t mask[QC_NI]; long step; int trial; } fix_in;
+static qc_fix fix_out; static long fix_out_step = -1; static int fix_out_trial = -1; static uint32_t fix_out_us;
+static void *fixer(void *a) {
+  struct sched_param sp = { .sched_priority = 30 }; pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);
+  static double work[QC_NI][QC_NI]; static float S[QC_NTRI]; static qc_fix res; uint8_t mask[QC_NI];
+  for (;;) {
+    while (sem_wait(&fix_sem) < 0 && errno == EINTR) ;
+    pthread_mutex_lock(&fix_mu);
+    memcpy(S, fix_in.S, sizeof S); float cnt = fix_in.cnt; memcpy(mask, fix_in.mask, sizeof mask); long step = fix_in.step; int trial = fix_in.trial;
+    pthread_mutex_unlock(&fix_mu);
+    uint64_t t0 = ClockCycles();
+    qc_fix_solve(S, cnt, mask, step, &res, work);
+    uint32_t us = (uint32_t)((ClockCycles() - t0) * 1000000ULL / cps);
+    pthread_mutex_lock(&fix_mu);
+    if (fix_in.step == step && fix_in.trial == trial) { fix_out = res; fix_out_step = step; fix_out_trial = trial; fix_out_us = us; }
+    pthread_mutex_unlock(&fix_mu);
+  }
+  return NULL;
+}
+static void fix_request(void) {              /* decoder thread, mu held: hand the moments to the fixer */
+  pthread_mutex_lock(&fix_mu);
+  memcpy(fix_in.S, st.S, sizeof fix_in.S); fix_in.cnt = st.cnt; memcpy(fix_in.mask, st.req_mask, QC_NI); fix_in.step = st.req_step; fix_in.trial = cur_trial;
+  pthread_mutex_unlock(&fix_mu);
+  sem_post(&fix_sem); st.req_new = 0;
+}
+static void fix_collect(void) {              /* decoder thread, mu held: take the fixer's weights if they are for this request */
+  if (!st.req_pending || st.fix_ready) return;
+  pthread_mutex_lock(&fix_mu);
+  if (fix_out_trial == cur_trial && fix_out_step == st.req_step) { st.fix = fix_out; st.fix_ready = 1; }
+  uint32_t us = fix_out_us;
+  pthread_mutex_unlock(&fix_mu);
+  /* the dead set can flicker by one quiet electrode; one console line per sentence and then at most one every 2 s */
+  static int log_trial = -1; static long log_step;
+  if (st.fix_ready && st.fix.nd && (log_trial != cur_trial || st.req_step - log_step >= 100)) {
+    log_trial = cur_trial; log_step = st.req_step;
+    qlog("quilld: rebuild: %d dead electrode%s, rebuilt from the %d live ones; weights solved in %.1f ms by the rebuild thread (FIFO 30), in use 100 ms after the change\n",
+         st.fix.nd, st.fix.nd == 1 ? "" : "s", QC_NI - st.fix.nd, us / 1000.0);
+  }
+}
 static quill_lp_t *lpm;   /* the letters' probabilities, for the language model (another process, far below the decoder) */
 static void emit(const char *out, int n) {   /* mu held */
   for (int i = 0; i < n && tlen < (int)sizeof text - 1; i++) {
@@ -120,8 +164,8 @@ static void finish_trial(void) {             /* mu held */
   strncpy(H[0].text, text, sizeof H[0].text - 1); H[0].text[sizeof H[0].text - 1] = 0;
   strcpy(H[0].truth, M[cur_trial].truth); H[0].trial = cur_trial; H[0].late = late_trial; H[0].steps = steps_trial;
   H[0].worst_us = worst_trial; H[0].dead_events = st.dead_events; H[0].ncut = ncut_trial;
-  qlog("QUILL trial=%d name=%s steps=%ld late=%ld worst_us=%u guard=%d cut=%d dead_events=%ld text=%s\n",
-       cur_trial, M[cur_trial].name, steps_trial, late_trial, worst_trial, st.guard, ncut_trial, st.dead_events, text);
+  qlog("QUILL trial=%d name=%s steps=%ld late=%ld worst_us=%u guard=%d cut=%d dead_events=%ld rebuilds=%ld fix_inline=%ld text=%s\n",
+       cur_trial, M[cur_trial].name, steps_trial, late_trial, worst_trial, st.guard, ncut_trial, st.dead_events, st.rebuilds, st.fix_inline, text);
   dead_events_total += st.dead_events; st.dead_events = 0; ncut_trial = 0;
   if (lpm) __atomic_store_n(&lpm->done, 1, __ATOMIC_RELEASE);
 }
@@ -308,7 +352,11 @@ static void *decoder(void *a) {
     pthread_mutex_lock(&mu);
     seq = B.seq; ncut = B.ncut; if (ncut > ncut_trial) ncut_trial = ncut; deadline_us = 2 * B.pace_us;
     if (writing && !flushing && !(A.flags & QB_REST)) {
+      long inl = st.fix_inline;
+      fix_collect();
       int n = qc_push(&st, A.ch, B.ch, out); emit(out, n); ndead = st.ndead;
+      if (st.req_new) fix_request();
+      if (st.fix_inline != inl) qlog("quilld: rebuild: the weights were not ready at step %ld; the decoder solved them itself\n", st.req_step + QC_ILAG);
       if (B.flags & QB_END || A.flags & QB_END) { qc_end(&st); flushing = 1; }
       account(B.t_rel, B.lag_us);
     } else if (writing && flushing) {
@@ -345,8 +393,8 @@ static int snapshot(char *p, int cap) {
   n += jstr(p + n, cap - n, cur_trial >= 0 ? M[cur_trial].name : "");
   n += snprintf(p + n, cap - n, ",\"writing\":%d,\"text\":", writing); n += jstr(p + n, cap - n, text);
   n += snprintf(p + n, cap - n, ",\"truth\":"); n += jstr(p + n, cap - n, cur_trial >= 0 ? M[cur_trial].truth : "");
-  n += snprintf(p + n, cap - n, ",\"steps\":%ld,\"late\":%ld,\"worst_us\":%u,\"mean_us\":%.0f,\"deadline_us\":%u,\"worst_lag_us\":%u,\"late_decode_only\":%ld,\"guard\":%d,\"cut\":%d,\"dead\":%d,\"dead_events\":%ld,\"trial_late\":%ld,\"trial_steps\":%ld,\"trial_worst_us\":%u,\"hist\":[",
-    steps, late, worst_us, steps ? sum_us / steps : 0.0, deadline_us, worst_lag, late_dec, guard_on, ncut, ndead, dead_events_total + st.dead_events, late_trial, steps_trial, worst_trial);
+  n += snprintf(p + n, cap - n, ",\"steps\":%ld,\"late\":%ld,\"worst_us\":%u,\"mean_us\":%.0f,\"deadline_us\":%u,\"worst_lag_us\":%u,\"late_decode_only\":%ld,\"guard\":%d,\"cut\":%d,\"dead\":%d,\"dead_events\":%ld,\"rebuilt\":%d,\"trial_late\":%ld,\"trial_steps\":%ld,\"trial_worst_us\":%u,\"hist\":[",
+    steps, late, worst_us, steps ? sum_us / steps : 0.0, deadline_us, worst_lag, late_dec, guard_on, ncut, ndead, dead_events_total + st.dead_events, st.req_pending ? 0 : st.fix.nd, late_trial, steps_trial, worst_trial);
   for (int i = 0; i < 64; i++) n += snprintf(p + n, cap - n, "%s%u", i ? "," : "", lat_hist[i]);
   n += snprintf(p + n, cap - n, "],\"dead_ch\":[");
   int first = 1; for (int c = 0; c < QUILL_NCH; c++) if (writing && st.dead[c]) { n += snprintf(p + n, cap - n, "%s%d", first ? "" : ",", c); first = 0; }
@@ -377,8 +425,8 @@ static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb)
   char line[96] = "";                       /* printed after mu is released: the console may be slow */
   pthread_mutex_lock(&mu);
   switch (msg->i.dcmd) {
-  case DCMD_QUILL_GUARD: guard_on = *(int32_t *)_DEVCTL_DATA(msg->i) ? 1 : 0; st.guard = guard_on;
-    snprintf(line, sizeof line, "quilld: dead-electrode guard %s\n", guard_on ? "on" : "off"); break;
+  case DCMD_QUILL_GUARD: { int32_t g = *(int32_t *)_DEVCTL_DATA(msg->i); guard_on = g == 1 ? 1 : g ? 2 : 0; st.guard = guard_on;
+    snprintf(line, sizeof line, "quilld: dead-electrode guard %s\n", guard_on == 2 ? "on (rebuild from live electrodes)" : guard_on ? "on (calibration mean only)" : "off"); break; }
   case DCMD_QUILL_PRIO: { quill_prio_t *q = _DEVCTL_DATA(msg->i); struct sched_param sp = { .sched_priority = q->prio };
     if (pthread_setschedparam(dec_th, q->policy, &sp) == EOK) { dec_policy = q->policy; dec_prio = q->prio;
       snprintf(line, sizeof line, "quilld: decoder now %s %d\n", q->policy == SCHED_FIFO ? "FIFO" : "RR", q->prio); }
@@ -467,11 +515,13 @@ int main(int argc, char **argv) {
   if (resmgr_attach(dpp, &ra, "/dev/quill", _FTYPE_ANY, 0, &cf, &iof, &attr) == -1) { perror("quilld: resmgr_attach /dev/quill"); return 1; }
   resume_seq = ck_restore();
   if (!resume_seq)
-    printf("quilld: network loaded (%d sessions, %d sentences), guard %s, decoding at FIFO %d\n", nd, nt, guard_on ? "on" : "off", prio);
+    printf("quilld: network loaded (%d sessions, %d sentences), guard %s, decoding at FIFO %d\n", nd, nt, guard_on == 2 ? "on (rebuild)" : guard_on ? "on (mean)" : "off", prio);
   fflush(stdout);
   sem_init(&log_sem, 0, 0); pthread_t lg; pthread_create(&lg, NULL, logger, NULL);
   dec_prio = prio; pthread_create(&dec_th, NULL, decoder, (void *)(intptr_t)prio);
   pthread_t wd; pthread_create(&wd, NULL, watchdog, NULL);
+  sem_init(&fix_sem, 0, 0); pthread_t fx; pthread_create(&fx, NULL, fixer, NULL);
+  if (resume_seq && st.req_pending && !st.fix_ready) st.req_new = 1;   /* a solve the old decoder asked for: ask again */
   struct sched_param sp = { .sched_priority = 10 }; pthread_setschedparam(pthread_self(), SCHED_RR, &sp);
   dispatch_context_t *ctp = dispatch_context_alloc(dpp);
   for (;;) { ctp = dispatch_block(ctp); dispatch_handler(ctp); }

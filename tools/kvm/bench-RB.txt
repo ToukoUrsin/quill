@@ -1,0 +1,13 @@
+# Rebuild smoke: under load, sentence 8 with the 12 busiest electrodes cut halfway and the guard on (rebuild);
+# then sentence 9 the same with the decoder crashed at 7/10 of the sentence, after the rebuilt weights are in use
+wait quilld: network loaded 300
+sleep 3
+send hog c & hog m &
+send quillctl autocut 12 top 1 500; quillctl goto 7
+wait QUILL trial=7 300
+send quillctl autofault crash 700
+wait QUILL trial=8 300
+send quillctl autofault off 0; quillctl autocut 0; quillctl restore; quillctl guard mean; quillctl autocut 12 top 1 500; quillctl goto 7
+wait QUILL trial=7 300
+send kill %1 %2; pidin -p quilld; echo DO''NE
+wait DONE 30

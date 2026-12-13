@@ -142,8 +142,8 @@ function connectNet() {
 
 // ---------- runs and bench commands from the page ----------
 // A visitor starts a run: the guest resumes, decodes one sentence, and pauses again when it is written.
-// The guest is shared: every visitor sees the same sentence, and anyone may disconnect electrodes, switch the guard,
-// or crash or hang the decoder. A fault button pressed while QNX is paused starts a sentence first.
+// The guest is shared: every visitor sees the same sentence, but only the visitor who started it may disconnect electrodes,
+// switch the guard, or crash or hang the decoder while it runs; the others watch. A fault button pressed while QNX is paused starts a sentence first.
 const CMDS = {
   cut: 'quillctl cut 12 top',
   restore: 'quillctl restore',
@@ -157,7 +157,7 @@ const CMDS = {
   'runaway-ss': 'hog r 58 5000 1000 20000 &',
 };
 // the dead-electrode demo: sentence 8 again, 12 electrodes cut halfway through it (as benches D and E cut every sentence)
-const DEMOS = { 'demo-off': 'off', 'demo-on': 'on' };
+const DEMOS = { 'demo-off': 'off', 'demo-mean': 'mean', 'demo-on': 'on' };
 const DEMO_SENT = 7;
 const RUN_MAX = 120000;
 let lastCmd = 0, lastRunaway = 0, dirty = false; // dirty: electrodes or the guard were changed, so the next run needs a reset
@@ -192,7 +192,9 @@ async function doCmd(name, owner) {
     return startRun(owner, DEMOS[name]);
   }
   if (!CMDS[name]) return { ok: false, error: 'unknown command' };
-  // a sentence is shared: while it runs, anyone's crash, hang or runaway acts on it (one command a second, one runaway at a time)
+  // a sentence belongs to the visitor who started it: while it runs, only their crash, hang or runaway acts on it (one command a second, one runaway at a time)
+  if (name !== 'probe' && st.run && st.run.owner && owner !== st.run.owner)
+    return { ok: false, error: 'Another visitor started sentence ' + (st.run.sent + 1) + ', so only they can break it. Watch it here; your own sentence can start when it ends (within ' + Math.max(1, Math.ceil((st.run.until - Date.now()) / 1000)) + ' s).' };
   if (!st.live || !serial) return { ok: false, error: 'QNX is starting' };
   if (Date.now() - lastCmd < 800) return { ok: false, error: 'Not sent: one command per second, and another one just went.' };
   if (name.startsWith('runaway') && Date.now() - lastRunaway < 6000) return { ok: false, error: 'Not sent: a runaway is still spinning.' };
@@ -209,7 +211,7 @@ async function doCmd(name, owner) {
   broadcast('cmd', e);
   return { ok: true, cmd: CMDS[name] };
 }
-setInterval(() => { if (st.live && clients.size && Date.now() - st.pidinAt > 20000) runPidin(); }, 5000);
+setInterval(() => { if (st.live && (clients.size || up) && Date.now() - st.pidinAt > 20000) runPidin(); }, 5000);   // up: a KVM machine whose visitors are on the relay
 
 // ---------- relay ----------
 // The demo can be served by the same image on a real CPU core under KVM, on another machine. That machine runs this

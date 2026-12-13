@@ -2,7 +2,9 @@
 """Collect every published number into web/numbers.json from the raw logs in evidence/.
    collect_numbers.py  (run from the repo root, after tools/web/make_runs.py has written evidence/kvm/main/summary.json)"""
 import json, re
-QL = re.compile(r'QUILL trial=(\d+) name=(\S+) steps=(\d+) late=(\d+) worst_us=(\d+) guard=(\d) cut=(\d+) dead_events=(\d+) text=(.*)')
+QL = re.compile(r'QUILL trial=(\d+) name=(\S+) steps=(\d+) late=(\d+) worst_us=(\d+) guard=(\d) cut=(\d+) dead_events=(\d+)(?: rebuilds=\d+ fix_inline=\d+)? text=(.*)')
+RB = re.compile(r'QUILL trial=\d+ .*? rebuilds=(\d+) fix_inline=(\d+) text=')
+RS = re.compile(r'quilld: rebuild: (\d+) dead electrodes?, rebuilt from the \d+ live ones; weights solved in ([\d.]+) ms')
 RL = re.compile(r'QUILL recover n=(\d+) mode=(\d+) restart_us=(\d+) ontime_us=(\d+) late=(\d+) trial=(\d+)')
 
 def read(path):
@@ -33,10 +35,10 @@ for ln in open('evidence/offline/results.tsv'):
     if len(p) >= 3: off.setdefault(p[0], {})[p[1].split('/')[-1]] = p[2].rstrip('~')
 offj = json.load(open('evidence/offline/results.tsv.json'))
 summ = json.load(open('evidence/kvm/main/summary.json'))
-CFG = dict(A='intactg', B='intactg', C='intactg', D='top12g', E='top12', F='intactg', G='intactg', H='intactg')
+CFG = dict(A='intactr', B='intactr', C='intactr', D='top12r', E='top12', F='intactr', G='intactr', H='intactr')
 WHAT = dict(A='decoder at SCHED_FIFO 50, spin loop + 32 MB memory streamer at priority 10 on the same core',
             B='decoder demoted to SCHED_RR 10, the load\'s own priority, same load',
-            C='no load', D='load as A; the 12 busiest electrodes go silent halfway through every sentence; guard on',
+            C='no load', D='load as A; the 12 busiest electrodes go silent halfway through every sentence; guard on: each dead electrode is rebuilt from the live ones',
             E='as D with the guard off',
             F='as A, and halfway through every sentence the decoder process is killed (SIGKILL)',
             G='as A, and halfway through every sentence the decoder hangs (spins without stepping); its watchdog sees the step stop moving and kills it within milliseconds',
@@ -49,6 +51,9 @@ for X in 'ABCDEFGH':
     p = f'evidence/kvm/main/bench-{X}.serial'
     q = bench(p)
     r = tot(q); r['setup'] = WHAT[X]
+    txt = read(p); rb = [(int(a), int(b)) for a, b in RB.findall(txt)]; sv = sorted(float(t) for _, t in RS.findall(txt))
+    if rb: r['rebuild'] = dict(rebuilds=sum(a for a, _ in rb), solved_by_decoder=sum(b for _, b in rb),
+                               solve_ms_logged=dict(n=len(sv), median=sv[len(sv) // 2], max=sv[-1]) if sv else None)
     r['char_errors'] = summ[X]['errors']; r['chars'] = summ[X]['chars']; r['cer'] = summ[X]['cer']
     r['identical_to_offline'] = parity(q, X)
     rc = recovery(p)
@@ -84,12 +89,16 @@ out = {
   'batch': ('main run: A, F, G and C at once as four single-vCPU guests, then D, E, B and H; each guest\'s vCPU thread pinned to its own '
             'laptop core at SCHED_FIFO 20 on Linux, its other QEMU threads on that core\'s hyperthread sibling, guest RAM locked; '
             'the guests run in a systemd slice that owns cores 1-4 and their siblings, every other process on the laptop is held on '
-            'the remaining two cores, the CPU governor on performance (tools/kvm/run-v12.sh, run-set.sh); image v12: the language model '
-            '(quillsay, SCHED_RR 10) runs through every sentence of every bench'),
+            'the remaining two cores, the CPU governor on performance (tools/kvm/run-v13.sh, run-set.sh); image v13: v12 plus the dead-electrode rebuild (guard 2, on by default); the language model '
+            '(quillsay, SCHED_RR 10) runs through every sentence of every bench. C and H are from a second batch of their own on host CPUs 1 and 2 '
+            '(tools/kvm/run-v13c.sh): in the first batch, on host CPU 4 while the laptop was short of memory, C had a 158 ms stall and H 75 late steps '
+            '(evidence/kvm/main-v13-pass1). In the second batch C and H were late in the same sentence (sentence 9) at the same time; they are separate guests, so that points at the host'),
   'runs': runs,
   'parity': {'sentences': total, 'identical_to_offline_decoder': same,
              'note': 'final QNX text of runs A, C, D, E, F, G and H compared with the same C decoder run offline on Linux'},
   'other_runs': {
+    'main-v13-pass1': {'note': 'C and H in the first v13 batch, on host CPU 4 beside other guests, while the laptop was short of memory (swap about 7 GB used) and other jobs ran on the held cores', **extra('main-v13-pass1', 'CH')},
+    'main-v12': {'note': 'the same benches A-H on image v12, before the rebuild (the guard fed dead electrodes their calibration mean)', **extra('main-v12', 'ACDEFGH')},
     'main-v12-pass2': {'note': 'A, F, G and C again on the same v12 image right after the main run, while the laptop was short of memory (its 12 GB of swap nearly full, load average about 40, another job encoding video on the held cores): stalls of the host hit all four guests in the same sentences', **extra('main-v12-pass2', 'ACFG')},
     'main-v11': {'note': 'the same benches A-H on image v11, whose language model kept 2.28 million word pairs (v12 keeps the 721,705 seen at least 10 times)', **extra('main-v11', 'ACDEFGH')},
     'main-v10': {'note': 'the same benches A-H on image v10, the same decoder without the language model', **extra('main-v10', 'ACDEFGH')},
@@ -109,7 +118,7 @@ out = {
                     'v10': smoke('evidence/kvm/runaway/runaway-smoke-v10.serial', 'evidence/kvm/runaway/runaway-smoke2-v10.serial'),
                     'v7': smoke('evidence/kvm/runaway/runaway-smoke.serial', 'evidence/kvm/runaway/runaway-smoke2.serial')},
   'guard_offline': {k: dict(errors=offj[k]['errors'], cer=offj[k]['cer'], ci95=offj[k]['ci95']) for k in
-                    ('intact', 'intactg', 'top12', 'top12g', 'top24', 'top24g', 'rand24s1', 'rand24s1g', 'rand48s1', 'rand48s1g')},
+                    ('intact', 'intactg', 'intactr', 'top12', 'top12g', 'top12r', 'top24', 'top24g', 'top24r', 'rand24s1', 'rand24s1g', 'rand24s1r', 'rand48s1', 'rand48s1g', 'rand48s1r')},
 }
 # the language model (quillsay) on QNX: its words for every sentence of every bench, scored against the prompts (tools/web/make_runs.py)
 _sm = json.load(open('evidence/kvm/main/summary.json'))
