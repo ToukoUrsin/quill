@@ -186,7 +186,7 @@ const WHO = []; let whoTrial = null;
 function whatCmd(t) {
   if (/quillctl crash/.test(t)) return 'crashed the decoder';
   if (/quillctl hang/.test(t)) return 'hung the decoder';
-  if (/hog r 58 0 1000/.test(t)) return 'started a runaway under SCHED_SPORADIC';
+  if (/hog r 58 \d+ \d+ \d+/.test(t)) return 'started a runaway under SCHED_SPORADIC';   // hog r PRIO MS BUDGET PERIOD
   if (/hog r 58/.test(t)) return 'started a runaway under SCHED_FIFO';
   if (/hog /.test(t)) return 'started a runaway';
   if (/autocut 12/.test(t) || /quillctl cut/.test(t)) return 'cut 12 electrodes';
